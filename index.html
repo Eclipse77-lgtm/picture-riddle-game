@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لغز الصور</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15110e">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+/* =====================================================================
+   Look: warm night, Sadu weave accents (red / wool / saffron on charcoal)
+   ===================================================================== */
+:root{
+  --bg:#15110e; --bg2:#1b1612; --panel:#211b16; --panel2:#2a231d; --line:#3a3129; --line2:#4b4036;
+  --ink:#f5eee2; --dim:#ab9c8c; --faint:#6e6258;
+  --red:#c8392e; --red2:#962a22; --gold:#e3a63d; --green:#3c9f6b; --danger:#d64a3f;
+  --card:#f8f2e7; --card2:#efe6d6;
+  --radius:18px;
+  --sadu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='20'%3E%3Crect width='32' height='20' fill='%23b5302a'/%3E%3Cpath d='M0 0h32v2.2H0zM0 17.8h32V20H0z' fill='%2317120e'/%3E%3Cpath d='M0 2.2h32v1H0zM0 16.8h32v1H0z' fill='%23efe4d2'/%3E%3Cpath d='M16 4.6l7 5.4-7 5.4-7-5.4zM0 4.6l7 5.4-7 5.4zM32 4.6l-7 5.4 7 5.4z' fill='%2317120e'/%3E%3Cpath d='M16 7.4l3.4 2.6-3.4 2.6-3.4-2.6zM0 7.4l3.4 2.6L0 12.6zM32 7.4l-3.4 2.6 3.4 2.6z' fill='%23efe4d2'/%3E%3Cpath d='M16 9l1.3 1-1.3 1-1.3-1zM0 9l1.3 1L0 11zM32 9l-1.3 1 1.3 1z' fill='%23b5302a'/%3E%3Cpath d='M8 4.4l1.6 1.4H6.4zM24 4.4l1.6 1.4h-3.2zM8 15.6l1.6-1.4H6.4zM24 15.6l1.6-1.4h-3.2z' fill='%23e3a63d'/%3E%3C/svg%3E");
+  font-size: clamp(14px, 1.05vw, 26px);
+}
+@font-face{font-family:"Readex Pro";src:url("fonts/ReadexPro.ttf") format("truetype");font-weight:160 700;font-display:block}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+  font-family:"Readex Pro","Segoe UI","Tahoma","Arial",sans-serif;overflow:hidden}
+body{background:
+  radial-gradient(120% 70% at 50% -10%, rgba(227,166,61,.10) 0%, rgba(227,166,61,0) 55%),
+  radial-gradient(90% 60% at 50% 120%, rgba(200,57,46,.08) 0%, rgba(200,57,46,0) 60%), var(--bg)}
+button{font:inherit;cursor:pointer;color:inherit}
+.hidden{display:none!important}
+.emoji{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.sadu{height:22px;background:var(--sadu) repeat-x center/auto 100%;flex:none}
+.sadu.thin{height:16px}
+
+/* ---------- screens ---------- */
+.screen{position:absolute;inset:0;display:flex;flex-direction:column}
+
+/* ---------- setup ---------- */
+#setup{overflow:hidden}
+#setup .brand,#setup .setup-body,#setup .setup-foot{zoom:1.12}
+.brand{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;padding:1.3rem 3rem .6rem}
+.brand h1{margin:0;font-size:3.1rem;font-weight:700;line-height:1;letter-spacing:0}
+.brand h1 span{color:var(--gold)}
+.brand .sub{color:var(--dim);margin:.55rem 0 0;font-size:1.15rem}
+.brand .stats{color:var(--dim);font-size:1rem;text-align:left;line-height:1.6}
+.brand .stats b{color:var(--ink);font-size:1.5rem;font-weight:700}
+.setup-body{padding:.9rem 3rem 1rem;display:flex;flex-direction:column;gap:1rem;flex:1;min-height:0;overflow:auto}
+.setup-foot{display:flex;gap:.7rem;align-items:center;padding:.9rem 3rem;background:var(--bg2);border-top:1px solid var(--line)}
+.setup-foot .spacer{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:1.1rem}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.4rem 1.2rem}
+.box h2{margin:0 0 .85rem;font-size:.95rem;font-weight:600;color:var(--dim);letter-spacing:.02em;display:flex;align-items:center;gap:.6rem}
+.box h2::before{content:"";width:.55rem;height:.55rem;background:var(--red);transform:rotate(45deg);flex:none}
+.box h2 + * {}
+.team-row{display:flex;align-items:center;gap:.8rem;margin-bottom:.6rem}
+.team-row input{flex:1;min-width:0;font:inherit;font-size:1.3rem;font-weight:600;padding:.55rem .9rem;border-radius:10px;
+  border:1px solid var(--line);border-inline-start:6px solid var(--tc,var(--line));background:var(--bg2);color:var(--ink);outline:none}
+.team-row input:focus{border-color:var(--line2);border-inline-start-color:var(--tc)}
+.swatches{display:flex;gap:.4rem}
+.sw{width:1.55rem;height:1.55rem;border-radius:50%;border:none;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25);padding:0}
+.sw.on{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
+.iconbtn{background:none;border:none;color:var(--faint);font-size:1.3rem;padding:.2rem .45rem;border-radius:8px}
+.iconbtn:hover{color:var(--ink);background:var(--panel2)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--line);background:var(--bg2);color:var(--dim);border-radius:10px;
+  padding:.55rem 1rem;font-size:1.15rem;display:flex;gap:.6rem;align-items:center;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--line2);color:var(--ink)}
+.chip.on{background:rgba(227,166,61,.13);color:var(--ink);border-color:var(--gold);font-weight:600}
+.chip small{font-size:.85em;color:var(--faint);font-weight:400;font-variant-numeric:tabular-nums}
+.chip.on small{color:var(--gold)}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+.seg .chip{border:none;background:none;border-radius:8px;padding:.5rem 1.05rem}
+.seg .chip.on{background:var(--gold);color:#22180c}
+.seg .chip.on small{color:#5c4320}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1.6rem;margin-top:1.1rem}
+.row{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:1.1rem;color:var(--ink)}
+.row label{color:var(--dim)}
+.stepper{display:flex;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stepper button{width:2.3rem;height:2.3rem;border:none;background:none;color:var(--dim);font-size:1.3rem;line-height:1}
+.stepper button:hover{background:var(--panel2);color:var(--ink)}
+.stepper span{min-width:3.6rem;text-align:center;font-weight:700;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.fine{color:var(--faint);font-size:.95rem;margin-top:.9rem;line-height:1.6}
+.brand > div:first-child,.brand .stats{flex:none;white-space:nowrap}
+.modeblk{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.moderow{display:flex;align-items:center;gap:1.1rem}
+.moderow .lbl{color:var(--dim);font-size:1.05rem}
+.modeblk .fine{margin-top:.5rem;min-height:1.6em}
+.tog{display:flex;align-items:center;gap:.7rem;font-size:1.05rem;color:var(--ink);cursor:pointer;user-select:none}
+.tog input{appearance:none;-webkit-appearance:none;width:2.6rem;height:1.45rem;border-radius:1rem;background:var(--bg2);border:1px solid var(--line2);position:relative;cursor:pointer;flex:none;margin:0}
+.tog input::after{content:"";position:absolute;top:2px;right:2px;width:1.05rem;height:1.05rem;border-radius:50%;background:var(--dim);transition:right .15s}
+.tog input:checked{background:var(--gold);border-color:var(--gold)}
+.tog input:checked::after{right:calc(100% - 1.05rem - 4px);background:#22180c}
+.big-btn{background:var(--red);color:#fff;border:none;border-radius:12px;padding:.95rem 2.8rem;font-size:1.6rem;font-weight:700;
+  box-shadow:0 10px 30px rgba(200,57,46,.28);display:inline-flex;align-items:center;gap:.9rem}
+.big-btn::after{content:"";width:0;height:0;border-block:.42em solid transparent;border-inline-end:.62em solid currentColor}
+.big-btn:hover{background:#d4453a}
+.big-btn:disabled{opacity:.35;cursor:default;box-shadow:none}
+.btn{background:none;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:.65rem 1.2rem;font-size:1.05rem}
+.btn:hover{background:var(--panel2)}
+.btn kbd{font-size:.8em;margin-inline-start:.4rem}
+.btn.warn{border-color:transparent;color:var(--danger)}
+.btn.warn:hover{background:rgba(214,74,63,.1)}
+.btn.add{border-style:dashed;color:var(--dim);margin-top:.3rem}
+.actions{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;padding-top:.2rem}
+.actions .spacer{flex:1}
+.pool{font-size:1.1rem;color:var(--dim);margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.pool b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pool .bad{color:var(--danger)}
+
+/* ---------- setup, step by step ---------- */
+.step{flex:1;display:flex;flex-direction:column;min-height:0}
+.home{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6rem;padding:1rem 2rem}
+.home-title{margin:0;font-size:4.4rem;font-weight:700;text-align:center;line-height:1.2}
+.home-title span{color:var(--gold)}
+.game-cards{display:flex;gap:2rem}
+.game-card{width:27rem;background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:1.4rem 1.4rem 1.7rem;
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;transition:transform .2s,border-color .2s,box-shadow .2s}
+.game-card:hover,.game-card:focus-visible{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.45);outline:none}
+.game-card:disabled{opacity:.4;transform:none;border-color:var(--line);cursor:default}
+.gc-art{width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;margin-bottom:.7rem;background:var(--bg2)}
+.gc-art.pics4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px}
+.gc-art.pics4 img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.gc-art.qart{display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1.8rem}
+.qart .qbar{height:1.1rem;border-radius:6px;background:var(--ink);opacity:.85;width:78%;margin:0 auto .6rem}
+.qart .qbar.s{width:46%;opacity:.5;margin-bottom:1.3rem}
+.qart .qopts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.qart .qopts i{height:2.5rem;border-radius:9px;background:var(--panel2);border:1px solid var(--line2)}
+.qart .qopts i.ok{background:color-mix(in srgb, var(--green) 45%, var(--panel2));border-color:var(--green)}
+.gc-name{font-size:2.5rem;font-weight:700}
+.gc-desc{font-size:1.15rem;color:var(--dim);line-height:1.6;min-height:3.2em;max-width:24rem}
+.gc-art.fart{display:flex;align-items:center;justify-content:center}
+.fart .mc{width:44%;height:84%;background:var(--card);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;transform:rotate(-4deg);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.fart .mc b{color:var(--red2);font-size:1.7rem;margin-bottom:.2rem}
+.fart .mc i{height:.5rem;width:62%;border-radius:4px;background:#d9c7a8;position:relative}
+.fart .mc i::before{content:"✕";position:absolute;right:-1.1rem;top:50%;transform:translateY(-50%);color:var(--red);font-size:.75rem;font-style:normal;font-weight:700}
+.gc-count{font-size:1rem;color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.resume-card{display:flex;align-items:center;gap:1.1rem;background:color-mix(in srgb, var(--gold) 9%, var(--panel));border:1px solid var(--gold);
+  border-radius:14px;padding:.85rem 1.6rem;font-size:1.25rem;color:var(--ink);text-align:start}
+.resume-card:hover{background:color-mix(in srgb, var(--gold) 16%, var(--panel))}
+.resume-card .pl{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--gold);color:#22180c;display:flex;align-items:center;justify-content:center;font-size:1rem;flex:none}
+.resume-card b{color:var(--gold)}
+.resume-card .sc{color:var(--dim);font-size:1.05rem;margin-top:.15rem;font-variant-numeric:tabular-nums}
+.home-foot{display:flex;justify-content:center;gap:.5rem;padding:.6rem 0 1.3rem}
+.link{background:none;border:none;color:var(--dim);font-size:1.05rem;padding:.5rem 1rem;border-radius:10px;display:inline-flex;align-items:center;gap:.5rem}
+.link:hover{color:var(--ink);background:var(--panel)}
+.link kbd{font-size:.8em}
+.wiz-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1rem 2.4rem .3rem}
+.back{justify-self:start;background:none;border:1px solid var(--line2);border-radius:10px;color:var(--dim);font-size:1.1rem;padding:.5rem 1.1rem;display:flex;gap:.5rem;align-items:center}
+.back:hover{color:var(--ink);background:var(--panel)}
+.dots{display:flex;align-items:center;gap:.7rem}
+.dot{display:flex;align-items:center;gap:.6rem;color:var(--faint);font-size:1.15rem;background:none;border:none;padding:.3rem .4rem;cursor:default}
+.dot i{width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:1rem}
+.dot.on{color:var(--ink);font-weight:600}
+.dot.on i{background:var(--gold);border-color:var(--gold);color:#22180c}
+.dot.done{color:var(--dim);cursor:pointer}
+.dot.done i{border-color:var(--gold);color:var(--gold)}
+.dot.done:hover{color:var(--ink)}
+.dots .sep{width:3.2rem;height:2px;background:var(--line2)}
+.wiz-game{justify-self:end;color:var(--gold);font-size:1.15rem;font-weight:600}
+.wiz-body{flex:1;min-height:0;overflow:auto;display:flex;justify-content:center;padding:.4rem 2.4rem 1.2rem}
+.pane{width:min(100%,74rem);display:flex;flex-direction:column;gap:.8rem}
+.pane > *{flex:none}   /* never squeeze the summary: the page scrolls instead */
+.pane-title{font-size:3rem;font-weight:700;margin:.6rem 0 .5rem;text-align:center}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.3rem .9rem}
+.sub-row{display:flex;align-items:center;gap:.4rem;margin-top:.8rem}
+.sub-row .spacer{flex:1}
+.sub-title{font-size:1.2rem;color:var(--dim);font-weight:600;margin:.8rem 0 .1rem;display:flex;align-items:center;gap:.6rem}
+.sub-row .sub-title{margin:0}
+.sub-title::before{content:"";width:.55rem;height:.55rem;background:var(--red);transform:rotate(45deg);flex:none}
+.hint-txt{color:var(--faint);font-size:1rem}
+.opt-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.opt,.tile{background:var(--panel);border:2px solid var(--line);border-radius:14px;text-align:start;display:flex;flex-direction:column;gap:.3rem;
+  transition:border-color .15s,background .15s;position:relative}
+.opt{padding:1rem 1.3rem}
+.opt b{font-size:1.55rem}
+.opt span{color:var(--dim);font-size:1.05rem;line-height:1.55}
+.opt:hover,.tile:hover{border-color:var(--line2)}
+.opt.on,.tile.on{border-color:var(--gold);background:color-mix(in srgb, var(--gold) 10%, var(--panel))}
+.opt.on::after,.tile.on::after{content:"✓";position:absolute;top:.6rem;left:.8rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--gold);color:#22180c;
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:700}
+.tile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.tile-grid.three{grid-template-columns:repeat(3,1fr)}
+.tile{padding:.85rem 1.1rem}
+.tile b{font-size:1.4rem;color:var(--dim)}
+.tile.on b{color:var(--ink)}
+.tile small{color:var(--faint);font-size:.95rem;font-variant-numeric:tabular-nums}
+.tile.on small{color:var(--gold)}
+.tile .lv{margin-bottom:.2rem}
+.summary{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.srow{display:flex;align-items:center;gap:1rem;padding:.8rem 1.4rem;border-bottom:1px solid var(--line);font-size:1.25rem;min-height:4rem}
+.summary > .srow:last-child{border-bottom:none}
+.srow .k{color:var(--dim);width:9.5rem;flex:none}
+.srow .v{flex:1;line-height:1.5}
+.srow .v small{color:var(--faint)}
+.more{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 1.4rem}
+.more summary{cursor:pointer;color:var(--dim);font-size:1.15rem;padding:.9rem 0;list-style:none;display:flex;align-items:center;gap:.7rem}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"";width:.5rem;height:.5rem;border-inline-start:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;margin-top:-.2rem}
+.more[open] summary::before{transform:rotate(-135deg);margin-top:.2rem}
+.more summary small{color:var(--faint);font-size:.9rem}
+.more[open] summary{color:var(--ink)}
+.more .settings{margin-top:.2rem}
+.more-foot{display:flex;align-items:center;gap:1rem;justify-content:space-between;border-top:1px solid var(--line);margin-top:.9rem;padding:.6rem 0 .9rem}
+.more-foot .fine{margin:0}
+.wiz-foot{display:flex;align-items:center;gap:1.4rem;justify-content:space-between;padding:.9rem 2.4rem 1.2rem;border-top:1px solid var(--line);background:var(--bg2)}
+.pool-line{color:var(--dim);font-size:1.1rem}
+.pool-line b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pool-line .bad{color:var(--danger)}
+.big-btn:not(.go)::after{display:none}
+
+/* ---------- game ---------- */
+#game{padding:0 2.4rem 1.4rem}
+#game > .sadu{margin:0 -2.4rem 1.2rem}
+.topbar{display:flex;align-items:stretch;gap:1.4rem}
+.scores{display:flex;gap:.8rem;flex:1;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:1.1rem;background:var(--panel);border-radius:12px;
+  padding:.5rem 1.3rem .5rem 1rem;border:1px solid var(--line);border-inline-start:6px solid var(--tc);transition:background .25s,border-color .25s}
+.score .nm{font-size:1.65rem;font-weight:600}
+.score .pt{font-size:2.5rem;font-weight:700;min-width:3.2rem;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1}
+.score .key{font-size:.85rem;color:var(--faint);width:1.5rem;height:1.5rem;border:1px solid var(--line2);border-radius:50%;
+  display:flex;align-items:center;justify-content:center}
+.score.active{background:color-mix(in srgb, var(--tc) 16%, var(--panel));border-color:var(--tc)}
+.score.active .key{color:var(--ink);border-color:var(--tc)}
+.score.bump .pt{animation:bump .6s}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35);color:var(--gold)}100%{transform:scale(1)}}
+.meta{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:.3rem;color:var(--dim);font-size:1.2rem}
+.meta .rnd b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.meta .lvl{display:flex;align-items:center;gap:.6rem;font-size:1.2rem;color:var(--ink)}
+.lv{display:inline-flex;gap:.25rem}
+.lv i{width:.6rem;height:.6rem;transform:rotate(45deg);background:var(--line2)}
+.lv1 i:nth-child(-n+1),.lv2 i:nth-child(-n+2),.lv3 i:nth-child(-n+3){background:var(--gold)}
+
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;min-height:0;position:relative}
+.turn-card{text-align:center;display:flex;flex-direction:column;align-items:center}
+.turn-card .small{font-size:1.7rem;color:var(--dim)}
+.turn-card .who{font-size:7.5rem;font-weight:700;margin:.2rem 0 .8rem;line-height:1.15}
+.turn-card .sadu{width:22rem;height:20px;border-radius:2px}
+.turn-card .press{margin-top:2.2rem;font-size:1.5rem;color:var(--dim)}
+.turn-card .who.all{color:var(--gold);font-size:6.5rem}
+.turn-card .msg{font-size:3.4rem;font-weight:700;margin-bottom:1rem}
+
+.pics{display:flex;align-items:center;justify-content:center;gap:1.6rem;width:100%}
+.pic-wrap{display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.pic-wrap.new{animation:pop .5s cubic-bezier(.2,.8,.25,1)}
+@keyframes pop{0%{opacity:0;transform:translateY(24px) scale(.94)}100%{opacity:1;transform:none}}
+.pic{width:var(--psize,26rem);height:var(--psize,26rem);border-radius:var(--radius);background:var(--card);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
+  box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.05)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic .em{font-size:calc(var(--psize,26rem) * .5);line-height:1}
+.pic .cap{position:absolute;bottom:7%;left:0;right:0;text-align:center;color:#231a12;font-weight:700;font-size:calc(var(--psize,26rem) * .1)}
+.pic.has-cap .em{transform:translateY(-8%)}
+.pic .cap.pill{left:50%;right:auto;transform:translateX(-50%);bottom:6%;background:rgba(22,17,13,.82);color:#fff;
+  padding:.1em .6em;border-radius:.35em;white-space:nowrap;font-size:calc(var(--psize,26rem) * .085)}
+.pic.letter{background:var(--card)}
+.pic.letter::before{content:"";position:absolute;inset:7%;border:2px solid #e6d7bd;border-radius:calc(var(--radius) * .6)}
+.pic.letter .lt{color:var(--red2);font-weight:700;font-size:calc(var(--psize,26rem) * .44);line-height:1;position:relative}
+.pic.letter .lt.long{font-size:calc(var(--psize,26rem) * .26)}
+.pic.desc{background:var(--card2)}
+.pic.desc::before{content:"";position:absolute;inset:6%;border:2px dashed #c9b99f;border-radius:calc(var(--radius) * .6)}
+.pic.desc .d{color:#3b2e22;font-weight:600;font-size:calc(var(--psize,26rem) * .095);text-align:center;padding:0 12%;line-height:1.4;position:relative}
+.pic.desc .tag{position:absolute;top:9%;left:50%;transform:translateX(-50%);font-size:calc(var(--psize,26rem) * .055);
+  color:#8a7660;letter-spacing:.04em;font-weight:600}
+.pic.flip > *{transform:rotate(180deg)}
+.pic-word{font-size:2.3rem;font-weight:700;color:var(--gold);min-height:3rem}
+.plus{font-size:3rem;color:var(--gold);opacity:.7;font-weight:300;margin-bottom:3.9rem}
+.slot{width:var(--psize,26rem);height:var(--psize,26rem);border-radius:var(--radius);background:var(--bg2);
+  border:2px dashed var(--line2);box-shadow:inset 0 6px 24px rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;font-size:calc(var(--psize,26rem) * .32);font-weight:700;color:var(--line2);
+  margin-bottom:3.9rem;font-variant-numeric:tabular-nums}
+
+.hintrow{display:flex;gap:1.8rem;justify-content:center;flex-wrap:wrap;direction:rtl}
+.hword{display:flex;gap:.4rem}
+.hbox{width:3.5rem;height:4.1rem;border-radius:8px;background:var(--panel);border:1px solid var(--line);border-bottom:3px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:700;color:var(--ink)}
+.answer{font-size:5.2rem;font-weight:700;color:var(--ink);text-align:center;line-height:1.2;max-width:90%}
+.answer.long{font-size:3.8rem}
+.won{font-size:1.6rem;color:var(--dim);display:flex;align-items:center;gap:.7rem;margin-top:-.6rem}
+.won b{color:var(--tc);font-weight:700}
+.won .pts{background:color-mix(in srgb, var(--tc) 22%, transparent);color:var(--ink);border-radius:8px;padding:.05rem .65rem;font-weight:700}
+.note{font-size:1.8rem;color:var(--dim);text-align:center}
+.banner{font-size:2.2rem;font-weight:700;padding:.5rem 2rem;border-radius:10px;background:var(--red2);color:#fff;
+  display:flex;align-items:center;gap:1rem}
+.banner span{opacity:.75;font-weight:400}
+
+.bottombar{display:flex;align-items:center;gap:1.6rem;padding-top:.4rem}
+.timer{flex:1;height:.85rem;background:var(--panel2);border-radius:999px;overflow:hidden}
+.timer i{display:block;height:100%;background:var(--gold);border-radius:999px;transition:width .25s linear}
+.timer.low i{background:var(--danger)}
+.tnum{font-size:3rem;font-weight:700;min-width:5rem;text-align:center;font-variant-numeric:tabular-nums;line-height:1}
+.timer.low ~ .tnum,.tnum.low{color:var(--danger)}
+.value{font-size:1.3rem;color:var(--dim);display:flex;align-items:baseline;gap:.5rem}
+.value b{color:var(--gold);font-size:2.2rem;font-variant-numeric:tabular-nums}
+.keys-hint{position:absolute;bottom:.4rem;left:1.2rem;color:var(--faint);font-size:.9rem}
+
+/* ---------- quiz (سؤال وجواب) ---------- */
+.quiz{display:flex;flex-direction:column;align-items:center;gap:2.2rem;width:100%}
+.answer.qa{color:var(--gold)}
+.qq{font-size:4.2rem;font-weight:700;text-align:center;line-height:1.5;max-width:92%}
+.qq.long{font-size:3.3rem}
+.qq.who{font-size:2.6rem;color:var(--gold)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.6rem;width:min(100%,100rem)}
+.choices.tf{width:min(100%,62rem)}
+.choice{display:flex;align-items:center;gap:1.2rem;background:var(--panel);border:1px solid var(--line2);border-radius:16px;
+  padding:1.1rem 1.6rem;font-size:2.7rem;font-weight:600;line-height:1.3;transition:opacity .3s,background .3s,border-color .3s}
+.choice b{width:3.4rem;height:3.4rem;border-radius:50%;background:var(--gold);color:#22180c;display:flex;align-items:center;justify-content:center;
+  font-size:1.9rem;flex:none}
+.choices.tf .choice{justify-content:center;font-size:3.6rem;padding:1.5rem}
+.choice.right{background:color-mix(in srgb, var(--green) 32%, var(--panel));border-color:var(--green);box-shadow:0 0 0 3px var(--green)}
+.choice.right b{background:var(--green);color:#fff}
+.choice.dim{opacity:.32}
+.choice.cut{opacity:.15}
+.choice.cut span{text-decoration:line-through}
+.clues{display:flex;flex-direction:column;gap:1rem;width:min(100%,92rem)}
+.clue{display:flex;align-items:center;gap:1.3rem;background:var(--panel);border:1px solid var(--line2);border-radius:14px;
+  padding:1rem 1.6rem;font-size:2.7rem;font-weight:600;min-height:5.6rem;line-height:1.35}
+.clue span{width:3rem;height:3rem;border-radius:50%;background:var(--gold);color:#22180c;display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;flex:none;font-variant-numeric:tabular-nums}
+.clue.slot2{background:var(--bg2);border-style:dashed;box-shadow:inset 0 4px 16px rgba(0,0,0,.3)}
+.clue.slot2 span{background:var(--line);color:var(--faint)}
+.clue.new{animation:pop .5s cubic-bezier(.2,.8,.25,1)}
+#library .lq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;cursor:pointer;transition:border-color .15s}
+#library .lq:hover{border-color:var(--gold)}
+#library .lq .qt{font-size:1.15rem;font-weight:600;line-height:1.6}
+#library .lq .qx{color:var(--dim);font-size:.95rem;margin-top:.2rem;line-height:1.6}
+#library .lq .la{font-size:1.2rem;font-weight:700;color:var(--gold);margin-top:.3rem}
+#library .lq .lm{color:var(--faint);font-size:.9rem;margin-top:.2rem}
+#library .switch{display:flex;gap:.6rem;margin:.6rem 0}
+#library .switch a{color:var(--dim);border:1px solid var(--line2);border-radius:10px;padding:.4rem 1rem;text-decoration:none}
+#library .switch a.on{background:var(--gold);color:#22180c;border-color:var(--gold);font-weight:700}
+#host .qopts{font-size:1.2rem;margin:.3rem 0;line-height:1.7}
+#host .qopts .r{color:var(--green);font-weight:700}
+
+/* ---------- الكلمة الممنوعة ---------- */
+.fcard{width:min(92%,44rem);background:var(--card);color:#231a12;border-radius:26px;padding:1.8rem 2.4rem 2rem;text-align:center;
+  box-shadow:0 26px 60px rgba(0,0,0,.5);animation:pop .4s cubic-bezier(.2,.8,.25,1)}
+.fcard .fw{font-size:5rem;font-weight:700;line-height:1.2;color:var(--red2);padding-bottom:1rem;border-bottom:3px dashed #d9c7a8;margin-bottom:1rem}
+.fcard .fw.long{font-size:3.9rem}
+.fcard .fno{display:flex;flex-direction:column;gap:.35rem}
+.fcard .fno span{font-size:2.3rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:.8rem}
+.fcard .fno span::before{content:"✕";color:var(--red);font-size:.75em;font-weight:700}
+.fcard.cover{background:var(--panel);color:var(--ink);border:2px solid var(--line2);padding:0 2rem 2.2rem;overflow:hidden}
+.fcard.cover .sadu{height:34px;margin:0 -2rem 2.4rem}
+.fcard.cover .fb1{font-size:3rem;font-weight:700}
+.fcard.cover .fb2{font-size:1.5rem;color:var(--dim);margin-top:.8rem;line-height:1.6}
+.ftally{display:flex;gap:1rem;font-size:1.9rem;font-weight:700}
+.ftally span{padding:.3rem 1.3rem;border-radius:12px;background:var(--panel);border:1px solid var(--line2);font-variant-numeric:tabular-nums}
+.ftally .ok{color:var(--green)}
+.ftally .no{color:var(--danger)}
+.ftally .skip{color:var(--dim)}
+.fdone{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;max-width:92%}
+.fdone span{font-size:1.5rem;font-weight:600;padding:.3rem 1rem;border-radius:10px;background:var(--panel);border:1px solid var(--line2)}
+.fdone .ok{border-color:var(--green);background:color-mix(in srgb, var(--green) 22%, var(--panel))}
+.fdone .no{border-color:var(--danger);background:color-mix(in srgb, var(--danger) 18%, var(--panel));text-decoration:line-through}
+.fdone .skip{color:var(--faint)}
+.fsum{display:flex;flex-direction:column;align-items:center;gap:1.2rem;width:100%}
+.fsum .t{font-size:2rem;color:var(--dim)}
+.fsum .tm{font-size:5.4rem;font-weight:700;line-height:1.1}
+.fsum .pts{font-size:2.6rem;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.fsum .fdone span{font-size:2rem;padding:.4rem 1.2rem}
+.fsum .press{font-size:1.5rem;color:var(--dim);margin-top:.6rem}
+.frule{font-size:1.4rem;color:var(--faint);margin-top:1.2rem}
+#host .fhc{text-align:center}
+#host .fhc .fw{font-size:3.4rem;font-weight:700;color:var(--gold);margin:.1rem 0 .5rem}
+#host .fhc .fno{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.7rem}
+#host .fhc .fno span{font-size:1.75rem;font-weight:600}
+#host .fhc .fno span::before{content:"✕  ";color:var(--danger)}
+#host .fbtns{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.6rem;margin:.6rem 0 .9rem}
+#host .fbtns button{padding:1.4rem .4rem;border-radius:12px;border:none;font-size:1.55rem;font-weight:700;color:#fff}
+#host .fbtns .ok{background:var(--green)}
+#host .fbtns .no{background:var(--red)}
+#host .fbtns .skip{background:var(--panel2);color:var(--ink);border:1px solid var(--line2)}
+#host .fbig{display:block;width:100%;padding:1.3rem;border:none;border-radius:12px;background:var(--red);color:#fff;font-size:1.6rem;font-weight:700;margin:.6rem 0}
+#host .fdone{justify-content:flex-start;max-width:none;margin:.4rem 0}
+#host .fdone span{font-size:1.15rem}
+
+/* ---------- overlays ---------- */
+.overlay{position:absolute;inset:0;background:rgba(12,9,7,.84);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:10}
+.ov-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:2rem 2.6rem;min-width:40rem;max-width:80vw;max-height:88vh;overflow:auto;
+  box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.ov-box h2{margin-top:0;font-size:2rem;font-weight:700}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:.65rem 1.6rem;font-size:1.25rem;align-items:center}
+kbd{display:inline-block;background:var(--bg2);border:1px solid var(--line2);border-bottom-width:3px;border-radius:7px;padding:.05rem .6rem;
+  font-family:inherit;font-weight:600;white-space:nowrap;color:var(--ink);font-size:.95em}
+.keys kbd{justify-self:start}
+.board{display:flex;flex-direction:column;gap:.7rem;min-width:46rem}
+.board .ttl{font-size:3rem;font-weight:700;text-align:center;margin:0 0 .4rem}
+.board .sadu{width:20rem;height:20px;margin:0 auto 1.4rem;border-radius:2px}
+.brow{display:flex;align-items:center;gap:1.2rem;font-size:2.3rem;font-weight:600;padding:.7rem 1.4rem;border-radius:12px;
+  background:var(--bg2);border:1px solid var(--line);border-inline-start:6px solid var(--tc)}
+.brow .rank{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--panel2);color:var(--dim);font-size:1.3rem;
+  display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.brow .nm{flex:1}
+.brow .sc{font-weight:700;font-variant-numeric:tabular-nums}
+.brow.win{background:color-mix(in srgb, var(--gold) 14%, var(--bg2));border-color:var(--gold);border-inline-start-color:var(--tc);font-size:2.8rem}
+.brow.win .rank{background:var(--gold);color:#22180c}
+.board .note{font-size:1.3rem;margin-top:1rem}
+.paused{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(12,9,7,.7);
+  font-size:4rem;font-weight:700;color:var(--ink);letter-spacing:.02em;border-radius:12px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-5vh;width:.9rem;height:.9rem;animation:fall linear forwards;transform:rotate(45deg)}
+@keyframes fall{to{transform:translateY(115vh) rotate(585deg)}}
+
+/* ---------- host window ---------- */
+body.host{overflow:auto;font-size:18px}
+#host{padding:0 1.2rem 1.2rem;position:static}
+#host > .sadu{margin:0 -1.2rem 1rem}
+#host .hd{display:flex;justify-content:space-between;align-items:center;color:var(--dim)}
+#host .hd b{font-size:1.35rem;color:var(--ink)}
+#host .conn{font-size:.95rem;display:flex;align-items:center;gap:.5rem}
+#host .conn i{width:.65rem;height:.65rem;border-radius:50%;background:var(--danger)}
+#host .conn.on i{background:var(--green)}
+#host .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin:.9rem 0}
+#host .ph{font-size:1.15rem;margin:.6rem 0;color:var(--dim)}
+#host .ph b{color:var(--ink)}
+#host .ans{font-size:2.6rem;font-weight:700;color:var(--gold);margin:.1rem 0 .3rem}
+#host .ans.hid{font-size:1.5rem;font-weight:600;color:var(--dim)}
+#host .parts{font-size:1.4rem;margin:.3rem 0}
+#host .hnote{color:var(--dim);font-size:1.1rem}
+#host .hbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.9rem 0}
+#host .hbtns button{padding:.8rem .4rem;border-radius:10px;border:1px solid var(--line2);background:var(--panel);font-size:1.05rem}
+#host .hbtns button:hover{background:var(--panel2)}
+#host .hbtns button.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+#host .tscores{display:flex;flex-direction:column;gap:.5rem}
+#host .ts{display:flex;align-items:center;gap:.7rem;background:var(--panel);border:1px solid var(--line);border-inline-start:5px solid var(--tc);border-radius:10px;padding:.5rem .8rem;font-size:1.25rem}
+#host .ts .nm{flex:1;font-weight:600}
+#host .ts .sc{font-size:1.6rem;font-weight:700;min-width:3rem;text-align:center;font-variant-numeric:tabular-nums}
+#host .ts button{border:none;border-radius:8px;padding:.5rem .9rem;font-size:1.05rem;color:#fff}
+#host .ts .ok{background:var(--green)}
+#host .ts .mi{background:var(--panel2);color:var(--ink);border:1px solid var(--line2)}
+
+/* ---------- library ---------- */
+body.lib{overflow:auto}
+#library{position:static;padding:0 2rem 2rem;font-size:16px}
+#library > .sadu{margin:0 -2rem 1.2rem}
+#library h1{margin:.2rem 0;font-weight:700}
+#library .lcat{margin:1.8rem 0 .7rem;font-size:1.4rem;font-weight:600;display:flex;align-items:center;gap:.6rem}
+#library .lcat::before{content:"";width:.55rem;height:.55rem;background:var(--red);transform:rotate(45deg)}
+#library .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:.8rem}
+#library .lp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;transition:border-color .15s}
+#library .lp:hover{border-color:var(--gold)}
+#library .lp .pics{justify-content:flex-start;gap:.4rem;--psize:6.5rem}
+#library .lp .pic{box-shadow:none;border-radius:10px}
+#library .lp .pic-wrap{animation:none;gap:.2rem}
+#library .lp .pic-word{font-size:.95rem;min-height:0}
+#library .lp .plus{display:none}
+#library .lp .la{font-size:1.3rem;font-weight:700;margin-top:.4rem}
+#library .lp .lm{color:var(--dim);font-size:.95rem}
+#library .missing{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-top:.8rem;line-height:1.9}
+#library .missing code{background:var(--bg2);border-radius:6px;padding:.1rem .45rem;margin-inline-end:.3rem;direction:ltr;display:inline-block}
+
+/* =====================================================================
+   Phone: the same page, laid out for narrow screens (a phone as the host screen,
+   or a phone on its own). Wide screens (TV, laptop, DeX on the TV) never see this.
+   ===================================================================== */
+.phone-host,.ph-only,.touchbar,.off-status:empty{display:none}
+.off-status{color:var(--faint);font-size:.95rem;padding:.5rem 1rem;display:inline-flex;align-items:center}
+.off-status.ok{color:var(--green)}
+@media (max-width: 760px){
+  .home{justify-content:flex-start;gap:1.1rem;padding:1rem 1rem 0;overflow:auto}
+  .home-title{font-size:2.4rem}
+  .phone-host{display:flex;flex-direction:column;gap:.3rem;width:100%;text-align:start;background:color-mix(in srgb, var(--green) 14%, var(--panel));
+    border:1px solid var(--green);border-radius:14px;padding:.9rem 1.1rem;color:var(--ink);flex:none}
+  .phone-host b{font-size:1.25rem}
+  .phone-host span{font-size:.92rem;color:var(--dim);line-height:1.6}
+  .game-cards{flex-direction:column;gap:.7rem;width:100%;flex:none}
+  .game-card{width:100%;display:grid;grid-template-columns:6.2rem 1fr;column-gap:1rem;row-gap:.15rem;align-items:center;text-align:start;padding:.75rem;border-radius:16px}
+  .game-card:hover,.game-card:focus-visible{transform:none}
+  .gc-art{grid-row:1 / span 3;margin:0;aspect-ratio:1;border-radius:10px}
+  .gc-art.pics4{gap:2px}
+  .gc-art.qart{padding:.55rem}
+  .qart .qbar{height:.45rem;margin-bottom:.3rem}
+  .qart .qbar.s{margin-bottom:.5rem}
+  .qart .qopts{gap:.25rem}
+  .qart .qopts i{height:1rem;border-radius:4px}
+  .fart .mc{width:62%;gap:.22rem;border-radius:6px}
+  .fart .mc b{font-size:.8rem;margin:0}
+  .fart .mc i{height:.22rem}
+  .fart .mc i::before{font-size:.45rem;right:-.6rem}
+  .gc-name{font-size:1.4rem}
+  .gc-desc{font-size:.88rem;min-height:0;max-width:none;line-height:1.5}
+  .gc-count{font-size:.82rem}
+  .resume-card{width:100%;font-size:1rem;padding:.7rem 1rem;flex:none}
+  .home-foot{flex-wrap:wrap;padding:.4rem .5rem .8rem;gap:.1rem}
+  .home-foot .link{font-size:.9rem;padding:.4rem .6rem}
+  .home-foot kbd{display:none}
+  .wiz-top{grid-template-columns:auto 1fr;gap:.6rem;padding:.7rem .9rem .2rem}
+  .wiz-game{display:none}
+  .back{font-size:.95rem;padding:.4rem .8rem}
+  .dots{justify-self:end;gap:.35rem}
+  .dot{font-size:0;gap:.35rem;padding:.2rem}
+  .dot.on{font-size:.95rem}
+  .dot i{width:1.8rem;height:1.8rem;font-size:.85rem}
+  .dots .sep{width:.9rem}
+  .wiz-body{padding:.3rem .9rem 1rem}
+  .pane-title{font-size:1.9rem;margin:.3rem 0 .2rem}
+  .panel{padding:.8rem .8rem .6rem}
+  .team-row{flex-wrap:wrap;gap:.4rem .6rem;margin-bottom:.8rem}
+  .team-row input{flex:1 1 100%;font-size:1.15rem}
+  .opt-cards{grid-template-columns:1fr}
+  .opt b{font-size:1.3rem}
+  .opt span{font-size:.92rem}
+  .tile-grid{grid-template-columns:1fr 1fr;gap:.5rem}
+  .tile-grid.three{grid-template-columns:repeat(3,1fr)}
+  .tile{padding:.6rem .7rem}
+  .tile b{font-size:1.1rem}
+  .tile small{font-size:.8rem}
+  .opt.on::after,.tile.on::after{width:1.3rem;height:1.3rem;font-size:.8rem;top:.45rem;left:.5rem}
+  .sub-row{flex-wrap:wrap}
+  .hint-txt{font-size:.85rem}
+  .srow{flex-wrap:wrap;gap:.2rem .8rem;padding:.65rem .9rem;font-size:1.05rem;min-height:0}
+  .srow .k{width:auto;flex:1 0 auto}
+  .srow .v{order:3;flex:1 1 100%}
+  .settings{grid-template-columns:1fr}
+  .more{padding:0 .9rem}
+  .more summary{font-size:1.05rem;flex-wrap:wrap}
+  .more-foot{flex-wrap:wrap}
+  .wiz-foot{padding:.6rem .9rem .8rem;gap:.8rem}
+  .pool-line{font-size:.88rem}
+  .big-btn{padding:.75rem 1.4rem;font-size:1.25rem;flex:none}
+
+  /* the game screen, when the phone itself is the screen */
+  #game{padding:0 .7rem .6rem}
+  #game > .sadu{margin:0 -.7rem .6rem}
+  .topbar{flex-direction:column;gap:.4rem}
+  .scores{gap:.35rem}
+  .score{padding:.3rem .6rem;gap:.5rem;border-inline-start-width:4px}
+  .score .nm{font-size:1rem}
+  .score .pt{font-size:1.4rem;min-width:2rem}
+  .score .key{display:none}
+  .meta{flex-direction:row;justify-content:space-between;align-items:center;font-size:.9rem}
+  .meta .lvl{font-size:.9rem}
+  .stage{gap:.9rem}
+  .pics{--psize:8rem;gap:.4rem;flex-wrap:wrap}
+  .pic-word{font-size:1.1rem;min-height:1.4rem}
+  .plus{font-size:1.4rem;margin-bottom:1.8rem}
+  .slot{margin-bottom:1.8rem}
+  .turn-card .small{font-size:1.1rem}
+  .turn-card .who{font-size:3.4rem}
+  .turn-card .who.all{font-size:3rem}
+  .turn-card .sadu{width:12rem}
+  .turn-card .press{font-size:1rem;margin-top:1.2rem}
+  .turn-card .msg{font-size:2rem}
+  .hintrow{gap:.7rem}
+  .hbox{width:1.9rem;height:2.3rem;font-size:1.3rem}
+  .answer{font-size:2.6rem}
+  .answer.long{font-size:2rem}
+  .won{font-size:1rem}
+  .note{font-size:1.05rem}
+  .banner{font-size:1.2rem;padding:.4rem 1rem}
+  .quiz{gap:1rem}
+  .qq{font-size:1.8rem}
+  .qq.long{font-size:1.5rem}
+  .qq.who{font-size:1.3rem}
+  .choices{grid-template-columns:1fr;gap:.5rem}
+  .choice{font-size:1.3rem;padding:.6rem .9rem;gap:.7rem}
+  .choice b{width:2rem;height:2rem;font-size:1.1rem}
+  .choices.tf .choice{font-size:1.7rem;padding:.8rem}
+  .clues{gap:.5rem}
+  .clue{font-size:1.2rem;padding:.6rem .9rem;min-height:3rem;gap:.7rem}
+  .clue span{width:1.9rem;height:1.9rem;font-size:1rem}
+  .fcard{padding:1.1rem 1.2rem 1.3rem;border-radius:18px}
+  .fcard .fw{font-size:2.8rem}
+  .fcard .fw.long{font-size:2.2rem}
+  .fcard .fno span{font-size:1.5rem}
+  .fcard.cover{padding:0 1.2rem 1.3rem}
+  .fcard.cover .sadu{margin:0 -1.2rem 1.4rem}
+  .fcard.cover .fb1{font-size:1.9rem}
+  .fcard.cover .fb2{font-size:1rem}
+  .ftally{font-size:1.2rem;gap:.5rem}
+  .fdone span{font-size:1rem}
+  .fsum .tm{font-size:3rem}
+  .fsum .pts{font-size:1.6rem}
+  .fsum .fdone span{font-size:1.15rem}
+  .frule{font-size:.95rem}
+  .board{min-width:0;width:100%}
+  .brow{font-size:1.4rem}
+  .brow.win{font-size:1.6rem}
+  .board .ttl{font-size:2rem}
+  .bottombar{gap:.8rem}
+  .tnum{font-size:1.8rem;min-width:2.6rem}
+  .value{font-size:.95rem}
+  .value b{font-size:1.4rem}
+  .keys-hint{display:none}
+  .ov-box{min-width:0;max-width:94vw;padding:1.2rem}
+  .keys{font-size:1rem}
+  .touchbar{display:grid;gap:.45rem;padding-top:.6rem}
+  .touchbar button{padding:.85rem .3rem;border-radius:12px;border:1px solid var(--line2);background:var(--panel);font-size:1.05rem;font-weight:600}
+  .touchbar .pri{background:var(--red);border-color:var(--red);color:#fff}
+  .touchbar .ok{background:var(--green);border-color:var(--green);color:#fff}
+  .touchbar .no{background:var(--red);border-color:var(--red);color:#fff}
+  .touchbar .tip{grid-column:1 / -1;font-size:.85rem;color:var(--dim);text-align:center}
+  .score{cursor:pointer}
+
+  /* host screen on a phone */
+  body.host{font-size:15px}
+  #host{padding:0 .8rem 1rem}
+  #host > .sadu{margin:0 -.8rem .7rem}
+  #host .hd{flex-wrap:wrap;gap:.3rem}
+  #host .hbtns{grid-template-columns:1fr 1fr}
+  #host .hbtns button{padding:.9rem .3rem}
+  #host .fbtns{grid-template-columns:1fr 1fr}
+  #host .fbtns .ok{grid-column:1 / -1;padding:1.7rem .4rem;font-size:2rem}
+  #host .fhc .fw{font-size:2.8rem}
+  #host .ans{font-size:2.1rem}
+  #host .ts button{padding:.7rem 1rem}
+  .ph-only{display:inline-flex}
+
+  /* library */
+  #library{padding:0 .8rem 1.5rem}
+  #library .lgrid{grid-template-columns:1fr}
+}
+/* touch screens have no keyboard: hide the key hints */
+@media (hover: none){
+  .keys-hint,#host .keyhelp{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= SETUP: home (pick a game) → 1 teams → 2 what to play → 3 ready ================= -->
+<section id="setup" class="screen hidden">
+  <div class="sadu"></div>
+
+  <!-- home: only the two games, a resume card and a few quiet links -->
+  <div class="step" id="stepHome">
+    <div class="home">
+      <button class="phone-host" id="phoneHostBtn"><b>خلّ هذا الجوال شاشة المقدّم</b>
+        <span>اللعبة شغالة على التلفزيون (DeX) بنفس المتصفح؟ اضغط هنا وتصير شاشة الجوال للأجوبة والأزرار.</span></button>
+      <h1 class="home-title">وش نلعب <span>الليلة؟</span></h1>
+      <div class="game-cards">
+        <button class="game-card" id="pickRebus">
+          <div class="gc-art pics4"><img src="images/palm.jpg" alt=""><img src="images/coffee.jpg" alt=""><img src="images/falcon.jpg" alt=""><img src="images/moon.jpg" alt=""></div>
+          <div class="gc-name">ألغاز الصور</div>
+          <div class="gc-desc">كل صورة كلمة. اجمعوا الكلمات وطلّعوا الجواب.</div>
+          <div class="gc-count" id="cntRebus"></div>
+        </button>
+        <button class="game-card" id="pickQuiz">
+          <div class="gc-art qart"><div class="qbar"></div><div class="qbar s"></div><div class="qopts"><i></i><i class="ok"></i><i></i><i></i></div></div>
+          <div class="gc-name">سؤال وجواب</div>
+          <div class="gc-desc">إسلامية، تراث وأمثال، لغة وشعر، ثقافة عامة، رياضة وألغاز.</div>
+          <div class="gc-count" id="cntQuiz"></div>
+        </button>
+        <button class="game-card" id="pickForbid">
+          <div class="gc-art fart"><div class="mc"><b>قهوة</b><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="gc-name">الكلمة الممنوعة</div>
+          <div class="gc-desc">واحد يوصف الكلمة لفريقه بدون ما يقول الكلمات الممنوعة.</div>
+          <div class="gc-count" id="cntForbid"></div>
+        </button>
+      </div>
+      <button class="resume-card hidden" id="resumeBtn"></button>
+    </div>
+    <div class="home-foot">
+      <button class="link" id="libBtn">المكتبة</button>
+      <button class="link" id="hostBtn">شاشة المقدّم<kbd>O</kbd></button>
+      <button class="link" id="fsBtn">ملء الشاشة<kbd>F</kbd></button>
+      <button class="link" id="helpBtn">الاختصارات<kbd>?</kbd></button>
+      <span class="off-status" id="offStatus"></span>
+    </div>
+  </div>
+
+  <!-- steps 1–3 -->
+  <div class="step hidden" id="stepWizard">
+    <header class="wiz-top">
+      <button class="back" id="backBtn"><span>→</span> رجوع</button>
+      <div class="dots" id="wizDots"></div>
+      <div class="wiz-game" id="wizGame"></div>
+    </header>
+    <div class="wiz-body">
+
+      <div class="pane" data-step="1">
+        <h2 class="pane-title">مين بيلعب؟</h2>
+        <div class="panel">
+          <div id="teamList"></div>
+          <button class="btn add" id="addTeam">+ إضافة فريق</button>
+        </div>
+        <h3 class="sub-title" id="modeTitle">طريقة اللعب</h3>
+        <div class="opt-cards" id="modeCards"></div>
+      </div>
+
+      <div class="pane" data-step="2">
+        <h2 class="pane-title" id="catTitle"></h2>
+        <div class="sub-row"><h3 class="sub-title">الفئات</h3><span class="spacer"></span><button class="link" id="allCats"></button><button class="link" id="libBtn2"></button></div>
+        <div class="tile-grid" id="catChips"></div>
+        <div class="sub-row"><h3 class="sub-title">الصعوبة</h3><span class="spacer"></span><span class="hint-txt">اختاروا أكثر من وحدة عشان تجي مخلوطة</span></div>
+        <div class="tile-grid three" id="levelChips"></div>
+      </div>
+
+      <div class="pane" data-step="3">
+        <h2 class="pane-title">جاهزين؟</h2>
+        <div class="summary">
+          <div id="sumRows"></div>
+          <div class="srow" id="rowRounds"><span class="k">عدد الجولات</span><span class="v" id="roundsNote"></span><div class="stepper" data-k="rounds" data-min="1" data-max="30" data-step="1"></div></div>
+          <div class="srow hidden" id="rowBuzz"><span class="k" id="lblBuzz">عدد الألغاز</span><span class="v"></span><div class="stepper" data-k="buzzN" data-min="3" data-max="60" data-step="1"></div></div>
+        </div>
+        <details class="more" id="more">
+          <summary>إعدادات إضافية <small id="moreSub">الوقت، السرقة، المقدّم، تصفير المستخدمة</small></summary>
+          <div class="settings">
+            <div class="row"><label id="lblTime">وقت اللغز (ث)</label><div class="stepper" id="timeStepper" data-k="time" data-min="15" data-max="300" data-step="15"></div></div>
+            <div class="row" id="rowSteal"><label>وقت السرقة (ث)</label><div class="stepper" data-k="steal" data-min="0" data-max="120" data-step="5"></div></div>
+            <div class="row" id="rowAuto"><label>الصورة التالية (ث)</label><div class="stepper" data-k="auto" data-min="0" data-max="30" data-step="1"></div></div>
+            <div class="row" id="rowHostPlays"><label class="tog"><input type="checkbox" id="hostPlays">المقدّم يلعب معنا</label></div>
+          </div>
+          <div class="fine" id="levelFine"></div>
+          <div class="more-foot"><span class="fine" id="usedInfo"></span><button class="btn warn" id="resetUsed"></button></div>
+        </details>
+      </div>
+
+    </div>
+    <footer class="wiz-foot">
+      <span class="pool-line" id="poolInfo"></span>
+      <button class="big-btn" id="nextBtn">التالي</button>
+    </footer>
+  </div>
+</section>
+
+<!-- ================= GAME ================= -->
+<section id="game" class="screen hidden">
+  <div class="sadu thin"></div>
+  <div class="topbar">
+    <div class="scores" id="scores"></div>
+    <div class="meta"><div class="rnd" id="roundInfo"></div><div class="lvl" id="lvlInfo"></div></div>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="bottombar" id="bottombar">
+    <div class="tnum" id="tnum"></div>
+    <div class="timer" id="timer"><i id="tbar"></i></div>
+    <div class="value" id="value"></div>
+  </div>
+  <div class="touchbar" id="touchbar"></div>
+  <div class="keys-hint"><kbd>?</kbd> الاختصارات</div>
+</section>
+
+<!-- ================= HOST ================= -->
+<section id="host" class="hidden"></section>
+
+<!-- ================= LIBRARY ================= -->
+<section id="library" class="hidden"></section>
+
+<div id="overlay" class="overlay hidden"></div>
+
+<script src="data/images.js"></script>
+<script src="data/bank.js"></script>
+<script src="data/puzzles.js"></script>
+<!-- more puzzle files: each one adds pictures to BANK and puzzles to PUZZLES. Add a line here for every new file. -->
+<script src="data/batch2.js"></script>
+<!-- quiz questions (سؤال وجواب) -->
+<script src="data/quiz.js"></script>
+<!-- word cards for الكلمة الممنوعة -->
+<script src="data/forbid.js"></script>
+<script>
+"use strict";
+const BANK = window.BANK || {}, PUZZLES = window.PUZZLES || [], CATS = window.CATEGORIES || {};
+const QUIZ = window.QUIZ || [], QCATS = window.QUIZ_CATS || {};
+const FORBID = window.FORBID || [], FCATS = window.FORBID_CATS || {};
+const FPTS = 10, FMINUS = 5;   // الكلمة الممنوعة: a right guess +10, a forbidden word −5, a skip 0
+const LEVELS = {1:"سهل", 2:"متوسط", 3:"صعب"};
+const POINTS = {1:10, 2:20, 3:30}, HINT_COST = 5, MIN_POINTS = 5, ADJ = 5;
+const COLORS = ["#d8463c","#3f7fe0","#2f9e6a","#e3a63d","#9b5bc9","#e8793a"];
+const OLD_COLORS = ["#e5484d","#3e9bff","#2ec27e","#f2c14e","#b56cf0","#ff8a3d"];   // colours saved by the first version
+const LS = { used:"rebus.used", settings:"rebus.settings", game:"rebus.game" };
+const MODE = location.search.includes("host") ? "host" : location.search.includes("library") ? "library" : "tv";
+const $ = s => document.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+/* ================= pictures ================= */
+const EXTS = ["webp","jpg","jpeg","png"];
+const imgCache = {}; // id -> url | null
+function picEl(id){
+  const b = BANK[id] || { word:id, desc:id };
+  const box = el("div","pic");
+  if (b.letter){
+    box.classList.add("letter");
+    box.appendChild(el("div","lt" + (b.letter.length > 2 ? " long" : ""), esc(b.letter)));
+    return box;
+  }
+  const placeholder = () => {
+    box.innerHTML = "";
+    if (b.emoji){
+      box.classList.add("emoji-ph");
+      box.appendChild(el("div","em emoji", b.emoji));
+      if (b.caption){ box.classList.add("has-cap"); box.appendChild(el("div","cap", esc(b.caption))); }
+    } else {
+      box.classList.add("desc");
+      box.appendChild(el("div","tag","صورة"));
+      box.appendChild(el("div","d", esc(b.desc || b.word)));
+      if (b.caption) box.appendChild(el("div","cap pill", esc(b.caption)));
+    }
+  };
+  if (b.flip) box.classList.add("flip");
+  if (imgCache[id] === null){ placeholder(); return box; }
+  const img = new Image();
+  let i = 0;
+  const known = !b.img && window.IMG_FILES && window.IMG_FILES[b.same || id];
+  const tryNext = () => {
+    if (imgCache[id]) { img.src = imgCache[id]; return; }
+    if (known && i === 0){ img.src = "images/" + known; i = EXTS.length; return; }
+    if (i >= EXTS.length){ imgCache[id] = null; placeholder(); return; }
+    img.src = (b.img || ("images/" + (b.same || id))) + (b.img ? "" : "." + EXTS[i]); i++;
+    if (b.img) i = EXTS.length;
+  };
+  img.onerror = tryNext;
+  img.onload = () => { imgCache[id] = img.src; };
+  img.alt = "";
+  box.appendChild(img);
+  if (b.caption) box.appendChild(el("div","cap pill", esc(b.caption)));   // text that is part of the picture (e.g. MOON)
+  tryNext();
+  return box;
+}
+let justShown = -1;
+function picsRow(parts, shown, words){
+  const row = el("div","pics");
+  const n = parts.length;
+  const k = words && MODE === "tv" ? .78 : 1;   // smaller when the answer is shown under them
+  const sz = NARROW() ? (n >= 4 ? 5.2 : n === 3 ? 6.6 : 9.5) : (n >= 4 ? 19 : n === 3 ? 24 : 28);   // a phone gets small pictures
+  if (MODE !== "library") row.style.setProperty("--psize", sz * k + "rem");
+  parts.forEach((id, i) => {
+    if (i > 0) row.appendChild(el("div","plus","+"));
+    if (i < shown){
+      const w = el("div","pic-wrap" + (i === justShown ? " new" : ""));
+      w.appendChild(picEl(id));
+      w.appendChild(el("div","pic-word", words ? esc((BANK[id]||{}).word || id) : ""));
+      row.appendChild(w);
+    } else {
+      row.appendChild(el("div","slot", String(i + 1)));
+    }
+  });
+  return row;
+}
+
+/* ================= sound ================= */
+let actx = null, muted = false;
+function beep(freq, dur, type="sine", vol=.18, when=0){
+  if (muted) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime + when, o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur);
+  } catch {}
+}
+const SND = {
+  tick: () => beep(880, .08, "square", .06),
+  pic:  () => { beep(520,.12,"triangle",.15); beep(780,.15,"triangle",.12,.08); },
+  win:  () => [523,659,784,1047].forEach((f,i)=>beep(f,.25,"triangle",.18,i*.11)),
+  buzz: () => { beep(150,.6,"sawtooth",.18); beep(110,.6,"sawtooth",.12,.05); },
+  hint: () => beep(660,.15,"sine",.15),
+  ok:   () => { beep(660,.1,"triangle",.16); beep(990,.16,"triangle",.14,.08); },
+  no:   () => beep(140,.45,"sawtooth",.16),
+};
+
+/* ================= messaging (TV <-> host) ================= */
+const BC = ("BroadcastChannel" in window) ? new BroadcastChannel("rebus-game") : null;
+let hostWin = null; const seen = new Set();
+function send(msg){
+  msg.mid = Math.random().toString(36).slice(2);
+  try { BC && BC.postMessage(msg); } catch {}
+  try { if (hostWin && !hostWin.closed) hostWin.postMessage(msg, "*"); } catch {}
+  try { if (window.opener && !window.opener.closed) window.opener.postMessage(msg, "*"); } catch {}
+  try { localStorage.setItem("rebus.msg", JSON.stringify(msg)); } catch {}   // backup path between windows (e.g. DeX TV + phone screen)
+}
+function onMsg(fn){
+  const h = m => { if (!m || !m.mid || seen.has(m.mid)) return; seen.add(m.mid); fn(m); };
+  BC && (BC.onmessage = e => h(e.data));
+  window.addEventListener("message", e => h(e.data));
+  window.addEventListener("storage", e => { if (e.key === "rebus.msg" && e.newValue) { try { h(JSON.parse(e.newValue)); } catch {} } });
+}
+function openHost(){
+  hostWin = window.open("index.html?host", "rebusHost", "width=760,height=980");
+  setTimeout(broadcast, 600);
+}
+
+/* ================= settings ================= */
+const defaults = {
+  teams:[{name:"الصقور", color:COLORS[0]}, {name:"النخيل", color:COLORS[1]}],
+  cats:Object.keys(CATS), levels:[2,3], rounds:5, time:60, steal:20, auto:4,
+  mode:"turns", buzzN:10, hostPlays:false,   // mode: turns = each team in turn, buzz = fastest answer wins
+  game:"rebus", qcats:Object.keys(QCATS),    // game: rebus = picture puzzles, quiz = سؤال وجواب, forbid = الكلمة الممنوعة
+  fcats:Object.keys(FCATS), fwhere:"host", ftime:60   // forbid: where the card shows (host = laptop, tv = the TV), seconds per turn
+};
+let ST = Object.assign({}, defaults, load(LS.settings, {}));
+ST.cats = ST.cats.filter(c => CATS[c]); if (!ST.cats.length) ST.cats = Object.keys(CATS);
+ST.qcats = (ST.qcats || []).filter(c => QCATS[c]); if (!ST.qcats.length) ST.qcats = Object.keys(QCATS);
+ST.fcats = (ST.fcats || []).filter(c => FCATS[c]); if (!ST.fcats.length) ST.fcats = Object.keys(FCATS);
+if ((ST.game === "quiz" && !QUIZ.length) || (ST.game === "forbid" && !FORBID.length)) ST.game = "rebus";
+ST.teams.forEach(t => { const i = OLD_COLORS.indexOf(t.color); if (i >= 0) t.color = COLORS[i]; });
+let used = new Set(load(LS.used, []));
+const saveSettings = () => save(LS.settings, ST);
+const saveUsed = () => save(LS.used, [...used]);
+// the games share teams, scores, timer and levels; the list and the categories differ
+const QZ = g => (g || ST.game) === "quiz";
+const FB = g => (g || ST.game) === "forbid";
+const LIST = g => QZ(g) ? QUIZ : FB(g) ? FORBID : PUZZLES;
+const CATSX = g => QZ(g) ? QCATS : FB(g) ? FCATS : CATS;
+const curCats = g => QZ(g) ? ST.qcats : FB(g) ? ST.fcats : ST.cats;
+const setCats = v => { if (QZ()) ST.qcats = v; else if (FB()) ST.fcats = v; else ST.cats = v; };
+const catName = it => ((it && it.q ? QCATS : it && it.w ? FCATS : CATS)[it && it.cat] || "");
+const NOUN = g => QZ(g) ? "السؤال" : FB(g) ? "الكلمة" : "اللغز";
+function pool(g){ return LIST(g).filter(p => curCats(g).includes(p.cat) && ST.levels.includes(p.level) && !used.has(p.id)); }
+// how many pictures / clues a puzzle or question has (all of them are on screen after the reveal)
+const fullShown = pz => !pz ? 0 : pz.w ? 1 : pz.q ? (pz.type === "who" ? pz.clues.length : 1) : pz.parts.length;
+// the answer used for the letter hint: no honorifics, no text in brackets
+const hintText = pz => !pz.q ? pz.answer : pz.a.replace(/\([^)]*\)/g, "").replace(/«|»/g, "")
+  .replace(/\s*(ﷺ|عليه السلام|عليها السلام|رضي الله عنهما|رضي الله عنها|رضي الله عنه)/g, "").replace(/\s+/g, " ").trim();
+function shuffle(a){ a = [...a]; for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function prep(pz){   // per-puzzle state: letter order for hints, shuffled choices
+  const letters = shuffle([...hintText(pz).replace(/\s+/g,"")].map((_, i) => i));
+  return { order:letters, choices: pz.type === "choice" ? shuffle(pz.choices) : null, cut:[], lh:0 };
+}
+
+/* ================= game state ================= */
+let G = null;   // {teams, scores, turn, round, totalRounds, phase, puzzle, shown, hints, revealed[], tEnd, tLeft, tTotal, paused, value, log}
+let tickT = null, autoT = null;
+
+const BUZZ = () => !!(G && G.mode === "buzz");
+function newGame(){
+  const mode = FB() ? "turns" : ST.mode;   // الكلمة الممنوعة is always played in turns
+  G = { teams: ST.teams.map(t => ({...t})), scores: ST.teams.map(() => 0), turn:0, round:1, mode, game:ST.game,
+        totalRounds:mode === "buzz" ? ST.buzzN : ST.rounds, phase:"turn", puzzle:null, shown:0, hints:0, revealed:[], tLeft:0, tTotal:0, paused:false };
+  show("game"); render(); persist();
+}
+function persist(){ if (G && !G.preview) save(LS.game, {...G, tEnd:null}); }
+
+function drawPuzzle(){
+  const p = pool(G.game);
+  if (!p.length) return null;
+  const pz = p[Math.floor(Math.random() * p.length)];
+  used.add(pz.id); saveUsed();
+  return pz;
+}
+function startPuzzle(){
+  const pz = drawPuzzle();
+  if (!pz){ G.phase = "empty"; render(); return; }
+  Object.assign(G, { phase:"play", puzzle:pz, shown:1, hints:0, revealed:[], paused:false, winner:null, pending:null }, prep(pz));
+  justShown = 0; setTimer(ST.time); SND.pic(); scheduleAuto(); render();
+}
+function scheduleAuto(){
+  clearTimeout(autoT);
+  if (!G || G.phase !== "play" || G.paused || ST.auto <= 0 || !G.puzzle || G.puzzle.q) return;   // quiz clues only come on Space / H
+  if (G.shown >= G.puzzle.parts.length) return;
+  autoT = setTimeout(() => { nextPic(); }, ST.auto * 1000);
+}
+function nextPic(){
+  if (!G || !["play","steal"].includes(G.phase)) return;
+  if (G.shown < fullShown(G.puzzle)){
+    justShown = G.shown; G.shown++;
+    if (G.puzzle.q) G.hints++;   // each extra clue in «من هو؟» costs 5
+    SND.pic(); render(); scheduleAuto();
+  }
+}
+function value(){ return G && G.puzzle ? Math.max(MIN_POINTS, POINTS[G.puzzle.level] - G.hints * HINT_COST) : 0; }
+
+/* ---- timer ---- */
+function setTimer(sec){
+  G.tTotal = sec; G.tLeft = sec; G.tEnd = Date.now() + sec * 1000;
+  clearInterval(tickT); tickT = setInterval(tick, 200); updateTimer();
+}
+function tick(){
+  if (!G || G.paused || !G.tEnd) return;
+  const left = Math.max(0, (G.tEnd - Date.now()) / 1000);
+  const prev = Math.ceil(G.tLeft); G.tLeft = left;
+  if (Math.ceil(left) !== prev && Math.ceil(left) <= 5 && left > 0) SND.tick();
+  updateTimer();
+  if (left <= 0){ clearInterval(tickT); G.tEnd = null; timeUp(); }
+}
+function updateTimer(){
+  if (!G) return;
+  const on = ["play","steal"].includes(G.phase) && !G.preview;
+  $("#bottombar").style.visibility = on ? "visible" : "hidden";
+  $("#tnum").textContent = Math.ceil(G.tLeft);
+  $("#tbar").style.width = (G.tTotal ? 100 * G.tLeft / G.tTotal : 0) + "%";
+  $("#timer").classList.toggle("low", G.tLeft <= 10);
+  $("#value").innerHTML = FG() ? `هالدور <b>${G.turnPts > 0 ? "+" : ""}${G.turnPts || 0}</b>` : G.puzzle ? `النقاط <b>${value()}</b>` : "";
+  broadcastSoon();
+}
+function stopTimer(){ clearInterval(tickT); clearTimeout(autoT); if (G) G.tEnd = null; }
+function timeUp(){
+  SND.buzz();
+  if (FG()) return fEnd();
+  if (G.phase === "play" && ST.steal > 0 && G.teams.length > 1 && !BUZZ()) toSteal();
+  else reveal();
+}
+function toSteal(){
+  if (!G || G.phase !== "play" || BUZZ()) return;
+  clearTimeout(autoT);
+  G.phase = "steal"; G.shown = fullShown(G.puzzle);
+  setTimer(ST.steal); render();
+}
+function togglePause(){
+  if (!G || !["play","steal"].includes(G.phase)) return;
+  G.paused = !G.paused;
+  if (G.paused){ clearTimeout(autoT); }
+  else { G.tEnd = Date.now() + G.tLeft * 1000; scheduleAuto(); }
+  render();
+}
+
+/* ---- actions ---- */
+function hint(){
+  if (!G || !["play","steal"].includes(G.phase)) return;
+  const pz = G.puzzle, t = pz.q ? pz.type : "rebus";
+  if (t === "tf") return;                                   // true/false: no hint
+  if (t === "choice"){                                      // remove two wrong choices, once
+    if (G.cut && G.cut.length) return;
+    G.cut = shuffle(pz.choices.slice(1)).slice(0, 2); G.hints++; SND.hint(); render(); return;
+  }
+  if (t === "who" && G.shown < pz.clues.length) return nextPic();   // next clue first
+  const total = G.order.length;                             // then letters (number of letters, then one by one)
+  if (!G.lh){ G.lh = 1; G.hints++; }
+  else if (G.revealed.length < total - 1){ G.revealed.push(G.order[G.revealed.length]); G.hints++; }
+  else return;
+  SND.hint(); render();
+}
+function reveal(){
+  if (!G || !G.puzzle || G.phase === "reveal") return;
+  // nobody scored yet: keep the points, so pressing a team's number after the reveal gives them the full points
+  if (G.winner == null && ["play","steal"].includes(G.phase)) G.pending = value();
+  stopTimer(); G.phase = "reveal"; G.shown = fullShown(G.puzzle); render(); persist();
+}
+function award(i, pts){
+  if (!G || i >= G.teams.length) return;
+  if (pts == null){
+    if (["play","steal"].includes(G.phase)){ pts = value(); G.scores[i] += pts; G.winner = i; SND.win(); reveal(); flash(i); persist(); return; }
+    if (G.phase === "reveal" && G.winner == null && G.pending){
+      pts = G.pending; G.pending = null; G.winner = i; G.scores[i] += pts; SND.win(); flash(i); render(); persist(); return;
+    }
+    pts = ADJ;
+  }
+  G.scores[i] += pts; if (pts > 0) SND.hint(); flash(i); render(); persist();
+}
+function flash(i){ setTimeout(() => { const s = document.querySelectorAll(".score")[i]; if (s){ s.classList.remove("bump"); void s.offsetWidth; s.classList.add("bump"); } }, 30); }
+function skip(){
+  // throw this puzzle back (it can come again later) and give the same team a new one
+  if (!G || !["play","steal"].includes(G.phase)) return;
+  used.delete(G.puzzle.id); saveUsed(); stopTimer(); startPuzzle();
+}
+function nextTurn(){
+  if (!G) return;
+  if (G.phase === "turn"){ FG() ? fStart() : startPuzzle(); return; }
+  if (G.phase !== "reveal" && G.phase !== "empty") return;
+  stopTimer();
+  G.puzzle = null; G.winner = null; G.pending = null; G.card = null;
+  if (BUZZ()) G.round++;
+  else { G.turn++; if (G.turn >= G.teams.length){ G.turn = 0; G.round++; } }
+  G.phase = G.round > G.totalRounds ? "end" : "turn";
+  if (G.phase === "end"){ save(LS.game, null); SND.win(); }
+  render(); persist();
+}
+function space(){
+  if (!G) return;
+  if (G.phase === "turn") FG() ? fStart() : startPuzzle();
+  else if (G.phase === "play" || G.phase === "steal") nextPic();
+  else if (G.phase === "reveal") nextTurn();
+}
+
+/* ---- الكلمة الممنوعة: one player describes, the cards come one after another until the time runs out ---- */
+const FG = () => !!(G && G.game === "forbid");
+function fStart(){
+  if (!pool(G.game).length){ G.phase = "empty"; render(); return; }
+  Object.assign(G, { phase:"play", card:null, done:[], turnPts:0, paused:false, fEmpty:false });
+  setTimer(ST.ftime); fNext();
+}
+function fNext(){
+  const c = drawPuzzle();
+  if (!c) return fEnd(true);
+  G.card = c; render(); persist();
+}
+function fMark(r){   // r: "ok" = guessed · "no" = said a forbidden word · "skip"
+  if (!FG() || G.phase !== "play" || G.paused || !G.card) return;
+  const pts = r === "ok" ? FPTS : r === "no" ? -FMINUS : 0;
+  G.done.push({ id:G.card.id, w:G.card.w, r });
+  G.turnPts += pts;
+  if (pts){ G.scores[G.turn] += pts; flash(G.turn); }
+  if (r === "ok") SND.ok(); else if (r === "no") SND.no(); else SND.hint();
+  fNext();
+}
+function fEnd(empty){
+  // time is up (or the cards ran out): the card in hand and the skipped ones go back to the library
+  stopTimer();
+  if (G.card) used.delete(G.card.id);
+  (G.done || []).filter(d => d.r === "skip").forEach(d => used.delete(d.id));
+  saveUsed();
+  G.card = null; G.phase = "reveal"; G.fEmpty = !!empty; render(); persist();
+}
+
+/* ---- phone on its own: big buttons under the game instead of keys ---- */
+const NARROW = () => window.matchMedia("(max-width: 760px)").matches;
+function renderTouch(){
+  const tb = $("#touchbar"); if (!tb || !G) return;
+  tb.innerHTML = "";
+  if (G.preview) return;
+  const play = ["play","steal"].includes(G.phase);
+  let B;
+  if (FG()) B = G.phase === "play" ? [["صح ✓","Space","ok"],["ممنوعة ✕","KeyB","no"],["تخطي ↷","KeyX",""],["إيقاف","KeyP",""]]
+              : G.phase === "end" ? [["البداية","Escape","pri"]] : [[G.phase === "turn" ? "ابدأ الدور" : "الدور التالي","Space","pri"],["القائمة","Escape",""]];
+  else if (play) B = [[QZ(G.game) ? (G.puzzle && G.puzzle.type === "who" ? "المعلومة التالية" : "التالي") : "الصورة التالية","Space",""],["تلميح","KeyH",""],["كشف","KeyR","pri"],["تخطي","KeyX",""]];
+  else if (G.phase === "end") B = [["البداية","Escape","pri"]];
+  else B = [[G.phase === "turn" ? "ابدأ" : "التالي","Space","pri"],["النتائج","KeyT",""],["القائمة","Escape",""]];
+  tb.style.gridTemplateColumns = `repeat(${B.length},1fr)`;
+  if (play && !FG()) tb.appendChild(el("div","tip","مين جاوب صح؟ اضغطوا على اسم الفريق فوق"));
+  B.forEach(([t, c, cls]) => { const b = el("button", cls, t); b.onclick = () => handleKey(c, false); tb.appendChild(b); });
+}
+
+/* ================= rendering (TV) ================= */
+function show(id){ ["setup","game","host","library"].forEach(s => $("#"+s).classList.toggle("hidden", s !== id)); }
+
+function renderScores(){
+  const box = $("#scores"); box.innerHTML = "";
+  G.teams.forEach((t, i) => {
+    const s = el("div","score" + (i === G.turn && G.phase !== "end" && !BUZZ() ? " active" : ""));
+    s.style.setProperty("--tc", t.color);
+    s.innerHTML = `<span class="nm">${esc(t.name)}</span><span class="pt">${G.scores[i]}</span><span class="key">${i+1}</span>`;
+    s.onclick = () => { if (NARROW() && !FG() && !G.preview) handleKey("Digit" + (i+1)); };   // phone: tap the team that answered right
+    box.appendChild(s);
+  });
+}
+function quizEl(pz, rev){
+  const w = el("div","quiz");
+  if (pz.type === "who"){
+    w.appendChild(el("div","qq who", esc(pz.q)));
+    const box = el("div","clues");
+    pz.clues.forEach((c, i) => box.appendChild(i < G.shown
+      ? el("div","clue" + (i === justShown ? " new" : ""), `<span>${i+1}</span>${esc(c)}`)
+      : el("div","clue slot2", `<span>${i+1}</span>`)));
+    w.appendChild(box);
+    return w;
+  }
+  w.appendChild(el("div","qq" + (pz.q.length > 60 ? " long" : ""), esc(pz.q)));
+  if (pz.type === "choice" || pz.type === "tf"){
+    const tf = pz.type === "tf", opts = tf ? ["صح","خطأ"] : (G.choices || pz.choices), right = tf ? pz.a : pz.choices[0];
+    const g = el("div","choices" + (tf ? " tf" : "")), L = ["أ","ب","ج","د"];
+    opts.forEach((o, i) => {
+      const cls = rev ? (o === right ? " right" : " dim") : ((G.cut || []).includes(o) ? " cut" : "");
+      g.appendChild(el("div","choice" + cls, (tf ? "" : `<b>${L[i]}</b>`) + `<span>${esc(o)}</span>`));
+    });
+    w.appendChild(g);
+  }
+  return w;
+}
+function hintRow(){
+  const ans = hintText(G.puzzle), row = el("div","hintrow");
+  let idx = 0;
+  ans.split(/\s+/).forEach(w => {
+    const wd = el("div","hword");
+    [...w].forEach(ch => { const b = el("div","hbox", G.revealed.includes(idx) ? esc(ch) : ""); wd.appendChild(b); idx++; });
+    row.appendChild(wd);
+  });
+  return row;
+}
+function render(){
+  if (MODE !== "tv" || !G) return;
+  renderScores();
+  if (FG()) return renderForbid();
+  const team = G.teams[G.turn] || {};
+  const N = NOUN(G.game);
+  $("#roundInfo").innerHTML = G.phase === "end" ? "" : BUZZ() ? `أسرع جواب · ${N} <b>${Math.min(G.round, G.totalRounds)}</b> من ${G.totalRounds}`
+    : `الجولة <b>${Math.min(G.round, G.totalRounds)}</b> من ${G.totalRounds}`;
+  $("#lvlInfo").innerHTML = G.puzzle ? `${esc(catName(G.puzzle))}<span class="lv lv${G.puzzle.level}"><i></i><i></i><i></i></span>${LEVELS[G.puzzle.level]}` : "";
+  const st = $("#stage"); st.innerHTML = "";
+  if (G.phase === "turn"){
+    const c = el("div","turn-card");
+    c.innerHTML = BUZZ() ? `<div class="small">${N} ${G.round} من ${G.totalRounds}</div><div class="who all">أسرع جواب</div>
+      <div class="sadu"></div><div class="press">الكل يلعب، وأول فريق يجاوب صح ياخذ النقاط<br><br>اضغط <kbd>مسافة</kbd> لعرض ${N}</div>`
+      : `<div class="small">الدور على</div><div class="who" style="color:${team.color}">${esc(team.name)}</div>
+      <div class="sadu"></div><div class="press">اضغط <kbd>مسافة</kbd> لعرض ${N}</div>`;
+    st.appendChild(c);
+  } else if (G.phase === "play" || G.phase === "steal" || G.phase === "reveal"){
+    const pz = G.puzzle;
+    if (G.phase === "steal"){
+      const others = G.teams.filter((_, i) => i !== G.turn).map(t => esc(t.name)).join(" / ");
+      st.appendChild(el("div","banner", `فرصة سرقة <span>·</span> ${others}`));
+    }
+    if (pz.q) st.appendChild(quizEl(pz, G.phase === "reveal"));
+    else st.appendChild(picsRow(pz.parts, G.shown, G.phase === "reveal"));
+    if (G.phase === "reveal"){
+      // choice / true-false: the right option lights up, so the answer line is only for open and «من هو؟» questions
+      const ans = pz.q ? pz.a : pz.answer;
+      if (!pz.q || pz.type === "open" || pz.type === "who") st.appendChild(el("div","answer" + (ans.length > 18 ? " long" : "") + (pz.q ? " qa" : ""), esc(ans)));
+      if (G.winner != null){
+        const w = G.teams[G.winner], won = el("div","won", `جواب صحيح من <b>${esc(w.name)}</b>`);
+        won.style.setProperty("--tc", w.color); st.appendChild(won);
+      }
+      if (pz.note) st.appendChild(el("div","note", esc(pz.note)));
+    } else if (G.lh){
+      st.appendChild(hintRow());
+    }
+    if (G.paused){ st.appendChild(el("div","paused","موقف مؤقتاً")); }
+  } else if (G.phase === "empty"){
+    const P = QZ(G.game) ? "الأسئلة" : "الألغاز";
+    st.appendChild(el("div","turn-card", `<div class="msg">خلصت ${P}</div>
+      <div class="small">ما بقي ${P} بالفئات والصعوبة المختارة. ارجع للإعدادات (Esc) وغيّر الاختيار أو صفّر ${P} المستخدمة.</div>`));
+  } else if (G.phase === "end"){
+    st.appendChild(boardEl(true));
+    confetti();
+  }
+  justShown = -1;
+  updateTimer();
+  renderTouch();
+  broadcast();
+}
+function fDoneEl(list){
+  const MK = { ok:"✓ ", no:"✕ ", skip:"↷ " };
+  const box = el("div","fdone");
+  list.forEach(d => box.appendChild(el("span", d.r, MK[d.r] + esc(d.w))));
+  return box;
+}
+function renderForbid(){
+  const team = G.teams[G.turn] || {}, tv = ST.fwhere === "tv", st = $("#stage");
+  $("#roundInfo").innerHTML = G.phase === "end" ? "" : `الجولة <b>${Math.min(G.round, G.totalRounds)}</b> من ${G.totalRounds}`;
+  $("#lvlInfo").innerHTML = G.phase === "end" ? "" : "الكلمة الممنوعة";
+  st.innerHTML = "";
+  if (G.phase === "turn"){
+    const c = el("div","turn-card");
+    c.innerHTML = `<div class="small">الدور على</div><div class="who" style="color:${team.color}">${esc(team.name)}</div><div class="sadu"></div>
+      <div class="press">${tv ? "الواصف يقابل التلفزيون، وفريقه يعطي ظهره للشاشة."
+                              : "الواصف ياخذ اللابتوب (شاشة المقدّم)، والبطاقات تطلع عنده."}<br>اضغط <kbd>مسافة</kbd> لبدء الوقت</div>
+      <div class="frule">صح +${FPTS} · كلمة ممنوعة −${FMINUS} · تخطي بلا نقاط · الدور ${ST.ftime} ثانية</div>`;
+    st.appendChild(c);
+  } else if (G.phase === "play"){
+    const d = G.done || [], n = r => d.filter(x => x.r === r).length;
+    if (tv && G.card){
+      const c = el("div","fcard");
+      c.appendChild(el("div","fw" + (G.card.w.length > 9 ? " long" : ""), esc(G.card.w)));
+      c.appendChild(el("div","fno", G.card.no.map(x => `<span>${esc(x)}</span>`).join("")));
+      st.appendChild(c);
+    } else {
+      st.appendChild(el("div","fcard cover", `<div class="sadu"></div><div class="fb1">الكلمة ${d.length + 1}</div>
+        <div class="fb2">البطاقة على شاشة المقدّم عند <b style="color:${team.color}">${esc(team.name)}</b></div>`));
+    }
+    st.appendChild(el("div","ftally", `<span class="ok">✓ ${n("ok")}</span><span class="no">✕ ${n("no")}</span><span class="skip">↷ ${n("skip")}</span>`));
+    if (d.length) st.appendChild(fDoneEl(d.slice(-8)));
+    if (G.paused) st.appendChild(el("div","paused","موقف مؤقتاً"));
+  } else if (G.phase === "reveal"){
+    const d = G.done || [], w = el("div","fsum"), p = G.turnPts || 0;
+    w.appendChild(el("div","t", G.fEmpty ? "خلصت الكلمات" : "خلص الوقت!"));
+    const tm = el("div","tm", esc(team.name)); tm.style.color = team.color; w.appendChild(tm);
+    w.appendChild(el("div","pts", `${p > 0 ? "+" : ""}${p} نقطة · ${d.filter(x => x.r === "ok").length} كلمة صح`));
+    w.appendChild(d.length ? fDoneEl(d) : el("div","t","ما لعبتوا ولا كلمة"));
+    w.appendChild(el("div","press", `اضغط <kbd>مسافة</kbd> للدور التالي`));
+    st.appendChild(w);
+  } else if (G.phase === "empty"){
+    st.appendChild(el("div","turn-card", `<div class="msg">خلصت الكلمات</div>
+      <div class="small">ما بقي كلمات بالفئات والصعوبة المختارة. ارجع للإعدادات (Esc) وغيّر الاختيار أو صفّر الكلمات المستخدمة.</div>`));
+  } else if (G.phase === "end"){
+    st.appendChild(boardEl(true));
+    confetti();
+  }
+  updateTimer();
+  renderTouch();
+  broadcast();
+}
+function boardEl(final){
+  const wrap = el("div","board");
+  if (final){ wrap.appendChild(el("h2","ttl", "النتيجة النهائية")); wrap.appendChild(el("div","sadu")); }
+  else wrap.appendChild(el("h2","", "النتائج"));
+  const order = G.teams.map((t, i) => ({...t, s:G.scores[i]})).sort((a, b) => b.s - a.s);
+  order.forEach((t, r) => {
+    const row = el("div","brow" + (final && r === 0 ? " win" : ""));
+    row.style.setProperty("--tc", t.color);
+    row.innerHTML = `<span class="rank">${r+1}</span><span class="nm">${esc(t.name)}</span><span class="sc">${t.s}</span>`;
+    wrap.appendChild(row);
+  });
+  if (final) wrap.appendChild(el("div","note","اضغط <kbd>Esc</kbd> للرجوع للبداية"));
+  return wrap;
+}
+function confetti(){
+  const c = el("div","confetti");
+  for (let i = 0; i < 90; i++){
+    const p = el("i"); p.style.left = Math.random()*100 + "vw"; p.style.background = [...COLORS, "#f3ebdd"][i % (COLORS.length + 1)];
+    p.style.animationDuration = (2.5 + Math.random()*2.5) + "s"; p.style.animationDelay = Math.random()*1.5 + "s"; c.appendChild(p);
+  }
+  $("#stage").appendChild(c);
+}
+
+/* ---- overlays ---- */
+function overlay(node){ const o = $("#overlay"); o.innerHTML = ""; if (!node){ o.classList.add("hidden"); return; } o.appendChild(node); o.classList.remove("hidden"); }
+function helpBox(){
+  const b = el("div","ov-box");
+  const K = [["مسافة","ابدأ / الصورة أو المعلومة التالية / الدور التالي"],["1 – 6","جواب صح للفريق (يكشف الجواب)"],["Shift + رقم","خصم 5 نقاط (تصحيح)"],
+    ["رقم بعد الكشف","النقاط للفريق إذا ما أحد أخذها، وإلا +5 تصحيح"],["H","تلميح (−5): حروف الجواب، أو حذف خيارين، أو معلومة زيادة"],["S","سرقة: فرصة للفريق الثاني (في اللعب بالدور)"],["R / Enter","كشف الجواب"],
+    ["X","تخطي (يرجع للمكتبة ويطلع غيره)"],["→ / N","الدور التالي"],["P","إيقاف مؤقت"],["T","لوحة النتائج"],["O","فتح شاشة المقدّم"],["M","كتم الصوت"],["F","ملء الشاشة"],["Esc","الإعدادات"],["1 / 2 / 3","في البداية: ألغاز الصور / سؤال وجواب / الكلمة الممنوعة"],["مسافة · B · X","في الكلمة الممنوعة: صح (+10) · قال كلمة ممنوعة (−5) · تخطي"],["Enter / Esc","في الإعدادات: التالي / رجوع"]];
+  b.innerHTML = `<h2>الاختصارات</h2><div class="keys">${K.map(k => `<kbd>${k[0]}</kbd><span>${k[1]}</span>`).join("")}</div>`;
+  return b;
+}
+function toggleOverlay(kind){
+  const o = $("#overlay");
+  if (!o.classList.contains("hidden") && o.dataset.kind === kind){ overlay(null); return; }
+  o.dataset.kind = kind;
+  if (kind === "help") overlay(helpBox());
+  if (kind === "board" && G){ const b = el("div","ov-box"); b.appendChild(boardEl(false)); overlay(b); }
+}
+function fullscreen(){ if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen(); }
+
+/* ================= keyboard (TV) ================= */
+const DIGIT = {"Digit1":0,"Digit2":1,"Digit3":2,"Digit4":3,"Digit5":4,"Digit6":5,"Numpad1":0,"Numpad2":1,"Numpad3":2,"Numpad4":3,"Numpad5":4,"Numpad6":5};
+function handleKey(code, shift){
+  if (code === "KeyF") return fullscreen();
+  if (code === "KeyO") return openHost();
+  if (code === "KeyM"){ muted = !muted; return; }
+  if (code === "Slash" || code === "F1") return toggleOverlay("help");
+  if (!G || $("#game").classList.contains("hidden")) return;
+  if (G.preview){
+    if (code === "Escape") location.href = "index.html";
+    if (["KeyR","Enter","Space"].includes(code) && G.puzzle){ G.phase = G.phase === "reveal" ? "play" : "reveal"; G.shown = fullShown(G.puzzle); render(); }
+    return;
+  }
+  if (code === "Escape"){
+    if (!$("#overlay").classList.contains("hidden")) return overlay(null);
+    return toSetup();
+  }
+  if (FG()){
+    // الكلمة الممنوعة: Space = guessed, B = forbidden word, X = skip; a team's number = +5 correction
+    if (code in DIGIT) return award(DIGIT[code], shift ? -ADJ : ADJ);
+    switch (code){
+      case "Space": case "Enter": case "NumpadEnter": return G.phase === "play" ? fMark("ok") : space();
+      case "KeyB": return fMark("no");
+      case "KeyX": return fMark("skip");
+      case "KeyN": case "ArrowLeft": case "ArrowRight": return G.phase === "play" ? null : nextTurn();
+      case "KeyP": return togglePause();
+      case "KeyT": case "Tab": return toggleOverlay("board");
+    }
+    return;
+  }
+  if (code in DIGIT){ const i = DIGIT[code]; return shift ? award(i, -ADJ) : award(i); }
+  switch (code){
+    case "Space": return space();
+    case "KeyH": return hint();
+    case "KeyS": return toSteal();
+    case "KeyR": case "Enter": case "NumpadEnter": return G.phase === "turn" ? startPuzzle() : G.phase === "reveal" ? nextTurn() : reveal();
+    case "KeyX": return skip();
+    case "KeyN": case "ArrowLeft": case "ArrowRight": return nextTurn();
+    case "KeyP": return togglePause();
+    case "KeyT": case "Tab": return toggleOverlay("board");
+  }
+}
+
+/* ================= setup screen: home → 1 teams → 2 what to play → 3 ready ================= */
+let SSTEP = 0;   // 0 = home (pick a game), 1 = teams + way to play, 2 = categories + levels, 3 = summary + start
+const GAME_NAME = g => QZ(g) ? "سؤال وجواب" : FB(g) ? "الكلمة الممنوعة" : "ألغاز الصور";
+const PLURAL = g => QZ(g) ? "الأسئلة" : FB(g) ? "الكلمات" : "الألغاز";
+const stepName = i => i === 1 ? "الفرق" : i === 2 ? PLURAL() : "ابدأ";
+const step2ok = () => curCats().length > 0 && ST.levels.length > 0 && pool().length > 0;
+function toSetup(){
+  stopTimer(); overlay(null);
+  if (G && G.phase !== "end") persist();
+  SSTEP = 0; show("setup"); renderSetup();
+}
+function goStep(n){
+  if (n >= 3 && !step2ok()) n = 2;
+  SSTEP = Math.max(0, Math.min(3, n)); renderSetup();
+  const w = $("#stepWizard .wiz-body"); if (w) w.scrollTop = 0;
+}
+function setupNext(){
+  if (SSTEP === 0) return;
+  if (SSTEP === 2 && !step2ok()) return;
+  if (SSTEP < 3) return goStep(SSTEP + 1);
+  if (!pool().length) return;
+  if (G && G.phase !== "end" && !G.preview && !confirm("تبدأ لعبة جديدة؟ النتائج الحالية بتنمسح.")) return;
+  newGame();
+}
+function setupBack(){
+  if (!$("#overlay").classList.contains("hidden")) return overlay(null);
+  if (SSTEP > 0) goStep(SSTEP - 1);
+}
+function renderHome(){
+  $("#cntRebus").textContent = `${PUZZLES.length} لغز · ${Object.keys(CATS).length} فئات`;
+  $("#cntQuiz").textContent = QUIZ.length ? `${QUIZ.length} سؤال · ${Object.keys(QCATS).length} فئات` : "ما فيه أسئلة";
+  $("#pickQuiz").disabled = !QUIZ.length;
+  $("#cntForbid").textContent = FORBID.length ? `${FORBID.length} كلمة · ${Object.keys(FCATS).length} فئات` : "ما فيه كلمات";
+  $("#pickForbid").disabled = !FORBID.length;
+  const s = load(LS.game, null), ok = !!(s && s.phase && s.phase !== "end" && s.teams), rb = $("#resumeBtn");
+  rb.classList.toggle("hidden", !ok);
+  if (ok) rb.innerHTML = `<span class="pl">▶</span><div><b>كمّلوا اللعبة السابقة</b> · ${GAME_NAME(s.game || "rebus")}` +
+    `<div class="sc">${s.teams.map((t, i) => `<span style="color:${t.color}">${esc(t.name)}</span> ${s.scores[i]}`).join(" · ")}` +
+    ` · الجولة ${Math.min(s.round, s.totalRounds)} من ${s.totalRounds}</div></div>`;
+}
+function renderSetup(){
+  $("#stepHome").classList.toggle("hidden", SSTEP !== 0);
+  $("#stepWizard").classList.toggle("hidden", SSTEP === 0);
+  if (SSTEP === 0) return renderHome();
+  const q = QZ(), fb = FB(), N = NOUN(), W = q ? "سؤال" : fb ? "كلمة" : "لغز", P = PLURAL(), L = LIST(), CX = CATSX(), cur = curCats();
+
+  // top: back, step dots (done steps can be clicked), game name
+  const dots = $("#wizDots"); dots.innerHTML = "";
+  [1,2,3].forEach(i => {
+    if (i > 1) dots.appendChild(el("span","sep"));
+    const d = el("button","dot" + (i === SSTEP ? " on" : i < SSTEP ? " done" : ""), `<i>${i < SSTEP ? "✓" : i}</i>${stepName(i)}`);
+    if (i < SSTEP) d.onclick = () => goStep(i);
+    dots.appendChild(d);
+  });
+  $("#wizGame").textContent = GAME_NAME();
+  document.querySelectorAll("#stepWizard .pane").forEach(p => p.classList.toggle("hidden", +p.dataset.step !== SSTEP));
+
+  // step 1: teams + way to play
+  const tl = $("#teamList"); tl.innerHTML = "";
+  ST.teams.forEach((t, i) => {
+    const r = el("div","team-row");
+    const inp = el("input"); inp.value = t.name; inp.style.setProperty("--tc", t.color);
+    inp.oninput = () => { t.name = inp.value; saveSettings(); };
+    r.appendChild(inp);
+    const sw = el("div","swatches");
+    COLORS.forEach(c => { const d = el("button","sw" + (c === t.color ? " on" : "")); d.style.background = c; d.title = "لون الفريق"; d.onclick = () => { t.color = c; saveSettings(); renderSetup(); }; sw.appendChild(d); });
+    r.appendChild(sw);
+    if (ST.teams.length > 2){ const x = el("button","iconbtn","✕"); x.title = "حذف الفريق"; x.onclick = () => { ST.teams.splice(i,1); saveSettings(); renderSetup(); }; r.appendChild(x); }
+    tl.appendChild(r);
+  });
+  $("#addTeam").classList.toggle("hidden", ST.teams.length >= 6);
+  const mc = $("#modeCards"); mc.innerHTML = "";
+  $("#modeTitle").textContent = fb ? "وين تطلع البطاقة؟" : "طريقة اللعب";
+  // الكلمة الممنوعة is always in turns; the choice there is where the describer reads the card
+  const opts = fb ? [["host","على اللابتوب","الواصف يمسك اللابتوب (شاشة المقدّم) والتلفزيون يعرض الوقت والنقاط بس."],
+                     ["tv","على التلفزيون","بدون شاشة مقدّم: الواصف يقابل التلفزيون، وفريقه يعطي ظهره للشاشة."]]
+                  : [["turns","بالدور","كل فريق ياخذ دوره، ولو خلص الوقت تروح فرصة سرقة للباقين."],
+                     ["buzz","أسرع جواب",`كل ${W} للكل، وأول فريق يجاوب صح ياخذ النقاط.`]];
+  const curOpt = fb ? ST.fwhere : ST.mode;
+  opts.forEach(([k, t, d]) => {
+    const c = el("button","opt" + (curOpt === k ? " on" : ""), `<b>${t}</b><span>${d}</span>`);
+    c.onclick = () => { if (fb) ST.fwhere = k; else ST.mode = k; saveSettings(); renderSetup(); }; mc.appendChild(c);
+  });
+
+  // step 2: categories + levels
+  $("#catTitle").textContent = `وش نوع ${P}؟`;
+  const allC = Object.keys(CX).every(c => cur.includes(c));
+  $("#allCats").textContent = allC ? "إلغاء الكل" : "اختيار الكل";
+  $("#allCats").onclick = () => { setCats(allC ? [] : Object.keys(CX)); saveSettings(); renderSetup(); };
+  $("#libBtn2").textContent = `تصفّح ${P}`;
+  const cc = $("#catChips"); cc.innerHTML = "";
+  Object.entries(CX).forEach(([k, name]) => {
+    const tot = L.filter(p => p.cat === k).length;
+    const left = L.filter(p => p.cat === k && !used.has(p.id) && ST.levels.includes(p.level)).length;
+    const c = el("button","tile" + (cur.includes(k) ? " on" : ""), `<b>${esc(name)}</b><small>${left} متاح من ${tot}</small>`);
+    c.onclick = () => { setCats(cur.includes(k) ? cur.filter(x => x !== k) : [...cur, k]); saveSettings(); renderSetup(); };
+    cc.appendChild(c);
+  });
+  const lc = $("#levelChips"); lc.innerHTML = "";
+  [1,2,3].forEach(l => {
+    const n = L.filter(p => p.level === l && cur.includes(p.cat) && !used.has(p.id)).length;
+    const c = el("button","tile" + (ST.levels.includes(l) ? " on" : ""),
+      `<span class="lv lv${l}"><i></i><i></i><i></i></span><b>${LEVELS[l]}</b><small>${fb ? "" : POINTS[l] + " نقطة · "}${n} متاح</small>`);
+    c.onclick = () => { ST.levels = ST.levels.includes(l) ? ST.levels.filter(x => x !== l) : [...ST.levels, l].sort(); saveSettings(); renderSetup(); };
+    lc.appendChild(c);
+  });
+
+  // step 3: summary (each line jumps back to its step), length of the game, extra settings
+  const n = pool().length, buzz = !fb && ST.mode === "buzz";
+  const need = buzz ? ST.buzzN : ST.rounds * ST.teams.length * (fb ? Math.ceil(ST.ftime / 10) : 1);   // a turn of الكلمة الممنوعة uses about one card per 10 s
+  const catsTxt = allC ? `الكل <small>(${Object.keys(CX).length} فئات)</small>` : cur.map(c => esc(CX[c])).join("، ");
+  const rows = [
+    ["اللعبة", GAME_NAME(), 0],
+    ["الفرق", ST.teams.map(t => `<span style="color:${t.color};font-weight:600">${esc(t.name)}</span>`).join(" · "), 1],
+    fb ? ["البطاقة", ST.fwhere === "tv" ? "على التلفزيون" : "على اللابتوب <small>(شاشة المقدّم)</small>", 1]
+       : ["طريقة اللعب", buzz ? "أسرع جواب" : "بالدور" + (ST.steal > 0 ? ` <small>(مع سرقة ${ST.steal} ث)</small>` : ""), 1],
+    [P, catsTxt, 2],
+    ["الصعوبة", [1,2,3].filter(l => ST.levels.includes(l)).map(l => LEVELS[l]).join(" + ") + ([1,2,3].every(l => ST.levels.includes(l)) ? " <small>(مخلوط)</small>" : ""), 2],
+  ];
+  const sr = $("#sumRows"); sr.innerHTML = "";
+  rows.forEach(([k, v, st]) => {
+    const r = el("div","srow", `<span class="k">${k}</span><span class="v">${v}</span>`);
+    const b = el("button","link", st === 0 ? "تغيير" : "تعديل"); b.onclick = () => goStep(st); r.appendChild(b); sr.appendChild(r);
+  });
+  $("#rowBuzz").classList.toggle("hidden", !buzz);
+  $("#rowRounds").classList.toggle("hidden", buzz);
+  $("#lblBuzz").textContent = q ? "عدد الأسئلة" : "عدد الألغاز";
+  $("#roundsNote").innerHTML = fb ? `<small>${ST.rounds} أدوار لكل فريق، والدور ${ST.ftime} ثانية</small>`
+                                  : `<small>${ST.rounds * ST.teams.length} ${W}: ${ST.rounds} لكل فريق</small>`;
+  $("#timeStepper").dataset.k = fb ? "ftime" : "time";
+  document.querySelectorAll(".stepper").forEach(s => {
+    const k = s.dataset.k, mn = +s.dataset.min, mx = +s.dataset.max, step = +s.dataset.step;
+    s.innerHTML = "";
+    const minus = el("button","","−"), val = el("span","", ST[k] + (k === "auto" && ST[k] === 0 ? " (يدوي)" : "")), plus = el("button","","+");
+    minus.onclick = () => { ST[k] = Math.max(mn, ST[k] - step); saveSettings(); renderSetup(); };
+    plus.onclick  = () => { ST[k] = Math.min(mx, ST[k] + step); saveSettings(); renderSetup(); };
+    val.className = "num"; s.append(plus, val, minus);
+  });
+  $("#lblTime").textContent = fb ? "وقت الدور (ث)" : `وقت ${N} (ث)`;
+  $("#rowAuto").classList.toggle("hidden", q || fb);
+  $("#rowSteal").classList.toggle("hidden", buzz || fb);
+  $("#rowHostPlays").classList.toggle("hidden", fb);
+  $("#moreSub").textContent = fb ? "وقت الدور، تصفير المستخدمة" : buzz ? "الوقت، المقدّم، تصفير المستخدمة" : "الوقت، السرقة، المقدّم، تصفير المستخدمة";
+  $("#hostPlays").checked = !!ST.hostPlays;
+  $("#levelFine").innerHTML = fb ? `كل كلمة صح +${FPTS}، وإذا قال الواصف كلمة ممنوعة (أو الكلمة نفسها أو جزء منها) −${FMINUS}، والتخطي بلا نقاط.` +
+      "<br>الكلمات المتخطّاة ترجع للمكتبة وممكن تطلع في لعبة ثانية."
+    : (q ? "التلميح (H): يحذف خيارين، أو يعطي معلومة زيادة في «من هو؟»، أو يكشف حروف الجواب."
+         : "الصورة التالية صفر = تطلع بزر المسافة فقط.") +
+    "<br>«المقدّم يلعب معنا» يخفي الجواب عن شاشة المقدّم لين الكشف." +
+    "<br>النقاط: سهل 10 · متوسط 20 · صعب 30، وكل تلميح ينقص 5.";
+  const usedHere = L.filter(p => used.has(p.id)).length;
+  $("#usedInfo").textContent = `لعبتوا ${usedHere} من ${L.length} ${W}، وما يتكررون.`;
+  $("#resetUsed").textContent = `تصفير ${P} المستخدمة`;
+  $("#resetUsed").disabled = !usedHere;
+
+  // bottom bar: what is available + next / start
+  const nb = $("#nextBtn");
+  if (SSTEP === 1){
+    $("#poolInfo").innerHTML = `${ST.teams.length} فرق · ${fb ? (ST.fwhere === "tv" ? "البطاقة على التلفزيون" : "البطاقة على اللابتوب") : buzz ? "أسرع جواب" : "بالدور"}`;
+    nb.textContent = "التالي ←"; nb.disabled = false;
+  } else if (SSTEP === 2){
+    $("#poolInfo").innerHTML = !cur.length ? `<span class="bad">اختاروا فئة وحدة على الأقل</span>`
+      : !ST.levels.length ? `<span class="bad">اختاروا صعوبة وحدة على الأقل</span>`
+      : n ? `متاح <b>${n}</b> ${W} بهذا الاختيار` : `<span class="bad">ما بقي ${q ? "أسئلة" : fb ? "كلمات" : "ألغاز"} بهذا الاختيار. زيدوا الفئات أو الصعوبات، أو صفّروا المستخدمة من الخطوة الأخيرة.</span>`;
+    nb.textContent = "التالي ←"; nb.disabled = !step2ok();
+  } else {
+    $("#poolInfo").innerHTML = `متاح <b>${n}</b> ${W} · اللعبة تحتاج ${fb ? "تقريباً " : ""}<b>${need}</b>` +
+      (n < need ? ` <span class="bad">— ما يكفي، بتخلص قبل آخر جولة</span>` : "");
+    nb.textContent = "ابدأ اللعب"; nb.disabled = !n;
+  }
+  nb.classList.toggle("go", SSTEP === 3);
+}
+function initSetup(){
+  $("#addTeam").onclick = () => { ST.teams.push({ name:"فريق " + (ST.teams.length + 1), color:COLORS[ST.teams.length % COLORS.length] }); saveSettings(); renderSetup();
+    const ins = document.querySelectorAll("#teamList input"); const last = ins[ins.length - 1]; if (last){ last.focus(); last.select(); } };
+  $("#pickRebus").onclick = () => { ST.game = "rebus"; saveSettings(); goStep(1); };
+  $("#pickQuiz").onclick  = () => { ST.game = "quiz";  saveSettings(); goStep(1); };
+  $("#pickForbid").onclick = () => { ST.game = "forbid"; saveSettings(); goStep(1); };
+  $("#nextBtn").onclick = setupNext;
+  $("#backBtn").onclick = setupBack;
+  $("#resumeBtn").onclick = () => {
+    const s = load(LS.game, null); if (!s) return;
+    G = s; G.paused = false; G.game = G.game || "rebus";   // games saved before the quiz existed are picture games
+    if (G.game === "forbid" && G.phase === "play"){ if (G.card){ used.delete(G.card.id); saveUsed(); } G.card = null; G.phase = "reveal"; }
+    else if (["play","steal"].includes(G.phase)){ G.phase = "reveal"; G.shown = fullShown(G.puzzle); }
+    show("game"); render();
+  };
+  $("#hostBtn").onclick = openHost;
+  $("#phoneHostBtn").onclick = () => { location.href = "index.html?host"; };
+  $("#hostPlays").onchange = e => { ST.hostPlays = e.target.checked; saveSettings(); renderSetup(); broadcast(); };
+  const lib = () => window.open("index.html?library" + (QZ() ? "&quiz" : FB() ? "&forbid" : ""), "_blank");
+  $("#libBtn").onclick = lib; $("#libBtn2").onclick = lib;
+  $("#fsBtn").onclick = fullscreen;
+  $("#helpBtn").onclick = () => toggleOverlay("help");
+  $("#more").addEventListener("toggle", () => { if ($("#more").open) setTimeout(() => $("#more").scrollIntoView({ behavior:"smooth", block:"end" }), 50); });
+  $("#resetUsed").onclick = () => {
+    const P = PLURAL();
+    if (confirm(`تصفير كل ${P} المستخدمة؟ بترجع كلها تطلع من جديد.`)){ LIST().forEach(p => used.delete(p.id)); saveUsed(); renderSetup(); }
+  };
+}
+// keys on the setup screens: Enter = next / start, Esc = back (or close the help box)
+function setupKey(e){
+  const code = e.code;
+  if (code === "Escape"){ e.preventDefault(); return setupBack(); }
+  if (code === "KeyF") return fullscreen();
+  if (code === "KeyO") return openHost();
+  if (code === "Slash" || code === "F1"){ e.preventDefault(); return toggleOverlay("help"); }
+  if ((code === "Enter" || code === "NumpadEnter") && SSTEP > 0){
+    const a = document.activeElement;
+    if (a && a !== document.body && a.tagName === "BUTTON" && a.id !== "nextBtn") return;   // Enter on a focused button clicks it
+    e.preventDefault(); return setupNext();
+  }
+  if (SSTEP === 0 && (code === "Digit1" || code === "Numpad1")) return $("#pickRebus").click();
+  if (SSTEP === 0 && (code === "Digit2" || code === "Numpad2") && QUIZ.length) return $("#pickQuiz").click();
+  if (SSTEP === 0 && (code === "Digit3" || code === "Numpad3") && FORBID.length) return $("#pickForbid").click();
+}
+
+/* ================= TV <-> host sync ================= */
+let bcT = null;
+function broadcastSoon(){ if (!bcT) bcT = setTimeout(() => { bcT = null; broadcast(); }, 300); }
+function broadcast(){
+  if (MODE !== "tv") return;
+  const screen = $("#game").classList.contains("hidden") ? "setup" : "game";
+  send({ type:"state", screen, hostPlays: !!ST.hostPlays, G: G ? {...G, value: value(), tLeft: Math.ceil(G.tLeft || 0)} : null });
+}
+
+/* ================= host window ================= */
+let HS = null, lastSeen = 0;
+function hostCmd(code, shift){ send({ type:"key", code, shift:!!shift }); }
+function renderHost(){
+  const h = $("#host"); h.innerHTML = "";
+  const conn = Date.now() - lastSeen < 4000;
+  h.appendChild(el("div","sadu thin"));
+  h.appendChild(el("div","hd", `<b>شاشة المقدّم</b><span class="conn${conn ? " on" : ""}"><i></i>${conn ? "متصل بشاشة التلفزيون" : "غير متصل. شغّلوا اللعبة على التلفزيون بنفس المتصفح"}</span>` +
+    `<a class="link ph-only" href="index.html">القائمة</a>`));
+  const g = HS && HS.G;
+  if (!g || HS.screen !== "game"){ h.appendChild(el("p","ph","اللعبة على شاشة الإعدادات. اضغط «ابدأ اللعب» على التلفزيون.")); return; }
+  if (g.game === "forbid") return renderHostForbid(h, g);
+  const N = NOUN(g.game), quiz = QZ(g.game);
+  const ph = {turn:`بانتظار بدء ${N}`, play:`${N} معروض`, steal:"فرصة سرقة", reveal:"تم كشف الجواب", end:"انتهت اللعبة", empty: quiz ? "خلصت الأسئلة" : "خلصت الألغاز"}[g.phase] || g.phase;
+  const team = g.teams[g.turn] || {}, buzz = g.mode === "buzz";
+  h.appendChild(el("div","ph", (buzz ? `أسرع جواب · ${N} <b>${Math.min(g.round,g.totalRounds)}/${g.totalRounds}</b>`
+      : `الجولة <b>${Math.min(g.round,g.totalRounds)}/${g.totalRounds}</b> · الدور: <b style="color:${team.color}">${esc(team.name||"")}</b>`) + ` · ${ph}` + (["play","steal"].includes(g.phase) ? ` · الوقت <b id="htime">${g.tLeft}</b> · النقاط <b>${g.value}</b>` : "")));
+  if (g.puzzle){
+    const pz = g.puzzle, c = el("div","card");
+    if (HS.hostPlays && g.phase !== "reveal"){
+      // the host is playing too: keep the answer, the picture words and the note hidden until the reveal
+      c.appendChild(el("div","ans hid", "الجواب مخفي لأنك تلعب معهم. لما أحد يجاوب اضغط «كشف»، وإذا طلع صح اضغط «صح» لفريقه."));
+      c.appendChild(el("div","hnote", `${esc(catName(pz))} · ${LEVELS[pz.level]}`));
+      if (pz.q) c.appendChild(el("div","parts", esc(pz.q)));
+      h.appendChild(c);
+    } else if (pz.q){
+      c.appendChild(el("div","parts", esc(pz.q)));
+      c.appendChild(el("div","ans", esc(pz.a)));
+      if (pz.ok) c.appendChild(el("div","hnote", "يُقبل أيضاً: " + esc(pz.ok)));
+      if (pz.type === "choice") c.appendChild(el("div","qopts", pz.choices.map((o, i) => `<span class="${i ? "" : "r"}">${esc(o)}</span>`).join(" · ")));
+      if (pz.type === "who") c.appendChild(el("div","qopts", pz.clues.map((o, i) => `<span style="opacity:${i < g.shown ? 1 : .45}">${i+1}. ${esc(o)}</span>`).join("<br>")));
+      c.appendChild(el("div","hnote", `${esc(catName(pz))} · ${LEVELS[pz.level]}` + (pz.note ? " · " + esc(pz.note) : "") + (pz.src ? " · المصدر: " + esc(pz.src) : "")));
+      h.appendChild(c);
+    } else {
+    c.appendChild(el("div","ans", esc(pz.answer)));
+    c.appendChild(el("div","parts", pz.parts.map((id, i) => `<span style="opacity:${i < g.shown ? 1 : .45}">${esc((BANK[id]||{}).word || id)}</span>`).join(" + ")));
+    c.appendChild(el("div","hnote", `${esc(CATS[pz.cat]||"")} · ${LEVELS[pz.level]}` + (pz.note ? " · " + esc(pz.note) : "")));
+    h.appendChild(c);
+    }
+  }
+  const btns = el("div","hbtns");
+  [["ابدأ / التالي","Space"],[quiz ? "المعلومة التالية" : "الصورة التالية","Space"],["تلميح H","KeyH"],["سرقة S","KeyS"],["كشف R","KeyR"],["تخطي X","KeyX"],["التالي N","KeyN"],["إيقاف P","KeyP"],["النتائج T","KeyT"],["كتم M","KeyM"]]
+    .filter(([t, c]) => !(buzz && c === "KeyS"))
+    .forEach(([t, c], i) => { const b = el("button", i === 0 ? "pri" : "", t); b.onclick = () => hostCmd(c); btns.appendChild(b); });
+  h.appendChild(btns);
+  const ts = el("div","tscores");
+  g.teams.forEach((t, i) => {
+    const r = el("div","ts");
+    r.style.setProperty("--tc", t.color);
+    r.innerHTML = `<span class="nm">${esc(t.name)}</span><span class="sc">${g.scores[i]}</span>`;
+    const ok = el("button","ok", "صح"); ok.onclick = () => hostCmd("Digit" + (i+1));
+    const mi = el("button","mi", "−5"); mi.onclick = () => hostCmd("Digit" + (i+1), true);
+    r.append(ok, mi); ts.appendChild(r);
+  });
+  h.appendChild(ts);
+  h.appendChild(el("p","hnote keyhelp", "الاختصارات تشتغل هنا بعد: رقم الفريق = صح، Shift+رقم = −5، H تلميح، S سرقة، R كشف، X تخطي، N التالي، P إيقاف."));
+}
+
+function renderHostForbid(h, g){
+  // الكلمة الممنوعة: this screen is the describer's card and the three big buttons
+  const team = g.teams[g.turn] || {}, MK = { ok:"✓ ", no:"✕ ", skip:"↷ " };
+  const ph = {turn:"بانتظار بدء الدور", play:"الدور شغال", reveal:"خلص الدور", end:"انتهت اللعبة", empty:"خلصت الكلمات"}[g.phase] || g.phase;
+  h.appendChild(el("div","ph", `الجولة <b>${Math.min(g.round,g.totalRounds)}/${g.totalRounds}</b> · الدور: <b style="color:${team.color}">${esc(team.name||"")}</b> · ${ph}` +
+    (g.phase === "play" ? ` · الوقت <b id="htime">${g.tLeft}</b> · هالدور <b>${g.turnPts || 0}</b>` : "")));
+  const big = (t, code) => { const b = el("button","fbig", t); b.onclick = () => hostCmd(code); h.appendChild(b); };
+  if (g.phase === "play" && g.card){
+    const c = el("div","card fhc");
+    c.appendChild(el("div","fw", esc(g.card.w)));
+    c.appendChild(el("div","fno", g.card.no.map(x => `<span>${esc(x)}</span>`).join("")));
+    c.appendChild(el("div","hnote", `${esc(catName(g.card))} · ${LEVELS[g.card.level]} · ممنوع تقول الكلمة نفسها أو جزء منها`));
+    h.appendChild(c);
+    const fbx = el("div","fbtns");
+    [["صح ✓","ok","Space"],["ممنوعة ✕","no","KeyB"],["تخطي ↷","skip","KeyX"]].forEach(([t, cls, code]) => {
+      const b = el("button", cls, t); b.onclick = () => hostCmd(code); fbx.appendChild(b); });
+    h.appendChild(fbx);
+  } else if (g.phase === "play"){
+    h.appendChild(el("div","card", `<div class="parts">البطاقة على التلفزيون.</div>`));
+  } else if (g.phase === "turn"){
+    h.appendChild(el("div","card", `<div class="parts">الواصف من <b style="color:${team.color}">${esc(team.name)}</b> ياخذ اللابتوب. لما يجهز يضغط «ابدأ الدور» ويبدأ الوقت.</div>` +
+      `<div class="hnote">صح +${FPTS} · كلمة ممنوعة −${FMINUS} · تخطي بلا نقاط. الفريق الثاني يقدر يراقب الكلمات الممنوعة معك.</div>`));
+    big("ابدأ الدور", "Space");
+  } else if (g.phase === "reveal"){
+    const d = g.done || [];
+    h.appendChild(el("div","card", `<div class="parts">${g.fEmpty ? "خلصت الكلمات" : "خلص الوقت"} · ${esc(team.name)} <b>${(g.turnPts || 0) > 0 ? "+" : ""}${g.turnPts || 0}</b></div>` +
+      `<div class="fdone">${d.map(x => `<span class="${x.r}">${MK[x.r]}${esc(x.w)}</span>`).join("")}</div>`));
+    big("الدور التالي", "KeyN");
+  }
+  const btns = el("div","hbtns");
+  [["إيقاف P","KeyP"],["النتائج T","KeyT"],["كتم M","KeyM"],["الدور التالي N","KeyN"]]
+    .forEach(([t, c]) => { const b = el("button", "", t); b.onclick = () => hostCmd(c); btns.appendChild(b); });
+  h.appendChild(btns);
+  const ts = el("div","tscores");
+  g.teams.forEach((t, i) => {
+    const r = el("div","ts");
+    r.style.setProperty("--tc", t.color);
+    r.innerHTML = `<span class="nm">${esc(t.name)}</span><span class="sc">${g.scores[i]}</span>`;
+    const ok = el("button","ok", "+5"); ok.onclick = () => hostCmd("Digit" + (i+1));
+    const mi = el("button","mi", "−5"); mi.onclick = () => hostCmd("Digit" + (i+1), true);
+    r.append(ok, mi); ts.appendChild(r);
+  });
+  h.appendChild(ts);
+  h.appendChild(el("p","hnote keyhelp", "الاختصارات هنا بعد: مسافة = صح، B = ممنوعة، X = تخطي، P إيقاف، N الدور التالي. رقم الفريق = +5 تصحيح، Shift+رقم = −5."));
+}
+
+/* ================= library page ================= */
+function libSwitch(kind){
+  const T = [["rebus","","ألغاز الصور"],["quiz","&quiz","سؤال وجواب"],["forbid","&forbid","الكلمة الممنوعة"]];
+  return el("div","switch", T.map(([k, q, t]) => `<a href="index.html?library${q}" class="${k === kind ? "on" : ""}">${t}</a>`).join(""));
+}
+function renderForbidLibrary(){
+  document.body.classList.add("lib");
+  const L = $("#library"); L.innerHTML = "";
+  const byL = l => FORBID.filter(p => p.level === l).length;
+  L.appendChild(el("div","sadu thin"));
+  L.appendChild(el("h1","", "مكتبة الكلمة الممنوعة"));
+  L.appendChild(libSwitch("forbid"));
+  L.appendChild(el("p","", `${FORBID.length} كلمة · سهل ${byL(1)} · متوسط ${byL(2)} · صعب ${byL(3)} · مستخدمة: ${FORBID.filter(p => used.has(p.id)).length}`));
+  // data problems: repeated ids or words, bad category / level, not five different forbidden words, a forbidden word inside the word itself
+  const norm = x => String(x).replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/^ال/,"").replace(/\s+/g," ").trim();
+  const probs = [], ids = {}, words = {};
+  FORBID.forEach(p => {
+    const id = `<code>${esc(p.id)}</code>`;
+    if (ids[p.id]) probs.push(`رقم مكرر: ${id}`); ids[p.id] = 1;
+    if (!/^f-/.test(p.id)) probs.push(`الرقم لازم يبدأ بـ f- في ${id}`);
+    if (!FCATS[p.cat]) probs.push(`فئة غير معروفة في ${id}: ${esc(p.cat)}`);
+    if (![1,2,3].includes(p.level)) probs.push(`صعوبة غلط في ${id}`);
+    if (!p.w) { probs.push(`الكلمة ناقصة في ${id}`); return; }
+    const w = norm(p.w);
+    if (words[w]) probs.push(`كلمة مكررة: ${esc(p.w)} (<code>${esc(words[w])}</code> و ${id})`); words[w] = p.id;
+    if (!Array.isArray(p.no) || p.no.length !== 5 || new Set(p.no.map(norm)).size !== 5) probs.push(`لازم 5 كلمات ممنوعة مختلفة في ${id}`);
+    const toks = w.split(" ").map(norm);
+    (p.no || []).forEach(x => { const n = norm(x); if (n && toks.some(t => t === n || (Math.min(t.length, n.length) >= 3 && (t.includes(n) || n.includes(t))))) probs.push(`الكلمة الممنوعة «${esc(x)}» هي نفس الكلمة أو جزء منها في ${id}`); });
+  });
+  L.appendChild(el("div","missing", probs.length ? `<b style="color:var(--red)">مشاكل في البيانات (${probs.length}):</b><br>` + probs.join("<br>") : "<b>البيانات سليمة: ما فيه مشاكل.</b>"));
+  Object.entries(FCATS).forEach(([k, name]) => {
+    const list = FORBID.filter(p => p.cat === k); if (!list.length) return;
+    L.appendChild(el("div","lcat", `${esc(name)} (${list.length})`));
+    const grid = el("div","lgrid");
+    list.forEach(p => {
+      const c = el("div","lq"); c.style.cursor = "default";
+      c.appendChild(el("div","la", esc(p.w)));
+      c.appendChild(el("div","qx", (p.no || []).map(x => "✕ " + esc(x)).join(" · ")));
+      c.appendChild(el("div","lm", `${LEVELS[p.level]} · ${esc(p.id)}${used.has(p.id) ? " · لُعبت" : ""}`));
+      grid.appendChild(c);
+    });
+    L.appendChild(grid);
+  });
+}
+function renderQuizLibrary(){
+  document.body.classList.add("lib");
+  const L = $("#library"); L.innerHTML = "";
+  const byL = l => QUIZ.filter(p => p.level === l).length;
+  const TY = {open:"جواب مفتوح", choice:"اختيارات", tf:"صح أو خطأ", who:"من هو؟"};
+  L.appendChild(el("div","sadu thin"));
+  L.appendChild(el("h1","", "مكتبة الأسئلة"));
+  L.appendChild(libSwitch("quiz"));
+  L.appendChild(el("p","", `${QUIZ.length} سؤال · سهل ${byL(1)} · متوسط ${byL(2)} · صعب ${byL(3)} · مستخدمة: ${QUIZ.filter(p => used.has(p.id)).length}`));
+  // data problems: repeated ids, bad category / level / type, choice lists and true/false answers
+  const probs = [], ids = {};
+  QUIZ.forEach(p => {
+    const id = `<code>${esc(p.id)}</code>`;
+    if (ids[p.id]) probs.push(`رقم مكرر: ${id}`); ids[p.id] = 1;
+    if (!QCATS[p.cat]) probs.push(`فئة غير معروفة في ${id}: ${esc(p.cat)}`);
+    if (![1,2,3].includes(p.level)) probs.push(`صعوبة غلط في ${id}`);
+    if (!TY[p.type]) probs.push(`نوع غير معروف في ${id}: ${esc(p.type)}`);
+    if (!p.q || !p.a) probs.push(`سؤال أو جواب ناقص في ${id}`);
+    if (p.type === "choice" && (!Array.isArray(p.choices) || p.choices.length !== 4 || new Set(p.choices).size !== 4)) probs.push(`الاختيارات لازم 4 مختلفة في ${id}`);
+    if (p.type === "tf" && !["صح","خطأ"].includes(p.a)) probs.push(`جواب صح/خطأ لازم يكون «صح» أو «خطأ» في ${id}`);
+    if (p.type === "who" && !(Array.isArray(p.clues) && p.clues.length >= 2)) probs.push(`«من هو؟» يحتاج معلومتين أو أكثر في ${id}`);
+  });
+  L.appendChild(el("div","missing", probs.length ? `<b style="color:var(--red)">مشاكل في البيانات (${probs.length}):</b><br>` + probs.join("<br>") : "<b>البيانات سليمة: ما فيه مشاكل.</b>"));
+  Object.entries(QCATS).forEach(([k, name]) => {
+    const list = QUIZ.filter(p => p.cat === k); if (!list.length) return;
+    L.appendChild(el("div","lcat", `${esc(name)} (${list.length})`));
+    const grid = el("div","lgrid");
+    list.forEach(p => {
+      const c = el("div","lq"); c.title = "اضغط لعرضه بحجم الشاشة";
+      c.onclick = () => window.open("index.html?show=" + encodeURIComponent(p.id), "rebusPreview");
+      c.appendChild(el("div","qt", esc(p.q)));
+      if (p.type === "choice") c.appendChild(el("div","qx", p.choices.map(esc).join(" · ")));
+      if (p.type === "who") c.appendChild(el("div","qx", p.clues.map((x, i) => `${i+1}. ${esc(x)}`).join("<br>")));
+      c.appendChild(el("div","la", esc(p.a) + (p.ok ? ` <small style="color:var(--dim);font-weight:400">(يُقبل: ${esc(p.ok)})</small>` : "")));
+      c.appendChild(el("div","lm", `${LEVELS[p.level]} · ${TY[p.type] || p.type} · ${esc(p.id)}${used.has(p.id) ? " · لُعب" : ""}` +
+        (p.note ? "<br>" + esc(p.note) : "") + (p.src ? "<br>المصدر: " + esc(p.src) : "")));
+      grid.appendChild(c);
+    });
+    L.appendChild(grid);
+  });
+}
+function renderLibrary(){
+  if (location.search.includes("forbid")) return renderForbidLibrary();
+  if (location.search.includes("quiz")) return renderQuizLibrary();
+  document.body.classList.add("lib");
+  const L = $("#library"); L.innerHTML = "";
+  const byL = l => PUZZLES.filter(p => p.level === l).length;
+  L.appendChild(el("div","sadu thin"));
+  L.appendChild(el("h1","", "مكتبة الألغاز"));
+  L.appendChild(libSwitch("rebus"));
+  L.appendChild(el("p","", `${PUZZLES.length} لغز · سهل ${byL(1)} · متوسط ${byL(2)} · صعب ${byL(3)} · ${Object.keys(BANK).length} صورة في البنك · مستخدمة: ${used.size}`));
+  // data problems: missing pictures, repeated ids / answers, bad category or level
+  const probs = [], ids = {}, answers = {};
+  PUZZLES.forEach(p => {
+    if (ids[p.id]) probs.push(`رقم مكرر: <code>${esc(p.id)}</code>`); ids[p.id] = 1;
+    const a = p.answer.replace(/[أإآ]/g,"ا").replace(/\s+/g," ").trim();
+    if (answers[a]) probs.push(`جواب مكرر: ${esc(p.answer)} (<code>${esc(answers[a])}</code> و <code>${esc(p.id)}</code>)`); answers[a] = p.id;
+    if (!CATS[p.cat]) probs.push(`فئة غير معروفة في <code>${esc(p.id)}</code>: ${esc(p.cat)}`);
+    if (![1,2,3].includes(p.level)) probs.push(`صعوبة غلط في <code>${esc(p.id)}</code>`);
+    (p.parts || []).forEach(k => { if (!BANK[k]) probs.push(`صورة غير موجودة في البنك: <code>${esc(k)}</code> (اللغز <code>${esc(p.id)}</code>)`); });
+  });
+  if (probs.length) L.appendChild(el("div","missing", `<b style="color:var(--red)">مشاكل في البيانات (${probs.length}):</b><br>` + probs.join("<br>")));
+  const miss = el("div","missing", "جاري فحص الصور الناقصة…"); L.appendChild(miss);
+  Object.entries(CATS).forEach(([k, name]) => {
+    const list = PUZZLES.filter(p => p.cat === k); if (!list.length) return;
+    L.appendChild(el("div","lcat", `${esc(name)} (${list.length})`));
+    const grid = el("div","lgrid");
+    list.forEach(p => {
+      const c = el("div","lp"); c.style.cursor = "pointer"; c.title = "اضغط لعرضه بحجم الشاشة";
+      c.onclick = () => window.open("index.html?show=" + encodeURIComponent(p.id), "rebusPreview");
+      c.appendChild(picsRow(p.parts, 99, true));
+      c.appendChild(el("div","la", esc(p.answer)));
+      c.appendChild(el("div","lm", `${LEVELS[p.level]} · ${esc(p.id)}${used.has(p.id) ? " · لُعب" : ""}${p.note ? " · " + esc(p.note) : ""}`));
+      grid.appendChild(c);
+    });
+    L.appendChild(grid);
+  });
+  // which bank pictures still have no image file
+  setTimeout(() => {
+    const ids = Object.keys(BANK).filter(id => !BANK[id].letter);
+    const missing = ids.filter(id => imgCache[id] === null);
+    const photos = missing.filter(id => BANK[id].photo);
+    miss.innerHTML = `<b>صور ناقصة: ${missing.length} من ${ids.length}</b> — ضع الصورة في مجلد <code>images</code> باسم المفتاح، مثل <code>images/head.jpg</code><br>` +
+      `<b>تحتاج صورة حقيقية (ناس/حيوانات):</b> ${photos.map(id => `<code>${id}</code>${esc(BANK[id].desc||BANK[id].word)}`).join(" · ")}<br>` +
+      `<b>الباقي (مؤقتاً إيموجي أو وصف):</b> ${missing.filter(id => !BANK[id].photo).map(id => `<code>${id}</code>${esc(BANK[id].word)}`).join(" · ")}`;
+  }, 2500);
+}
+
+/* ================= boot ================= */
+document.addEventListener("keydown", e => {
+  if (MODE === "library") return;
+  if (e.target.tagName === "INPUT"){
+    if (e.code === "Enter" && MODE === "tv" && !$("#setup").classList.contains("hidden")){ e.target.blur(); e.preventDefault(); setupNext(); }
+    return;
+  }
+  if (MODE === "tv" && !$("#setup").classList.contains("hidden")) return setupKey(e);
+  const code = e.code;
+  if (["Space","Tab","Slash","F1","ArrowLeft","ArrowRight","Enter"].includes(code)) e.preventDefault();
+  if (MODE === "host"){ if (code === "KeyF") return fullscreen(); hostCmd(code, e.shiftKey); return; }
+  handleKey(code, e.shiftKey);
+});
+
+/* ================= phone / web extras ================= */
+// keep the screen on while the game or the host screen is open (phones dim after a minute)
+let wakeL = null;
+async function keepAwake(){
+  try { if ("wakeLock" in navigator && !wakeL && document.visibilityState === "visible"){ wakeL = await navigator.wakeLock.request("screen"); wakeL.addEventListener("release", () => { wakeL = null; }); } } catch {}
+}
+document.addEventListener("visibilitychange", keepAwake);
+document.addEventListener("pointerdown", keepAwake);
+document.addEventListener("keydown", keepAwake);
+// opened from a web address (not from the folder): installable app that also works with no internet
+const WEB = /^https?:$/.test(location.protocol);
+if (WEB){
+  const ml = document.createElement("link"); ml.rel = "manifest"; ml.href = "manifest.webmanifest"; document.head.appendChild(ml);
+  const off = $("#offStatus");
+  const showOff = (t, ok) => { if (off){ off.textContent = t; off.classList.toggle("ok", !!ok); } };
+  if (load("rebus.offline", null)) showOff("✓ جاهزة بدون إنترنت", true);
+  if ("BroadcastChannel" in window){
+    const sc = new BroadcastChannel("rebus-sw");
+    sc.onmessage = e => {
+      const m = e.data || {};
+      if (m.type === "progress") showOff(`تحميل للعب بدون إنترنت: ${m.done} من ${m.total}`);
+      if (m.type === "ready"){ save("rebus.offline", m.version); showOff("✓ جاهزة بدون إنترنت", true); }
+    };
+  }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+const SHOW = new URLSearchParams(location.search).get("show");
+if (MODE === "tv" && SHOW){
+  // preview one puzzle at TV size (from the library). Not marked as played. R = reveal answer.
+  const pz = PUZZLES.find(p => p.id === SHOW) || QUIZ.find(p => p.id === SHOW);
+  G = Object.assign({ teams: ST.teams, scores: ST.teams.map(() => 0), turn:0, round:1, totalRounds:1, phase: pz ? "play" : "empty",
+        game: pz && pz.q ? "quiz" : "rebus", puzzle: pz, shown: fullShown(pz), hints:0, revealed:[], order:[], tLeft:0, tTotal:0, preview:true },
+        pz ? prep(pz) : {});
+  if (location.search.includes("reveal")) G.phase = "reveal";
+  initSetup(); show("game"); render();
+} else if (MODE === "tv"){
+  initSetup(); show("setup"); renderSetup();
+  onMsg(m => {
+    if (m.type === "key") handleKey(m.code, m.shift);
+    if (m.type === "hello") broadcast();
+  });
+  setInterval(broadcast, 1500);
+} else if (MODE === "host"){
+  document.body.classList.add("host"); show("host"); renderHost();
+  // rebuild the page only when something other than the clock changed, so button clicks are not lost
+  let sig = "", wasConn = false;
+  onMsg(m => {
+    if (m.type !== "state") return;
+    HS = m; lastSeen = Date.now();
+    const s = JSON.stringify([m.screen, m.hostPlays, m.G && {...m.G, tLeft:0, tTotal:0, tEnd:0}]);
+    if (s !== sig || !wasConn){ sig = s; wasConn = true; renderHost(); }
+    else { const t = $("#htime"); if (t) t.textContent = m.G ? m.G.tLeft : ""; }
+  });
+  send({ type:"hello" });
+  setInterval(() => { const c = Date.now() - lastSeen < 4000; if (c !== wasConn){ wasConn = c; renderHost(); } }, 2000);
+  document.title = "شاشة المقدّم — لغز الصور";
+} else {
+  show("library"); renderLibrary();
+}
+</script>
+</body>
+</html>

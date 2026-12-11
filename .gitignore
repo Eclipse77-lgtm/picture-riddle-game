@@ -1,0 +1,11 @@
+# Only the game itself goes online. Everything else in this folder stays on the PC.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/manifest.webmanifest
+!/sw.js
+!/icons/
+!/data/
+!/fonts/
+!/images/
