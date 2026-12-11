@@ -22,13 +22,15 @@ self.addEventListener("install", e => {
       }
       done++;
       if (done % 10 === 0) say({ type: "progress", done, total: FILES.length });
+      // remember what is already saved, so a download that gets cut off carries on from here next time
+      if (done % 25 === 0) await meta.put("fingerprints", new Response(JSON.stringify(Object.assign({}, old, have))));
     };
     // a few downloads at a time
     const queue = FILES.slice();
     await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) await one(queue.shift()); }));
     const idx = await cache.match("index.html");
     if (idx) await cache.put("./", idx.clone());
-    await meta.put("fingerprints", new Response(JSON.stringify(have)));
+    await meta.put("fingerprints", new Response(JSON.stringify(Object.assign({}, old, have))));
     if (Object.keys(have).length < FILES.length) throw new Error("some files did not download");   // try again next time
     self.skipWaiting();
   })());
