@@ -878,7 +878,7 @@ function openHost(){
 
 /* ================= settings ================= */
 const defaults = {
-  teams:[{name:"الصقور", color:COLORS[0]}, {name:"النخيل", color:COLORS[1]}],
+  teams:[{name:"الأزرق", color:COLORS[1]}, {name:"الأحمر", color:COLORS[0]}],
   cats:Object.keys(CATS), levels:[2,3], rounds:5, time:60, steal:20, auto:4,
   mode:"turns", buzzN:10, hostPlays:false,   // mode: turns = each team in turn, buzz = fastest answer wins
   game:"rebus", qcats:Object.keys(QCATS),    // game: rebus = picture puzzles, quiz = سؤال وجواب, forbid = الكلمة الممنوعة
@@ -890,6 +890,9 @@ ST.qcats = (ST.qcats || []).filter(c => QCATS[c]); if (!ST.qcats.length) ST.qcat
 ST.fcats = (ST.fcats || []).filter(c => FCATS[c]); if (!ST.fcats.length) ST.fcats = Object.keys(FCATS);
 if ((ST.game === "quiz" && !QUIZ.length) || (ST.game === "forbid" && !FORBID.length)) ST.game = "rebus";
 ST.teams.forEach(t => { const i = OLD_COLORS.indexOf(t.color); if (i >= 0) t.color = COLORS[i]; });
+// the first default teams (الصقور / النخيل), never renamed: switch them to the new default, blue and red
+if (ST.teams.length === 2 && ST.teams[0].name === "الصقور" && ST.teams[1].name === "النخيل" && ST.teams[0].color === COLORS[0] && ST.teams[1].color === COLORS[1])
+  ST.teams = defaults.teams.map(t => ({...t}));
 let used = new Set(load(LS.used, []));
 const saveSettings = () => save(LS.settings, ST);
 const saveUsed = () => save(LS.used, [...used]);
