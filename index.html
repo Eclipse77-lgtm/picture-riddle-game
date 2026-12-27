@@ -616,6 +616,19 @@ body.lib{overflow:auto}
 @media (hover: none){
   .keys-hint,#host .keyhelp{display:none}
 }
+/* Full-screen icon, web version only (class "web" is set below, never when opened from the folder).
+   It sits inside the woven strip at the top of every screen, so it never covers the game.
+   The strip is a little taller to give a finger-size target, and stays at the top on pages that scroll. */
+.fs-ico{display:none}
+.web .fs-ico{display:flex;align-items:center;justify-content:center;position:fixed;top:0;left:10px;width:52px;height:36px;z-index:20;padding:0;
+  border:none;background:var(--bg);color:var(--gold);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.web .fs-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.web .fs-ico .out{display:none}
+.web .fs-ico.on{color:var(--faint)}
+.web .fs-ico.on .in{display:none}
+.web .fs-ico.on .out{display:inline}
+.web .screen > .sadu,.web #host > .sadu,.web #library > .sadu{height:36px}
+.web #host > .sadu,.web #library > .sadu{position:sticky;top:0;z-index:5}
 </style>
 </head>
 <body>
@@ -740,6 +753,7 @@ body.lib{overflow:auto}
 <section id="library" class="hidden"></section>
 
 <div id="overlay" class="overlay hidden"></div>
+<button class="fs-ico" id="fsIco" type="button" tabindex="-1" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
 
 <script src="data/images.js"></script>
 <script src="data/bank.js"></script>
@@ -1830,6 +1844,14 @@ document.addEventListener("keydown", keepAwake);
 // opened from a web address (not from the folder): installable app that also works with no internet
 const WEB = /^https?:$/.test(location.protocol);
 if (WEB){
+  if (document.fullscreenEnabled){
+    const fi = $("#fsIco");
+    const mark = () => fi.classList.toggle("on", !!document.fullscreenElement);
+    document.documentElement.classList.add("web");
+    fi.onclick = () => { fi.blur(); fullscreen(); };   // blur: the space bar must keep driving the game, not this button
+    document.addEventListener("fullscreenchange", mark);
+    mark();
+  }
   const ml = document.createElement("link"); ml.rel = "manifest"; ml.href = "manifest.webmanifest"; document.head.appendChild(ml);
   const off = $("#offStatus");
   const showOff = (t, ok) => { if (off){ off.textContent = t; off.classList.toggle("ok", !!ok); } };
