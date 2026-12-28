@@ -597,6 +597,36 @@ body.lib{overflow:auto}
 }
 /* phone held sideways: low and wide, so the buttons go down the side and the pictures take the height that is left (fitPics) */
 @media (max-height: 500px) and (orientation: landscape){
+  /* first screen: title and host button on one line, the three games side by side, pictures take the height that is left */
+  .home{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(min-content,1fr) auto;align-items:center;gap:.5rem .8rem;padding:.4rem .8rem 0;overflow:auto;scrollbar-width:none}
+  .home-title{grid-area:1 / 1;font-size:1.9rem;text-align:start}
+  .phone-host{grid-area:1 / 2;display:block;width:auto;background:color-mix(in srgb, var(--green) 14%, var(--panel));border:1px solid var(--green);border-radius:10px;padding:.45rem .9rem;color:var(--ink)}
+  .phone-host b{font-size:.95rem}
+  .phone-host span{display:none}
+  .game-cards{grid-column:1 / -1;align-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;width:auto}
+  .game-card{width:auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.1rem;padding:.6rem .6rem .5rem;border-radius:14px}
+  .game-card:hover,.game-card:focus-visible{transform:none}
+  .gc-art{flex:1 1 0;min-height:3.4rem;max-height:12rem;aspect-ratio:auto;margin:0 0 .3rem;border-radius:9px}
+  .gc-art.pics4{grid-template-columns:repeat(4,1fr);grid-template-rows:minmax(0,1fr);gap:3px}
+  .gc-art.qart{padding:.3rem 18%}
+  .qart .qbar{height:.45rem;margin-bottom:.3rem}
+  .qart .qbar.s{margin-bottom:.45rem}
+  .qart .qopts{gap:.25rem}
+  .qart .qopts i{height:.85rem;border-radius:4px}
+  .fart .mc{width:5.4rem;height:88%;gap:.16rem;border-radius:6px}
+  .fart .mc b{font-size:.75rem;line-height:1.2;margin:0}
+  .fart .mc i{height:.2rem}
+  .fart .mc i::before{font-size:.42rem;right:-.6rem}
+  .gc-name{font-size:1.35rem;line-height:1.35}
+  .gc-desc{font-size:.82rem;min-height:2.9em;max-width:none;line-height:1.45}
+  .gc-count{font-size:.82rem}
+  .resume-card{grid-column:1 / -1;justify-self:center;width:auto;max-width:100%;font-size:.95rem;padding:.3rem 1rem}
+  .resume-card .pl{width:1.7rem;height:1.7rem;font-size:.75rem}
+  .resume-card .sc{font-size:.85rem;margin-top:0}
+  .home-foot{flex-wrap:nowrap;padding:.2rem .5rem .3rem;gap:.2rem}
+  .home-foot .link,.off-status{font-size:.88rem;padding:.4rem .7rem}
+  .home-foot kbd{display:none}
+
   #game{display:grid;grid-template-columns:minmax(0,1fr) 8.8rem;grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:.8rem;padding:0 .8rem .5rem}
   #game > .sadu{grid-column:1 / -1;margin:0 -.8rem .4rem}
   .topbar{grid-column:1 / -1;flex-direction:row;gap:.8rem}
@@ -644,6 +674,10 @@ body.lib{overflow:auto}
 }
 /* sideways with the browser's own bars still showing: very little height, so everything is a size smaller */
 @media (max-height: 340px) and (orientation: landscape){
+  .gc-desc{display:none}
+  .home{gap:.3rem .8rem;padding-top:.2rem}
+  .home-title{font-size:1.6rem}
+  .game-card{padding:.4rem .5rem .3rem}
   .stage{gap:.3rem;padding:.2rem 0}
   .scores{gap:.25rem}
   .score{padding:0 .5rem}
