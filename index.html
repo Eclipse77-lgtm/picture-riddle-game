@@ -876,7 +876,7 @@ const QUIZ = window.QUIZ || [], QCATS = window.QUIZ_CATS || {};
 const FORBID = window.FORBID || [], FCATS = window.FORBID_CATS || {};
 const FPTS = 10, FMINUS = 5;   // الكلمة الممنوعة: a right guess +10, a forbidden word −5, a skip 0
 const LEVELS = {1:"سهل", 2:"متوسط", 3:"صعب"};
-const POINTS = {1:10, 2:20, 3:30}, HINT_COST = 5, MIN_POINTS = 5, ADJ = 5;
+const POINTS = {1:10, 2:20, 3:30}, ADJ = 5;   // hints never change the points
 const COLORS = ["#d8463c","#3f7fe0","#2f9e6a","#e3a63d","#9b5bc9","#e8793a"];
 const OLD_COLORS = ["#e5484d","#3e9bff","#2ec27e","#f2c14e","#b56cf0","#ff8a3d"];   // colours saved by the first version
 const LS = { used:"rebus.used", settings:"rebus.settings", game:"rebus.game" };
@@ -1056,14 +1056,14 @@ function prep(pz){   // per-puzzle state: letter order for hints, shuffled choic
 }
 
 /* ================= game state ================= */
-let G = null;   // {teams, scores, turn, round, totalRounds, phase, puzzle, shown, hints, revealed[], tEnd, tLeft, tTotal, paused, value, log}
+let G = null;   // {teams, scores, turn, round, totalRounds, phase, puzzle, shown, revealed[], tEnd, tLeft, tTotal, paused, value, log}
 let tickT = null, autoT = null;
 
 const BUZZ = () => !!(G && G.mode === "buzz");
 function newGame(){
   const mode = FB() ? "turns" : ST.mode;   // الكلمة الممنوعة is always played in turns
   G = { teams: ST.teams.map(t => ({...t})), scores: ST.teams.map(() => 0), turn:0, round:1, mode, game:ST.game,
-        totalRounds:mode === "buzz" ? ST.buzzN : ST.rounds, phase:"turn", puzzle:null, shown:0, hints:0, revealed:[], tLeft:0, tTotal:0, paused:false };
+        totalRounds:mode === "buzz" ? ST.buzzN : ST.rounds, phase:"turn", puzzle:null, shown:0, revealed:[], tLeft:0, tTotal:0, paused:false };
   show("game"); render(); persist();
 }
 function persist(){ if (G && !G.preview) save(LS.game, {...G, tEnd:null}); }
@@ -1078,7 +1078,7 @@ function drawPuzzle(){
 function startPuzzle(){
   const pz = drawPuzzle();
   if (!pz){ G.phase = "empty"; render(); return; }
-  Object.assign(G, { phase:"play", puzzle:pz, shown:1, hints:0, revealed:[], paused:false, winner:null, pending:null }, prep(pz));
+  Object.assign(G, { phase:"play", puzzle:pz, shown:1, revealed:[], paused:false, winner:null, pending:null }, prep(pz));
   justShown = 0; setTimer(ST.time); SND.pic(); scheduleAuto(); render();
 }
 function scheduleAuto(){
@@ -1091,11 +1091,10 @@ function nextPic(){
   if (!G || !["play","steal"].includes(G.phase)) return;
   if (G.shown < fullShown(G.puzzle)){
     justShown = G.shown; G.shown++;
-    if (G.puzzle.q) G.hints++;   // each extra clue in «من هو؟» costs 5
     SND.pic(); render(); scheduleAuto();
   }
 }
-function value(){ return G && G.puzzle ? Math.max(MIN_POINTS, POINTS[G.puzzle.level] - G.hints * HINT_COST) : 0; }
+function value(){ return G && G.puzzle ? POINTS[G.puzzle.level] : 0; }
 
 /* ---- timer ---- */
 function setTimer(sec){
@@ -1148,12 +1147,12 @@ function hint(){
   if (t === "tf") return;                                   // true/false: no hint
   if (t === "choice"){                                      // remove two wrong choices, once
     if (G.cut && G.cut.length) return;
-    G.cut = shuffle(pz.choices.slice(1)).slice(0, 2); G.hints++; SND.hint(); render(); return;
+    G.cut = shuffle(pz.choices.slice(1)).slice(0, 2); SND.hint(); render(); return;
   }
   if (t === "who" && G.shown < pz.clues.length) return nextPic();   // next clue first
   const total = G.order.length;                             // then letters (number of letters, then one by one)
-  if (!G.lh){ G.lh = 1; G.hints++; }
-  else if (G.revealed.length < total - 1){ G.revealed.push(G.order[G.revealed.length]); G.hints++; }
+  if (!G.lh) G.lh = 1;
+  else if (G.revealed.length < total - 1)G.revealed.push(G.order[G.revealed.length]);
   else return;
   SND.hint(); render();
 }
@@ -1425,7 +1424,7 @@ function overlay(node){ const o = $("#overlay"); o.innerHTML = ""; if (!node){ o
 function helpBox(){
   const b = el("div","ov-box");
   const K = [["مسافة","ابدأ / الصورة أو المعلومة التالية / الدور التالي"],["1 – 6","جواب صح للفريق (يكشف الجواب)"],["Shift + رقم","خصم 5 نقاط (تصحيح)"],
-    ["رقم بعد الكشف","النقاط للفريق إذا ما أحد أخذها، وإلا +5 تصحيح"],["H","تلميح (−5): حروف الجواب، أو حذف خيارين، أو معلومة زيادة"],["S","سرقة: فرصة للفريق الثاني (في اللعب بالدور)"],["R / Enter","كشف الجواب"],
+    ["رقم بعد الكشف","النقاط للفريق إذا ما أحد أخذها، وإلا +5 تصحيح"],["H","تلميح (ما ينقص النقاط): حروف الجواب، أو حذف خيارين، أو معلومة زيادة"],["S","سرقة: فرصة للفريق الثاني (في اللعب بالدور)"],["R / Enter","كشف الجواب"],
     ["X","تخطي (يرجع للمكتبة ويطلع غيره)"],["→ / N","الدور التالي"],["P","إيقاف مؤقت"],["T","لوحة النتائج"],["O","فتح شاشة المقدّم"],["M","كتم الصوت"],["F","ملء الشاشة"],["Esc","الإعدادات"],["1 / 2 / 3","في البداية: ألغاز الصور / سؤال وجواب / الكلمة الممنوعة"],["مسافة · B · X","في الكلمة الممنوعة: صح (+10) · قال كلمة ممنوعة (−5) · تخطي"],["Enter / Esc","في الإعدادات: التالي / رجوع"]];
   b.innerHTML = `<h2>الاختصارات</h2><div class="keys">${K.map(k => `<kbd>${k[0]}</kbd><span>${k[1]}</span>`).join("")}</div>`;
   return b;
@@ -1631,7 +1630,7 @@ function renderSetup(){
     : (q ? "التلميح (H): يحذف خيارين، أو يعطي معلومة زيادة في «من هو؟»، أو يكشف حروف الجواب."
          : "الصورة التالية صفر = تطلع بزر المسافة فقط.") +
     "<br>«المقدّم يلعب معنا» يخفي الجواب عن شاشة المقدّم لين الكشف." +
-    "<br>النقاط: سهل 10 · متوسط 20 · صعب 30، وكل تلميح ينقص 5.";
+    "<br>النقاط: سهل 10 · متوسط 20 · صعب 30. التلميحات ما تنقص النقاط.";
   const usedHere = L.filter(p => used.has(p.id)).length;
   $("#usedInfo").textContent = `لعبتوا ${usedHere} من ${L.length} ${W}، وما يتكررون.`;
   $("#resetUsed").textContent = `تصفير ${P} المستخدمة`;
@@ -2000,7 +1999,7 @@ if (MODE === "tv" && SHOW){
   // preview one puzzle at TV size (from the library). Not marked as played. R = reveal answer.
   const pz = PUZZLES.find(p => p.id === SHOW) || QUIZ.find(p => p.id === SHOW);
   G = Object.assign({ teams: ST.teams, scores: ST.teams.map(() => 0), turn:0, round:1, totalRounds:1, phase: pz ? "play" : "empty",
-        game: pz && pz.q ? "quiz" : "rebus", puzzle: pz, shown: fullShown(pz), hints:0, revealed:[], order:[], tLeft:0, tTotal:0, preview:true },
+        game: pz && pz.q ? "quiz" : "rebus", puzzle: pz, shown: fullShown(pz), revealed:[], order:[], tLeft:0, tTotal:0, preview:true },
         pz ? prep(pz) : {});
   if (location.search.includes("reveal")) G.phase = "reveal";
   initSetup(); show("game"); render();
