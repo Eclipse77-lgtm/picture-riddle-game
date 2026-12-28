@@ -520,8 +520,9 @@ body.lib{overflow:auto}
   .wiz-foot{padding:.6rem .9rem .8rem;gap:.8rem}
   .pool-line{font-size:.88rem}
   .big-btn{padding:.75rem 1.4rem;font-size:1.25rem;flex:none}
-
-  /* the game screen, when the phone itself is the screen */
+}
+/* the game screen, when the phone itself is the screen (upright, or held sideways) */
+@media (max-width: 760px), (max-height: 500px) and (orientation: landscape){
   #game{padding:0 .7rem .6rem}
   #game > .sadu{margin:0 -.7rem .6rem}
   .topbar{flex-direction:column;gap:.4rem}
@@ -593,7 +594,77 @@ body.lib{overflow:auto}
   .touchbar .no{background:var(--red);border-color:var(--red);color:#fff}
   .touchbar .tip{grid-column:1 / -1;font-size:.85rem;color:var(--dim);text-align:center}
   .score{cursor:pointer}
-
+}
+/* phone held sideways: low and wide, so the buttons go down the side and the pictures take the height that is left (fitPics) */
+@media (max-height: 500px) and (orientation: landscape){
+  #game{display:grid;grid-template-columns:minmax(0,1fr) 8.8rem;grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:.8rem;padding:0 .8rem .5rem}
+  #game > .sadu{grid-column:1 / -1;margin:0 -.8rem .4rem}
+  .topbar{grid-column:1 / -1;flex-direction:row;gap:.8rem}
+  .score{padding:.15rem .6rem}
+  .meta{flex-direction:column;align-items:flex-end;justify-content:center;gap:0;white-space:nowrap;line-height:1.35}
+  .stage{grid-column:1;grid-row:3;gap:.5rem;padding:.4rem 0;overflow:auto;justify-content:safe center;scrollbar-width:none}
+  .stage > *{flex:none}
+  .bottombar{grid-column:1;grid-row:4;padding-top:0}
+  .touchbar{grid-column:2;grid-row:3 / 5;display:flex;flex-direction:column;justify-content:center;gap:.4rem;padding-top:.4rem;min-height:0}
+  .touchbar button{flex:1 1 0;min-height:0;max-height:4rem;padding:0 .3rem;font-size:1rem}
+  .touchbar .tip{font-size:.78rem;line-height:1.4}
+  .pics{flex-wrap:nowrap;gap:.5rem}
+  .pic-wrap{gap:.3rem}
+  .plus,.slot{margin-bottom:1.7rem}
+  .pic-word:empty{display:none}
+  .pics:not(:has(.pic-word:not(:empty))) :is(.plus,.slot){margin-bottom:0}
+  .banner{font-size:1.1rem;padding:.2rem 1rem}
+  .won{margin-top:0}
+  .answer{font-size:2.2rem}
+  .answer.long{font-size:1.8rem}
+  .turn-card .who{margin:0 0 .4rem}
+  .turn-card .press{margin-top:.8rem}
+  .quiz{gap:.7rem}
+  .qq{font-size:1.6rem;line-height:1.4}
+  .qq.long{font-size:1.35rem}
+  .choices{grid-template-columns:1fr 1fr}
+  .choice{font-size:1.2rem;padding:.4rem .8rem}
+  .clues{gap:.3rem}
+  .clue{font-size:1.1rem;padding:.2rem .8rem;min-height:2.2rem}
+  .clue span{width:1.6rem;height:1.6rem;font-size:.9rem}
+  .fcard{width:min(96%,40rem);padding:.6rem 1.2rem .8rem}
+  .fcard .fw{padding-bottom:.4rem;margin-bottom:.5rem}
+  .fcard .fno{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.2rem 1.6rem}
+  .fcard.cover .sadu{height:20px;margin-bottom:.8rem}
+  .board{gap:.3rem}
+  .board .ttl{font-size:1.5rem;margin:0}
+  .board .sadu{height:14px;margin:0 auto .3rem}
+  .board .note{font-size:.95rem;margin-top:.2rem}
+  .brow,.brow.win{font-size:1.2rem;padding:.2rem .9rem}
+  .brow .rank{width:1.7rem;height:1.7rem;font-size:.95rem}
+  .fsum{gap:.3rem}
+  .fsum .t{font-size:1.2rem}
+  .fsum .tm{font-size:2.4rem}
+  .fsum .press,.frule{margin-top:.3rem;font-size:.95rem}
+}
+/* sideways with the browser's own bars still showing: very little height, so everything is a size smaller */
+@media (max-height: 340px) and (orientation: landscape){
+  .stage{gap:.3rem;padding:.2rem 0}
+  .scores{gap:.25rem}
+  .score{padding:0 .5rem}
+  .score .nm{font-size:.9rem}
+  .score .pt{font-size:1.1rem;min-width:1.6rem}
+  .answer,.answer.long{font-size:1.45rem}
+  .pic-word{font-size:1rem;line-height:1.3;min-height:1.3rem}
+  .plus,.slot{margin-bottom:1.6rem}
+  .won,.note{font-size:.9rem}
+  .banner{font-size:.95rem;padding:.05rem .9rem}
+  .hbox{width:1.7rem;height:1.9rem;font-size:1.1rem;border-bottom-width:2px}
+  .tnum{font-size:1.4rem}
+  .value b{font-size:1.1rem}
+  .qq{font-size:1.35rem}
+  .qq.long{font-size:1.15rem}
+  .quiz{gap:.4rem}
+  .choice{font-size:1.05rem;padding:.2rem .7rem}
+  .choices.tf .choice{font-size:1.3rem;padding:.4rem}
+  .clue{min-height:1.85rem;font-size:1rem;padding:.1rem .7rem}
+}
+@media (max-width: 760px){
   /* host screen on a phone */
   body.host{font-size:15px}
   #host{padding:0 .8rem 1rem}
@@ -827,12 +898,31 @@ function picEl(id){
   return box;
 }
 let justShown = -1;
+function picSize(row){
+  const n = +row.dataset.n;
+  const sz = NARROW() ? (n >= 4 ? 5.2 : n === 3 ? 6.6 : 9.5) : (n >= 4 ? 19 : n === 3 ? 24 : 28);   // a phone gets small pictures
+  row.style.setProperty("--psize", sz * row.dataset.k + "rem");
+}
+// phone held sideways: the biggest pictures that fit between the scores and the timer. Also puts the size right when the phone is turned.
+function fitPics(){
+  const st = $("#stage"), row = st.querySelector(".pics");
+  if (!row || !st.clientHeight) return;
+  picSize(row);
+  if (!SIDEWAYS()) return;
+  const cs = getComputedStyle(st), gap = parseFloat(cs.rowGap) || 0, rgap = parseFloat(getComputedStyle(row).columnGap) || 0;
+  const roomH = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const kids = [...st.children].filter(e => !e.classList.contains("paused")), parts = [...row.children];
+  const fits = () => kids.reduce((a, e) => a + e.offsetHeight, gap * (kids.length - 1)) <= roomH
+                  && parts.reduce((a, e) => a + e.offsetWidth, rgap * (parts.length - 1)) <= row.clientWidth;
+  let px = Math.floor(roomH);
+  do row.style.setProperty("--psize", px + "px"); while (!fits() && (px -= 4) > 60);
+}
 function picsRow(parts, shown, words){
   const row = el("div","pics");
   const n = parts.length;
   const k = words && MODE === "tv" ? .78 : 1;   // smaller when the answer is shown under them
-  const sz = NARROW() ? (n >= 4 ? 5.2 : n === 3 ? 6.6 : 9.5) : (n >= 4 ? 19 : n === 3 ? 24 : 28);   // a phone gets small pictures
-  if (MODE !== "library") row.style.setProperty("--psize", sz * k + "rem");
+  row.dataset.n = n; row.dataset.k = k;
+  if (MODE !== "library") picSize(row);
   parts.forEach((id, i) => {
     if (i > 0) row.appendChild(el("div","plus","+"));
     if (i < shown){
@@ -1106,7 +1196,8 @@ function fEnd(empty){
 }
 
 /* ---- phone on its own: big buttons under the game instead of keys ---- */
-const NARROW = () => window.matchMedia("(max-width: 760px)").matches;
+const SIDEWAYS = () => window.matchMedia("(max-height: 500px) and (orientation: landscape)").matches;
+const NARROW = () => !SIDEWAYS() && window.matchMedia("(max-width: 760px)").matches;
 function renderTouch(){
   const tb = $("#touchbar"); if (!tb || !G) return;
   tb.innerHTML = "";
@@ -1132,7 +1223,7 @@ function renderScores(){
     const s = el("div","score" + (i === G.turn && G.phase !== "end" && !BUZZ() ? " active" : ""));
     s.style.setProperty("--tc", t.color);
     s.innerHTML = `<span class="nm">${esc(t.name)}</span><span class="pt">${G.scores[i]}</span><span class="key">${i+1}</span>`;
-    s.onclick = () => { if (NARROW() && !FG() && !G.preview) handleKey("Digit" + (i+1)); };   // phone: tap the team that answered right
+    s.onclick = () => { if ((NARROW() || SIDEWAYS()) && !FG() && !G.preview) handleKey("Digit" + (i+1)); };   // phone: tap the team that answered right
     box.appendChild(s);
   });
 }
@@ -1218,6 +1309,7 @@ function render(){
   justShown = -1;
   updateTimer();
   renderTouch();
+  fitPics();
   broadcast();
 }
 function fDoneEl(list){
@@ -1866,6 +1958,8 @@ if (WEB){
   }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
+
+if (MODE === "tv" && window.ResizeObserver) new ResizeObserver(fitPics).observe($("#stage"));   // phone turned, or the browser bar came or went
 
 const SHOW = new URLSearchParams(location.search).get("show");
 if (MODE === "tv" && SHOW){
