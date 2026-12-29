@@ -378,7 +378,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 #host .fdone span{font-size:1.15rem}
 
 /* ---------- overlays ---------- */
-.overlay{position:absolute;inset:0;background:rgba(12,9,7,.84);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:10}
+.overlay{position:absolute;inset:0;background:rgba(12,9,7,.84);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:44px 0 1rem;z-index:10}
+.overlay .ov-box{flex:0 1 auto;min-height:0;max-height:none}
+.ov-close{flex:none;min-width:12rem;min-height:44px;padding:.6rem 2rem;border-radius:12px;border:1px solid var(--line2);background:var(--red);color:#fff;font-size:1.2rem;font-weight:600}
 .ov-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:2rem 2.6rem;min-width:40rem;max-width:80vw;max-height:88vh;overflow:auto;
   box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .ov-box h2{margin-top:0;font-size:2rem;font-weight:700}
@@ -490,6 +492,7 @@ body.lib{overflow:auto}
   .resume-card{width:100%;font-size:1rem;padding:.7rem 1rem;flex:none}
   .home-foot{flex-wrap:wrap;padding:.4rem .5rem .8rem;gap:.1rem}
   .home-foot .link{font-size:.9rem;padding:.4rem .6rem}
+  .off-status{flex:0 0 100%;justify-content:center}   /* its own line: the links stay put when the text changes */
   .home-foot kbd{display:none}
   .wiz-top{grid-template-columns:auto 1fr;gap:.6rem;padding:.7rem .9rem .2rem}
   .wiz-game{display:none}
@@ -525,6 +528,18 @@ body.lib{overflow:auto}
   .wiz-foot{padding:.6rem .9rem .8rem;gap:.8rem}
   .pool-line{font-size:.88rem}
   .big-btn{padding:.75rem 1.4rem;font-size:1.25rem;flex:none}
+}
+/* unfolded: the three games side by side, so the card for going on with a game stays in view */
+@media (pointer: coarse) and (min-width: 601px) and (max-width: 1200px) and (min-height: 501px){
+  .home{gap:.8rem;padding-top:.7rem}
+  .phone-host{flex-direction:row;align-items:center;justify-content:center;width:auto;padding:.55rem 1.2rem}
+  .phone-host span{display:none}
+  .game-cards{flex-direction:row;gap:.8rem}
+  .game-card{flex:1 1 0;width:auto;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.2rem;padding:.8rem}
+  .gc-art{width:100%;height:9rem;aspect-ratio:auto;margin-bottom:.4rem}
+  .gc-art.pics4{grid-template-rows:repeat(2,minmax(0,1fr))}
+  .fart .mc{width:6rem;height:88%}
+  .resume-card{width:auto}
 }
 /* the game screen, when the phone itself is the screen (upright, or held sideways) */
 @media (max-width: 760px), (pointer: coarse) and (max-width: 1200px) and (min-height: 501px), (max-height: 500px) and (orientation: landscape){
@@ -747,6 +762,9 @@ body.lib{overflow:auto}
 .web .fs-ico.on{color:var(--faint)}
 .web .fs-ico.on .in{display:none}
 .web .fs-ico.on .out{display:inline}
+/* home icon beside it, on every screen except the first one (body.away is set by navSync) */
+.web .home-ico{left:62px;display:none}
+.web .away .home-ico{display:flex}
 .web .screen > .sadu,.web #host > .sadu,.web #library > .sadu{height:36px}
 .web #host > .sadu,.web #library > .sadu{position:sticky;top:0;z-index:5}
 </style>
@@ -873,6 +891,7 @@ body.lib{overflow:auto}
 <section id="library" class="hidden"></section>
 
 <div id="overlay" class="overlay hidden"></div>
+<button class="fs-ico home-ico" id="homeIco" type="button" tabindex="-1" aria-label="الشاشة الأولى" title="الشاشة الأولى (اللعبة تنحفظ)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5M10 20v-5.5h4V20"/></svg></button>
 <button class="fs-ico" id="fsIco" type="button" tabindex="-1" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
 
 <script src="data/images.js"></script>
@@ -1288,7 +1307,7 @@ function renderTouch(){
 }
 
 /* ================= rendering (TV) ================= */
-function show(id){ ["setup","game","host","library"].forEach(s => $("#"+s).classList.toggle("hidden", s !== id)); }
+function show(id){ ["setup","game","host","library"].forEach(s => $("#"+s).classList.toggle("hidden", s !== id)); navSync(); }
 
 function renderScores(){
   const box = $("#scores"); box.innerHTML = "";
@@ -1460,7 +1479,44 @@ function confetti(){
 }
 
 /* ---- overlays ---- */
-function overlay(node){ const o = $("#overlay"); o.innerHTML = ""; if (!node){ o.classList.add("hidden"); return; } o.appendChild(node); o.classList.remove("hidden"); }
+function overlay(node){
+  const o = $("#overlay"); o.innerHTML = ""; navSync();
+  if (!node){ o.classList.add("hidden"); return; }
+  const x = el("button","ov-close","إغلاق"); x.onclick = () => overlay(null);
+  o.append(node, x); o.classList.remove("hidden");
+  o.onclick = e => { if (e.target === o) overlay(null); };   // a tap outside the box closes it too
+}
+
+/* ---- the phone's back button goes one step back inside the game, and leaves it only from the first screen ----
+   Depth: first screen 0 · setup step 1-3 · a running game 1 · an open box one more. The browser history is kept at the same depth. */
+let navAt = 0, navWait = false, navSoon = false;
+const navOn = () => MODE === "tv" && !(G && G.preview);
+const inGame = () => !$("#game").classList.contains("hidden");
+const navDepth = () => (inGame() ? 1 : SSTEP) + ($("#overlay").classList.contains("hidden") ? 0 : 1);
+function navSync(){   // after a change of screen; waits until the whole change is done
+  if (navSoon) return; navSoon = true;
+  queueMicrotask(() => { navSoon = false; if (navOn()) navMatch(); });
+}
+function navMatch(){
+  document.body.classList.toggle("away", inGame() || SSTEP > 0);
+  if (navWait) return;
+  const want = navDepth();
+  try {
+    if (want > navAt){ while (navAt < want) history.pushState({ d:++navAt }, ""); }
+    else if (want < navAt){ navWait = true; history.go(want - navAt); }
+  } catch {}
+}
+window.addEventListener("popstate", e => {
+  if (!navOn()) return;
+  navAt = (e.state && e.state.d) || 0;
+  if (navWait) navWait = false;                                     // our own step, not the user's
+  else if (navAt < navDepth()){
+    if (!$("#overlay").classList.contains("hidden")) overlay(null);
+    else if (inGame()) toSetup();
+    else goStep(SSTEP - 1);
+  }
+  navMatch();
+});
 function helpBox(){
   const b = el("div","ov-box");
   const K = [["مسافة","ابدأ / الصورة أو المعلومة التالية / الدور التالي"],["1 – 6","جواب صح للفريق (يكشف الجواب)"],["Shift + رقم","خصم 5 نقاط (تصحيح)"],
@@ -1533,12 +1589,12 @@ const stepName = i => i === 1 ? "الفرق" : i === 2 ? PLURAL() : "ابدأ";
 const step2ok = () => curCats().length > 0 && ST.levels.length > 0 && pool().length > 0;
 function toSetup(){
   stopTimer(); overlay(null);
-  if (G && G.phase !== "end") persist();
+  if (G && G.phase !== "end"){ G.left = G.left || (inGame() && ["play","steal"].includes(G.phase)); persist(); }   // left in the middle of a question: it goes on from there
   SSTEP = 0; show("setup"); renderSetup();
 }
 function goStep(n){
   if (n >= 3 && !step2ok()) n = 2;
-  SSTEP = Math.max(0, Math.min(3, n)); renderSetup();
+  SSTEP = Math.max(0, Math.min(3, n)); renderSetup(); navSync();
   const w = $("#stepWizard .wiz-body"); if (w) w.scrollTop = 0;
 }
 function setupNext(){
@@ -1705,9 +1761,15 @@ function initSetup(){
   $("#pickForbid").onclick = () => { ST.game = "forbid"; saveSettings(); goStep(1); };
   $("#nextBtn").onclick = setupNext;
   $("#backBtn").onclick = setupBack;
+  $("#homeIco").onclick = () => { $("#homeIco").blur(); toSetup(); };
   $("#resumeBtn").onclick = () => {
     const s = load(LS.game, null); if (!s) return;
     G = s; G.paused = false; G.game = G.game || "rebus";   // games saved before the quiz existed are picture games
+    if (G.left && ["play","steal"].includes(G.phase)){
+      G.left = false; show("game"); G.tEnd = Date.now() + G.tLeft * 1000;
+      clearInterval(tickT); tickT = setInterval(tick, 200); scheduleAuto(); render(); persist(); return;
+    }
+    G.left = false;
     if (G.game === "forbid" && G.phase === "play"){ if (G.card){ used.delete(G.card.id); saveUsed(); } G.card = null; G.phase = "reveal"; }
     else if (["play","steal"].includes(G.phase)){ G.phase = "reveal"; G.shown = fullShown(G.puzzle); }
     show("game"); render();
@@ -2048,7 +2110,8 @@ if (MODE === "tv" && SHOW){
   if (location.search.includes("reveal")) G.phase = "reveal";
   initSetup(); show("game"); render();
 } else if (MODE === "tv"){
-  initSetup(); show("setup"); renderSetup();
+  initSetup(); navAt = (history.state && history.state.d) || 0;   // after a reload the history is still deep
+  show("setup"); renderSetup();
   onMsg(m => {
     if (m.type === "key") handleKey(m.code, m.shift);
     if (m.type === "hello") broadcast();
