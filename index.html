@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>لغز الصور</title>
+<title>وش نلعب الليلة؟</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#15110e">
 <link rel="icon" href="icons/icon-192.png">
@@ -244,6 +244,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pics{display:flex;align-items:center;justify-content:center;gap:1.6rem;width:100%}
 .pic-wrap{display:flex;flex-direction:column;align-items:center;gap:.9rem}
 .pic-wrap.new{animation:pop .5s cubic-bezier(.2,.8,.25,1)}
+.pics.still .pic-wrap{animation:none}
 @keyframes pop{0%{opacity:0;transform:translateY(24px) scale(.94)}100%{opacity:1;transform:none}}
 .pic{width:var(--psize,26rem);height:var(--psize,26rem);border-radius:var(--radius);background:var(--card);
   display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
@@ -385,6 +386,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 kbd{display:inline-block;background:var(--bg2);border:1px solid var(--line2);border-bottom-width:3px;border-radius:7px;padding:.05rem .6rem;
   font-family:inherit;font-weight:600;white-space:nowrap;color:var(--ink);font-size:.95em}
 .keys kbd{justify-self:start}
+.how p{margin:0 0 .7rem;line-height:1.7}
+.how b{color:var(--gold)}
 .board{display:flex;flex-direction:column;gap:.7rem;min-width:46rem}
 .board .ttl{font-size:3rem;font-weight:700;text-align:center;margin:0 0 .4rem}
 .board .sadu{width:20rem;height:20px;margin:0 auto 1.4rem;border-radius:2px}
@@ -455,10 +458,12 @@ body.lib{overflow:auto}
    Phone: the same page, laid out for narrow screens (a phone as the host screen,
    or a phone on its own). Wide screens (TV, laptop, DeX on the TV) never see this.
    ===================================================================== */
-.phone-host,.ph-only,.touchbar,.off-status:empty{display:none}
+.phone-host,.ph-only,.touchbar,.off-status:empty,.k-tap{display:none}
+/* an unfolded phone (or a tablet) is a big phone: same layout with touch buttons, but everything larger */
+@media (pointer: coarse) and (max-width: 1200px) and (min-height: 501px) and (min-width: 601px){ :root{font-size:clamp(14px, min(2.6vw, 2.4vh), 22px)} }
 .off-status{color:var(--faint);font-size:.95rem;padding:.5rem 1rem;display:inline-flex;align-items:center}
 .off-status.ok{color:var(--green)}
-@media (max-width: 760px){
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1200px) and (min-height: 501px){
   .home{justify-content:flex-start;gap:1.1rem;padding:1rem 1rem 0;overflow:auto}
   .home-title{font-size:2.4rem}
   .phone-host{display:flex;flex-direction:column;gap:.3rem;width:100%;text-align:start;background:color-mix(in srgb, var(--green) 14%, var(--panel));
@@ -522,7 +527,9 @@ body.lib{overflow:auto}
   .big-btn{padding:.75rem 1.4rem;font-size:1.25rem;flex:none}
 }
 /* the game screen, when the phone itself is the screen (upright, or held sideways) */
-@media (max-width: 760px), (max-height: 500px) and (orientation: landscape){
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1200px) and (min-height: 501px), (max-height: 500px) and (orientation: landscape){
+  .k-key{display:none}
+  .k-tap{display:inline}
   #game{padding:0 .7rem .6rem}
   #game > .sadu{margin:0 -.7rem .6rem}
   .topbar{flex-direction:column;gap:.4rem}
@@ -534,10 +541,18 @@ body.lib{overflow:auto}
   .meta{flex-direction:row;justify-content:space-between;align-items:center;font-size:.9rem}
   .meta .lvl{font-size:.9rem}
   .stage{gap:.9rem}
-  .pics{--psize:8rem;gap:.4rem;flex-wrap:wrap}
+  .pics{--psize:8rem;gap:.4rem}
+  .pic-wrap{gap:.3rem}
+  .pic-word:empty{display:none}
+  .pics:not(:has(.pic-word:not(:empty))) :is(.plus,.slot){margin-bottom:0}
+  .pics.stack{flex-direction:column;gap:.3rem}
+  .pics.stack .plus{line-height:1}
+  .pics.grid{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;gap:.7rem}
+  .pics.grid .plus{display:none}
   .pic-word{font-size:1.1rem;min-height:1.4rem}
   .plus{font-size:1.4rem;margin-bottom:1.8rem}
   .slot{margin-bottom:1.8rem}
+  .pics:is(.stack,.grid) :is(.plus,.slot){margin-bottom:0}
   .turn-card .small{font-size:1.1rem}
   .turn-card .who{font-size:3.4rem}
   .turn-card .who.all{font-size:3rem}
@@ -698,7 +713,7 @@ body.lib{overflow:auto}
   .choices.tf .choice{font-size:1.3rem;padding:.4rem}
   .clue{min-height:1.85rem;font-size:1rem;padding:.1rem .7rem}
 }
-@media (max-width: 760px){
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1200px) and (min-height: 501px){
   /* host screen on a phone */
   body.host{font-size:15px}
   #host{padding:0 .8rem 1rem}
@@ -774,7 +789,7 @@ body.lib{overflow:auto}
       <button class="link" id="libBtn">المكتبة</button>
       <button class="link" id="hostBtn">شاشة المقدّم<kbd>O</kbd></button>
       <button class="link" id="fsBtn">ملء الشاشة<kbd>F</kbd></button>
-      <button class="link" id="helpBtn">الاختصارات<kbd>?</kbd></button>
+      <button class="link" id="helpBtn"><span class="k-key">الاختصارات</span><span class="k-tap">طريقة اللعب</span><kbd>?</kbd></button>
       <span class="off-status" id="offStatus"></span>
     </div>
   </div>
@@ -937,19 +952,39 @@ function picSize(row){
   const sz = NARROW() ? (n >= 4 ? 5.2 : n === 3 ? 6.6 : 9.5) : (n >= 4 ? 19 : n === 3 ? 24 : 28);   // a phone gets small pictures
   row.style.setProperty("--psize", sz * row.dataset.k + "rem");
 }
-// phone held sideways: the biggest pictures that fit between the scores and the timer. Also puts the size right when the phone is turned.
+// Pictures take the room there is. Phone upright or unfolded: beside or under each other, whichever gives bigger pictures.
+// Phone held sideways: the biggest that fit. TV: the usual size, smaller only when it would cover the scores or the timer.
+// Also puts the size right when the phone is turned or unfolded.
 function fitPics(){
   const st = $("#stage"), row = st.querySelector(".pics");
   if (!row || !st.clientHeight) return;
+  row.classList.remove("stack", "grid");
   picSize(row);
-  if (!SIDEWAYS()) return;
-  const cs = getComputedStyle(st), gap = parseFloat(cs.rowGap) || 0, rgap = parseFloat(getComputedStyle(row).columnGap) || 0;
-  const roomH = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-  const kids = [...st.children].filter(e => !e.classList.contains("paused")), parts = [...row.children];
-  const fits = () => kids.reduce((a, e) => a + e.offsetHeight, gap * (kids.length - 1)) <= roomH
-                  && parts.reduce((a, e) => a + e.offsetWidth, rgap * (parts.length - 1)) <= row.clientWidth;
-  let px = Math.floor(roomH);
-  do row.style.setProperty("--psize", px + "px"); while (!fits() && (px -= 4) > 60);
+  const kids = [...st.children].filter(e => !e.classList.contains("paused")), parts = [...row.children], set = px => row.style.setProperty("--psize", px + "px");
+  if (!SIDEWAYS() && !NARROW()){
+    const box = st.getBoundingClientRect(), over = m => [...kids.filter(e => e !== row), row, ...parts].some(e => {
+      const q = e.getBoundingClientRect(); return q.top < box.top + m || q.bottom > box.bottom - m || q.left < 8 || q.right > innerWidth - 8; });
+    row.classList.add("still");   // measure without the pop-in movement
+    if (over(0)){ let px = row.querySelector(".pic,.slot").offsetHeight; do set(px -= 6); while (over(10) && px > 120); }
+    row.classList.remove("still");
+    return;
+  }
+  const cs = getComputedStyle(st), gap = parseFloat(cs.rowGap) || 0;
+  const roomH = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (SIDEWAYS() ? 0 : 16);
+  const fits = kind => {
+    const g = parseFloat(getComputedStyle(row).columnGap) || 0, w = parts.map(e => e.offsetWidth), big = Math.max(...w);
+    return kids.reduce((a, e) => a + e.offsetHeight, gap * (kids.length - 1)) <= roomH
+        && (kind === "stack" ? big : kind === "grid" ? 2 * big + g : w.reduce((a, x) => a + x, g * (w.length - 1))) <= row.clientWidth;
+  };
+  let best = 0, use = "";
+  for (const kind of SIDEWAYS() ? [""] : ["", +row.dataset.n >= 4 ? "grid" : "stack"]){
+    row.classList.remove("stack", "grid"); if (kind) row.classList.add(kind);
+    let lo = 48, hi = Math.floor(Math.max(roomH, row.clientWidth));
+    while (hi - lo > 2){ const mid = (lo + hi) >> 1; set(mid); if (fits(kind)) lo = mid; else hi = mid; }
+    if (lo > best * 1.1){ best = lo; use = kind; }
+  }
+  row.classList.remove("stack", "grid"); if (use) row.classList.add(use);
+  set(best);
 }
 function picsRow(parts, shown, words){
   const row = el("div","pics");
@@ -1042,6 +1077,11 @@ const CATSX = g => QZ(g) ? QCATS : FB(g) ? FCATS : CATS;
 const curCats = g => QZ(g) ? ST.qcats : FB(g) ? ST.fcats : ST.cats;
 const setCats = v => { if (QZ()) ST.qcats = v; else if (FB()) ST.fcats = v; else ST.cats = v; };
 const catName = it => ((it && it.q ? QCATS : it && it.w ? FCATS : CATS)[it && it.cat] || "");
+// keyboard words for a TV or laptop, button words for a phone (CSS shows the right one)
+const KT = (key, tap) => `<span class="k-key">${key}</span><span class="k-tap">${tap}</span>`;
+// Arabic counting: 1 لغز واحد · 2 لغزين · 3-10 ألغاز · 11 and up لغز
+const CNT = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? few : many}`;
+const PTS = n => CNT(n, "نقطة", "نقطتين", "نقاط", "نقطة");
 const NOUN = g => QZ(g) ? "السؤال" : FB(g) ? "الكلمة" : "اللغز";
 function pool(g){ return LIST(g).filter(p => curCats(g).includes(p.cat) && ST.levels.includes(p.level) && !used.has(p.id)); }
 // how many pictures / clues a puzzle or question has (all of them are on screen after the reveal)
@@ -1230,7 +1270,7 @@ function fEnd(empty){
 
 /* ---- phone on its own: big buttons under the game instead of keys ---- */
 const SIDEWAYS = () => window.matchMedia("(max-height: 500px) and (orientation: landscape)").matches;
-const NARROW = () => !SIDEWAYS() && window.matchMedia("(max-width: 760px)").matches;
+const NARROW = () => !SIDEWAYS() && window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 1200px) and (min-height: 501px)").matches;   // upright, or an unfolded phone
 function renderTouch(){
   const tb = $("#touchbar"); if (!tb || !G) return;
   tb.innerHTML = "";
@@ -1306,9 +1346,9 @@ function render(){
   if (G.phase === "turn"){
     const c = el("div","turn-card");
     c.innerHTML = BUZZ() ? `<div class="small">${N} ${G.round} من ${G.totalRounds}</div><div class="who all">أسرع جواب</div>
-      <div class="sadu"></div><div class="press">الكل يلعب، وأول فريق يجاوب صح ياخذ النقاط<br><br>اضغط <kbd>مسافة</kbd> لعرض ${N}</div>`
+      <div class="sadu"></div><div class="press">الكل يلعب، وأول فريق يجاوب صح ياخذ النقاط<br><br>${KT(`اضغط <kbd>مسافة</kbd> لعرض ${N}`, `اضغطوا «ابدأ» لعرض ${N}`)}</div>`
       : `<div class="small">الدور على</div><div class="who" style="color:${team.color}">${esc(team.name)}</div>
-      <div class="sadu"></div><div class="press">اضغط <kbd>مسافة</kbd> لعرض ${N}</div>`;
+      <div class="sadu"></div><div class="press">${KT(`اضغط <kbd>مسافة</kbd> لعرض ${N}`, `اضغطوا «ابدأ» لعرض ${N}`)}</div>`;
     st.appendChild(c);
   } else if (G.phase === "play" || G.phase === "steal" || G.phase === "reveal"){
     const pz = G.puzzle;
@@ -1334,7 +1374,7 @@ function render(){
   } else if (G.phase === "empty"){
     const P = QZ(G.game) ? "الأسئلة" : "الألغاز";
     st.appendChild(el("div","turn-card", `<div class="msg">خلصت ${P}</div>
-      <div class="small">ما بقي ${P} بالفئات والصعوبة المختارة. ارجع للإعدادات (Esc) وغيّر الاختيار أو صفّر ${P} المستخدمة.</div>`));
+      <div class="small">ما بقي ${P} بالفئات والصعوبة المختارة. ارجع للإعدادات ${KT("(Esc)", "(زر «القائمة»)")} وغيّر الاختيار أو صفّر ${P} المستخدمة.</div>`));
   } else if (G.phase === "end"){
     st.appendChild(boardEl(true));
     confetti();
@@ -1360,7 +1400,7 @@ function renderForbid(){
     const c = el("div","turn-card");
     c.innerHTML = `<div class="small">الدور على</div><div class="who" style="color:${team.color}">${esc(team.name)}</div><div class="sadu"></div>
       <div class="press">${tv ? "الواصف يقابل التلفزيون، وفريقه يعطي ظهره للشاشة."
-                              : "الواصف ياخذ اللابتوب (شاشة المقدّم)، والبطاقات تطلع عنده."}<br>اضغط <kbd>مسافة</kbd> لبدء الوقت</div>
+                              : "الواصف ياخذ شاشة المقدّم (لابتوب أو جوال)، والبطاقات تطلع عنده."}<br>${KT(`اضغط <kbd>مسافة</kbd> لبدء الوقت`, `اضغطوا «ابدأ الدور» لبدء الوقت`)}</div>
       <div class="frule">صح +${FPTS} · كلمة ممنوعة −${FMINUS} · تخطي بلا نقاط · الدور ${ST.ftime} ثانية</div>`;
     st.appendChild(c);
   } else if (G.phase === "play"){
@@ -1381,13 +1421,13 @@ function renderForbid(){
     const d = G.done || [], w = el("div","fsum"), p = G.turnPts || 0;
     w.appendChild(el("div","t", G.fEmpty ? "خلصت الكلمات" : "خلص الوقت!"));
     const tm = el("div","tm", esc(team.name)); tm.style.color = team.color; w.appendChild(tm);
-    w.appendChild(el("div","pts", `${p > 0 ? "+" : ""}${p} نقطة · ${d.filter(x => x.r === "ok").length} كلمة صح`));
+    w.appendChild(el("div","pts", `${p > 0 ? "+" : ""}${p} ${Math.abs(p) >= 3 && Math.abs(p) <= 10 ? "نقاط" : "نقطة"} · ${CNT(d.filter(x => x.r === "ok").length, "كلمة وحدة صح", "كلمتين صح", "كلمات صح", "كلمة صح")}`));
     w.appendChild(d.length ? fDoneEl(d) : el("div","t","ما لعبتوا ولا كلمة"));
-    w.appendChild(el("div","press", `اضغط <kbd>مسافة</kbd> للدور التالي`));
+    w.appendChild(el("div","press", KT(`اضغط <kbd>مسافة</kbd> للدور التالي`, `اضغطوا «الدور التالي»`)));
     st.appendChild(w);
   } else if (G.phase === "empty"){
     st.appendChild(el("div","turn-card", `<div class="msg">خلصت الكلمات</div>
-      <div class="small">ما بقي كلمات بالفئات والصعوبة المختارة. ارجع للإعدادات (Esc) وغيّر الاختيار أو صفّر الكلمات المستخدمة.</div>`));
+      <div class="small">ما بقي كلمات بالفئات والصعوبة المختارة. ارجع للإعدادات ${KT("(Esc)", "(زر «القائمة»)")} وغيّر الاختيار أو صفّر الكلمات المستخدمة.</div>`));
   } else if (G.phase === "end"){
     st.appendChild(boardEl(true));
     confetti();
@@ -1407,7 +1447,7 @@ function boardEl(final){
     row.innerHTML = `<span class="rank">${r+1}</span><span class="nm">${esc(t.name)}</span><span class="sc">${t.s}</span>`;
     wrap.appendChild(row);
   });
-  if (final) wrap.appendChild(el("div","note","اضغط <kbd>Esc</kbd> للرجوع للبداية"));
+  if (final) wrap.appendChild(el("div","note",KT("اضغط <kbd>Esc</kbd> للرجوع للبداية", "اضغطوا «البداية» للرجوع لأول شاشة")));
   return wrap;
 }
 function confetti(){
@@ -1426,7 +1466,11 @@ function helpBox(){
   const K = [["مسافة","ابدأ / الصورة أو المعلومة التالية / الدور التالي"],["1 – 6","جواب صح للفريق (يكشف الجواب)"],["Shift + رقم","خصم 5 نقاط (تصحيح)"],
     ["رقم بعد الكشف","النقاط للفريق إذا ما أحد أخذها، وإلا +5 تصحيح"],["H","تلميح (ما ينقص النقاط): حروف الجواب، أو حذف خيارين، أو معلومة زيادة"],["S","سرقة: فرصة للفريق الثاني (في اللعب بالدور)"],["R / Enter","كشف الجواب"],
     ["X","تخطي (يرجع للمكتبة ويطلع غيره)"],["→ / N","الدور التالي"],["P","إيقاف مؤقت"],["T","لوحة النتائج"],["O","فتح شاشة المقدّم"],["M","كتم الصوت"],["F","ملء الشاشة"],["Esc","الإعدادات"],["1 / 2 / 3","في البداية: ألغاز الصور / سؤال وجواب / الكلمة الممنوعة"],["مسافة · B · X","في الكلمة الممنوعة: صح (+10) · قال كلمة ممنوعة (−5) · تخطي"],["Enter / Esc","في الإعدادات: التالي / رجوع"]];
-  b.innerHTML = `<h2>الاختصارات</h2><div class="keys">${K.map(k => `<kbd>${k[0]}</kbd><span>${k[1]}</span>`).join("")}</div>`;
+  const how = [["مين جاوب صح؟","اضغطوا على اسم الفريق فوق وياخذ النقاط: سهل 10 · متوسط 20 · صعب 30."],["ألغاز الصور","كل صورة كلمة. اجمعوا الكلمات وطلّعوا الجواب."],
+    ["تلميح","يساعدكم، وما ينقص النقاط."],["كشف","يطلّع الجواب."],["تخطي","يبدّله بغيره."],["بالدور","كل فريق ياخذ دوره، ولو خلص الوقت تروح فرصة سرقة للباقين."],["أسرع جواب","أول فريق يجاوب صح ياخذ النقاط."],
+    ["الكلمة الممنوعة",`واحد يوصف الكلمة لفريقه بدون ما يقول الكلمات الممنوعة. صح +${FPTS} · ممنوعة −${FMINUS} · تخطي بلا نقاط.`]];
+  b.innerHTML = `<div class="k-key"><h2>الاختصارات</h2><div class="keys">${K.map(k => `<kbd>${k[0]}</kbd><span>${k[1]}</span>`).join("")}</div></div>
+    <div class="k-tap how"><h2>طريقة اللعب</h2>${how.map(k => `<p><b>${k[0]}:</b> ${k[1]}</p>`).join("")}</div>`;
   return b;
 }
 function toggleOverlay(kind){
@@ -1555,7 +1599,7 @@ function renderSetup(){
   const mc = $("#modeCards"); mc.innerHTML = "";
   $("#modeTitle").textContent = fb ? "وين تطلع البطاقة؟" : "طريقة اللعب";
   // الكلمة الممنوعة is always in turns; the choice there is where the describer reads the card
-  const opts = fb ? [["host","على اللابتوب","الواصف يمسك اللابتوب (شاشة المقدّم) والتلفزيون يعرض الوقت والنقاط بس."],
+  const opts = fb ? [["host","على شاشة المقدّم","الواصف يمسك اللابتوب أو الجوال (شاشة المقدّم)، والتلفزيون يعرض الوقت والنقاط بس."],
                      ["tv","على التلفزيون","بدون شاشة مقدّم: الواصف يقابل التلفزيون، وفريقه يعطي ظهره للشاشة."]]
                   : [["turns","بالدور","كل فريق ياخذ دوره، ولو خلص الوقت تروح فرصة سرقة للباقين."],
                      ["buzz","أسرع جواب",`كل ${W} للكل، وأول فريق يجاوب صح ياخذ النقاط.`]];
@@ -1583,7 +1627,7 @@ function renderSetup(){
   [1,2,3].forEach(l => {
     const n = L.filter(p => p.level === l && cur.includes(p.cat) && !used.has(p.id)).length;
     const c = el("button","tile" + (ST.levels.includes(l) ? " on" : ""),
-      `<span class="lv lv${l}"><i></i><i></i><i></i></span><b>${LEVELS[l]}</b><small>${fb ? "" : POINTS[l] + " نقطة · "}${n} متاح</small>`);
+      `<span class="lv lv${l}"><i></i><i></i><i></i></span><b>${LEVELS[l]}</b><small>${fb ? "" : PTS(POINTS[l]) + " · "}${n} متاح</small>`);
     c.onclick = () => { ST.levels = ST.levels.includes(l) ? ST.levels.filter(x => x !== l) : [...ST.levels, l].sort(); saveSettings(); renderSetup(); };
     lc.appendChild(c);
   });
@@ -1595,7 +1639,7 @@ function renderSetup(){
   const rows = [
     ["اللعبة", GAME_NAME(), 0],
     ["الفرق", ST.teams.map(t => `<span style="color:${t.color};font-weight:600">${esc(t.name)}</span>`).join(" · "), 1],
-    fb ? ["البطاقة", ST.fwhere === "tv" ? "على التلفزيون" : "على اللابتوب <small>(شاشة المقدّم)</small>", 1]
+    fb ? ["البطاقة", ST.fwhere === "tv" ? "على التلفزيون" : "على شاشة المقدّم <small>(لابتوب أو جوال)</small>", 1]
        : ["طريقة اللعب", buzz ? "أسرع جواب" : "بالدور" + (ST.steal > 0 ? ` <small>(مع سرقة ${ST.steal} ث)</small>` : ""), 1],
     [P, catsTxt, 2],
     ["الصعوبة", [1,2,3].filter(l => ST.levels.includes(l)).map(l => LEVELS[l]).join(" + ") + ([1,2,3].every(l => ST.levels.includes(l)) ? " <small>(مخلوط)</small>" : ""), 2],
@@ -1608,8 +1652,8 @@ function renderSetup(){
   $("#rowBuzz").classList.toggle("hidden", !buzz);
   $("#rowRounds").classList.toggle("hidden", buzz);
   $("#lblBuzz").textContent = q ? "عدد الأسئلة" : "عدد الألغاز";
-  $("#roundsNote").innerHTML = fb ? `<small>${ST.rounds} أدوار لكل فريق، والدور ${ST.ftime} ثانية</small>`
-                                  : `<small>${ST.rounds * ST.teams.length} ${W}: ${ST.rounds} لكل فريق</small>`;
+  $("#roundsNote").innerHTML = fb ? `<small>${CNT(ST.rounds, "دور واحد", "دورين", "أدوار", "دور")} لكل فريق، والدور ${ST.ftime} ثانية</small>`
+                                  : `<small>${q ? CNT(ST.rounds * ST.teams.length, "سؤال واحد", "سؤالين", "أسئلة", "سؤال") : CNT(ST.rounds * ST.teams.length, "لغز واحد", "لغزين", "ألغاز", "لغز")}: ${ST.rounds} لكل فريق</small>`;
   $("#timeStepper").dataset.k = fb ? "ftime" : "time";
   document.querySelectorAll(".stepper").forEach(s => {
     const k = s.dataset.k, mn = +s.dataset.min, mx = +s.dataset.max, step = +s.dataset.step;
@@ -1626,9 +1670,9 @@ function renderSetup(){
   $("#moreSub").textContent = fb ? "وقت الدور، تصفير المستخدمة" : buzz ? "الوقت، المقدّم، تصفير المستخدمة" : "الوقت، السرقة، المقدّم، تصفير المستخدمة";
   $("#hostPlays").checked = !!ST.hostPlays;
   $("#levelFine").innerHTML = fb ? `كل كلمة صح +${FPTS}، وإذا قال الواصف كلمة ممنوعة (أو الكلمة نفسها أو جزء منها) −${FMINUS}، والتخطي بلا نقاط.` +
-      "<br>الكلمات المتخطّاة ترجع للمكتبة وممكن تطلع في لعبة ثانية."
-    : (q ? "التلميح (H): يحذف خيارين، أو يعطي معلومة زيادة في «من هو؟»، أو يكشف حروف الجواب."
-         : "الصورة التالية صفر = تطلع بزر المسافة فقط.") +
+      "<br>الكلمات اللي تخطيتوها ترجع للمكتبة وممكن تطلع في لعبة ثانية."
+    : (q ? `التلميح${KT(" (H)", "")}: ` + "يحذف خيارين، أو يعطي معلومة زيادة في «من هو؟»، أو يكشف حروف الجواب."
+         : KT("الصورة التالية صفر = تطلع بزر المسافة فقط.", "الصورة التالية صفر = تطلع بزر «الصورة التالية» فقط.")) +
     "<br>«المقدّم يلعب معنا» يخفي الجواب عن شاشة المقدّم لين الكشف." +
     "<br>النقاط: سهل 10 · متوسط 20 · صعب 30. التلميحات ما تنقص النقاط.";
   const usedHere = L.filter(p => used.has(p.id)).length;
@@ -1639,7 +1683,7 @@ function renderSetup(){
   // bottom bar: what is available + next / start
   const nb = $("#nextBtn");
   if (SSTEP === 1){
-    $("#poolInfo").innerHTML = `${ST.teams.length} فرق · ${fb ? (ST.fwhere === "tv" ? "البطاقة على التلفزيون" : "البطاقة على اللابتوب") : buzz ? "أسرع جواب" : "بالدور"}`;
+    $("#poolInfo").innerHTML = `${CNT(ST.teams.length, "فريق", "فريقين", "فرق", "فريق")} · ${fb ? (ST.fwhere === "tv" ? "البطاقة على التلفزيون" : "البطاقة على شاشة المقدّم") : buzz ? "أسرع جواب" : "بالدور"}`;
     nb.textContent = "التالي ←"; nb.disabled = false;
   } else if (SSTEP === 2){
     $("#poolInfo").innerHTML = !cur.length ? `<span class="bad">اختاروا فئة وحدة على الأقل</span>`
@@ -1785,7 +1829,7 @@ function renderHostForbid(h, g){
   } else if (g.phase === "play"){
     h.appendChild(el("div","card", `<div class="parts">البطاقة على التلفزيون.</div>`));
   } else if (g.phase === "turn"){
-    h.appendChild(el("div","card", `<div class="parts">الواصف من <b style="color:${team.color}">${esc(team.name)}</b> ياخذ اللابتوب. لما يجهز يضغط «ابدأ الدور» ويبدأ الوقت.</div>` +
+    h.appendChild(el("div","card", `<div class="parts">الواصف من <b style="color:${team.color}">${esc(team.name)}</b> ياخذ هذا الجهاز. لما يجهز يضغط «ابدأ الدور» ويبدأ الوقت.</div>` +
       `<div class="hnote">صح +${FPTS} · كلمة ممنوعة −${FMINUS} · تخطي بلا نقاط. الفريق الثاني يقدر يراقب الكلمات الممنوعة معك.</div>`));
     big("ابدأ الدور", "Space");
   } else if (g.phase === "reveal"){
@@ -2023,7 +2067,7 @@ if (MODE === "tv" && SHOW){
   });
   send({ type:"hello" });
   setInterval(() => { const c = Date.now() - lastSeen < 4000; if (c !== wasConn){ wasConn = c; renderHost(); } }, 2000);
-  document.title = "شاشة المقدّم — لغز الصور";
+  document.title = "شاشة المقدّم — وش نلعب الليلة؟";
 } else {
   show("library"); renderLibrary();
 }
