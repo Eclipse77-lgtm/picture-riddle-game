@@ -18,8 +18,9 @@
   --card:#f8f2e7; --card2:#efe6d6;
   --radius:18px;
   --sadu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='20'%3E%3Crect width='32' height='20' fill='%23b5302a'/%3E%3Cpath d='M0 0h32v2.2H0zM0 17.8h32V20H0z' fill='%2317120e'/%3E%3Cpath d='M0 2.2h32v1H0zM0 16.8h32v1H0z' fill='%23efe4d2'/%3E%3Cpath d='M16 4.6l7 5.4-7 5.4-7-5.4zM0 4.6l7 5.4-7 5.4zM32 4.6l-7 5.4 7 5.4z' fill='%2317120e'/%3E%3Cpath d='M16 7.4l3.4 2.6-3.4 2.6-3.4-2.6zM0 7.4l3.4 2.6L0 12.6zM32 7.4l-3.4 2.6 3.4 2.6z' fill='%23efe4d2'/%3E%3Cpath d='M16 9l1.3 1-1.3 1-1.3-1zM0 9l1.3 1L0 11zM32 9l-1.3 1 1.3 1z' fill='%23b5302a'/%3E%3Cpath d='M8 4.4l1.6 1.4H6.4zM24 4.4l1.6 1.4h-3.2zM8 15.6l1.6-1.4H6.4zM24 15.6l1.6-1.4h-3.2z' fill='%23e3a63d'/%3E%3C/svg%3E");
-  font-size: clamp(14px, 1.05vw, 26px);
+  font-size: clamp(14px, min(1.05vw, 1.87vh), 26px);
 }
+@media (min-width: 1201px) and (min-height: 501px) and (max-height: 748px){ :root{font-size:max(11px, 1.87vh)} }
 @font-face{font-family:"Readex Pro";src:url("fonts/ReadexPro.ttf") format("truetype");font-weight:160 700;font-display:block}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
@@ -377,6 +378,58 @@ button{font:inherit;cursor:pointer;color:inherit}
 #host .fdone{justify-content:flex-start;max-width:none;margin:.4rem 0}
 #host .fdone span{font-size:1.15rem}
 
+/* ---------- لوحة التحدي ---------- */
+.gc-art.bart{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:.8fr 1fr 1fr;gap:5%;padding:7%}
+.bart b{background:var(--card);border-radius:14%/22%}
+.bart i{background:var(--panel2);border:1px solid var(--line2);border-radius:14%/22%}
+.bart i.a{background:color-mix(in srgb, #3f7fe0 45%, var(--panel2))}
+.bart i.b{background:color-mix(in srgb, #d8463c 45%, var(--panel2))}
+#game.gridding .bottombar{display:none}
+.bgrid{flex:1 1 auto;align-self:stretch;min-height:0;display:grid;grid-auto-flow:column;grid-template-rows:minmax(0,1.15fr) repeat(var(--r),minmax(0,1fr));grid-auto-columns:minmax(0,1fr);gap:.8rem;padding-top:1.2rem}
+.bcat{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--card);color:var(--red2);border-radius:12px;font-size:1.9rem;font-weight:700;line-height:1.25;padding:.2rem .5rem;overflow:hidden}
+.bsq{display:flex;align-items:center;justify-content:center;gap:1.1rem;min-width:0;padding:0;border-radius:12px;border:1px solid var(--line2);background:var(--panel);font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s}
+.bsq b{font-size:2.5rem;font-weight:700}
+.bsq:hover:not(:disabled){background:var(--panel2);border-color:var(--gold)}
+.bsq.cur:not(.done){outline:3px solid var(--gold);outline-offset:1px}
+.bsq.done{background:none;border-style:dashed;border-color:var(--line);color:var(--faint);font-size:1.7rem;cursor:default}
+.bsq.won-by{background:color-mix(in srgb, var(--tc) 20%, var(--bg));color:color-mix(in srgb, var(--tc) 70%, var(--ink));font-weight:700}
+.helps{display:flex;gap:.5rem}
+.helps:empty{display:none}
+.helps button{border:1px solid var(--tc);border-radius:10px;background:color-mix(in srgb, var(--tc) 18%, var(--panel));padding:.45rem 1rem;font-size:1.2rem;font-weight:600;white-space:nowrap}
+.helps button:hover:not(:disabled){background:color-mix(in srgb, var(--tc) 38%, var(--panel))}
+.helps button:disabled{opacity:.4;cursor:default}
+.helps button.gone{text-decoration:line-through;opacity:.3}
+.toast{position:fixed;z-index:15;top:24%;left:50%;transform:translateX(-50%);max-width:92vw;width:max-content;background:var(--gold);color:#22180c;border-radius:14px;padding:.8rem 2rem;font-size:2rem;font-weight:700;text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);pointer-events:none}
+.hpick{display:flex;flex-direction:column;gap:.6rem}
+.hpick h2{margin-bottom:0}
+.hpt{font-size:1.4rem;font-weight:700;margin-top:.4rem}
+.hpb{display:flex;flex-direction:column;gap:.1rem;text-align:start;min-height:44px;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:.7rem 1.1rem}
+.hpb:hover:not(:disabled){border-color:var(--gold)}
+.hpb b{font-size:1.4rem}
+.hpb i{font-style:normal;color:var(--gold);margin-inline-end:.6rem}
+.hpb span{color:var(--dim);font-size:1.05rem}
+.hpb:disabled{opacity:.4;cursor:default}
+.brow .adj{border:1px solid var(--line2);border-radius:10px;background:var(--panel2);min-width:4.2rem;min-height:44px;font-size:1.2rem;font-weight:600}
+.hsel{padding:.9rem 1.1rem}
+.hsn{display:flex;justify-content:space-between;align-items:baseline;font-size:1.3rem;margin-bottom:.6rem}
+.hsn small{color:var(--dim);font-size:1rem}
+.hsg{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.hsg .chip{justify-content:center;min-height:44px;padding:.4rem .3rem}
+.hsg .chip:disabled{opacity:.4;cursor:default}
+.hlegend{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:.1rem 1.6rem;color:var(--dim);font-size:1.02rem;line-height:1.6}
+.hlegend p{margin:0}
+.hlegend b{color:var(--ink)}
+.tile.off{opacity:.6;cursor:default}
+@media (min-width: 1201px){ .tile-grid.five{grid-template-columns:repeat(5,1fr)} #game.gridding .meta{font-size:1.6rem} #game.gridding .meta .lvl{font-size:1.4rem} }
+#game.gridding .keys-hint,#game:has(.helps:not(:empty)) .keys-hint{display:none}
+#host .hgrid{display:grid;grid-template-columns:minmax(5.5rem,1.5fr) repeat(var(--r),1fr);gap:.4rem;margin:.8rem 0;align-items:center}
+#host .hgrid span{font-weight:600}
+#host .hgrid button{min-height:46px;border-radius:9px;border:1px solid var(--line2);background:var(--panel);font-weight:700}
+#host .hgrid button:disabled{opacity:.35}
+#host .hhelps{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.5rem 0}
+#host .hhelps button{min-height:44px;padding:.4rem 1rem;border-radius:9px;border:1px solid var(--gold);background:var(--panel)}
+
 /* ---------- overlays ---------- */
 .overlay{position:absolute;inset:0;background:rgba(12,9,7,.84);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:44px 0 1rem;z-index:10}
 .overlay .ov-box{flex:0 1 auto;min-height:0;max-height:none}
@@ -624,6 +677,26 @@ body.lib{overflow:auto}
   .touchbar .no{background:var(--red);border-color:var(--red);color:#fff}
   .touchbar .tip{grid-column:1 / -1;font-size:.85rem;color:var(--dim);text-align:center}
   .score{cursor:pointer}
+  .helps{display:none}
+  .toast{font-size:1.15rem;padding:.6rem 1.1rem}
+  .bgrid{gap:.4rem;padding-top:.2rem}
+  .bcat{font-size:1.05rem;border-radius:9px;padding:.1rem .3rem}
+  .bsq{border-radius:9px;gap:.5rem}
+  .bsq b{font-size:1.35rem}
+  .bsq.cur:not(.done){outline:none}
+  .bsq.done{font-size:1.1rem}
+  .hlegend{grid-template-columns:1fr;font-size:.92rem}
+  .hpick{width:min(94vw,34rem)}
+  .hpb{padding:.5rem .9rem}
+  .brow{gap:.6rem}
+  .brow .adj{min-width:3.2rem;font-size:1rem}
+}
+/* a narrow phone: one row per category, so the names stay readable and the squares are finger size */
+@media (max-width: 600px) and (orientation: portrait){
+  .bgrid{grid-auto-flow:row;grid-template-columns:minmax(0,1.9fr) repeat(var(--r),minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(0,1fr);grid-auto-columns:auto;gap:.3rem}
+  .bcat{font-size:.86rem}
+  .bsq b{font-size:1rem}
+  .bsq .lv{display:none}
 }
 /* phone held sideways: low and wide, so the buttons go down the side and the pictures take the height that is left (fitPics) */
 @media (max-height: 500px) and (orientation: landscape){
@@ -701,6 +774,24 @@ body.lib{overflow:auto}
   .fsum .t{font-size:1.2rem}
   .fsum .tm{font-size:2.4rem}
   .fsum .press,.frule{margin-top:.3rem;font-size:.95rem}
+  .off-status{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap}
+  .home-foot .link{white-space:nowrap}
+  .stage > .bgrid{flex:1 1 0;gap:.3rem;padding:0}
+  .bcat{font-size:.88rem;line-height:1.1}
+  .bsq b{font-size:1.05rem;line-height:1}
+  .bsq .lv i{width:.4rem;height:.4rem}
+  .hpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;width:min(94vw,50rem)}
+  #stepWizard{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr)}
+  .wiz-top{grid-area:1 / 1;grid-template-columns:auto 1fr;gap:1rem;padding:.4rem .9rem .3rem 0}
+  .wiz-game{display:none}
+  .wiz-foot{grid-area:1 / 2;border:0;background:none;padding:.4rem 0 .3rem .9rem;gap:.8rem}
+  .pool-line{font-size:.85rem;line-height:1.3;max-width:11rem;text-align:end}
+  .wiz-foot .big-btn{padding:.4rem 1.2rem;font-size:1.1rem}
+  .back{font-size:.95rem;padding:.4rem .8rem}
+  .wiz-body{grid-area:2 / 1 / 3 / 3;padding:.1rem .9rem .8rem}
+  .pane-title{font-size:1.4rem;margin:0 0 .2rem}
+  .sub-title{margin-top:.3rem}
+  .hpick h2,.hpick .hpt,.hpick .fine{grid-column:1 / -1;margin:0}
 }
 /* sideways with the browser's own bars still showing: very little height, so everything is a size smaller */
 @media (max-height: 340px) and (orientation: landscape){
@@ -788,11 +879,11 @@ body.lib{overflow:auto}
           <div class="gc-desc">كل صورة كلمة. اجمعوا الكلمات وطلّعوا الجواب.</div>
           <div class="gc-count" id="cntRebus"></div>
         </button>
-        <button class="game-card" id="pickQuiz">
-          <div class="gc-art qart"><div class="qbar"></div><div class="qbar s"></div><div class="qopts"><i></i><i class="ok"></i><i></i><i></i></div></div>
-          <div class="gc-name">سؤال وجواب</div>
-          <div class="gc-desc">إسلامية، تراث وأمثال، لغة وشعر، ثقافة عامة، رياضة وألغاز.</div>
-          <div class="gc-count" id="cntQuiz"></div>
+        <button class="game-card" id="pickBoard">
+          <div class="gc-art bart"><b></b><b></b><b></b><b></b><i></i><i></i><i class="a"></i><i></i><i class="b"></i><i></i><i></i><i></i></div>
+          <div class="gc-name">لوحة التحدي</div>
+          <div class="gc-desc">اختاروا 6 فئات، وكل فريق يختار مربعه: أسئلة وألغاز بـ 300 و600 و900.</div>
+          <div class="gc-count" id="cntBoard"></div>
         </button>
         <button class="game-card" id="pickForbid">
           <div class="gc-art fart"><div class="mc"><b>قهوة</b><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -835,7 +926,7 @@ body.lib{overflow:auto}
         <h2 class="pane-title" id="catTitle"></h2>
         <div class="sub-row"><h3 class="sub-title">الفئات</h3><span class="spacer"></span><button class="link" id="allCats"></button><button class="link" id="libBtn2"></button></div>
         <div class="tile-grid" id="catChips"></div>
-        <div class="sub-row"><h3 class="sub-title">الصعوبة</h3><span class="spacer"></span><span class="hint-txt">اختاروا أكثر من وحدة عشان تجي مخلوطة</span></div>
+        <div class="sub-row"><h3 class="sub-title" id="lvlTitle"></h3><span class="spacer"></span><span class="hint-txt" id="lvlHint"></span></div>
         <div class="tile-grid three" id="levelChips"></div>
       </div>
 
@@ -879,6 +970,7 @@ body.lib{overflow:auto}
     <div class="tnum" id="tnum"></div>
     <div class="timer" id="timer"><i id="tbar"></i></div>
     <div class="value" id="value"></div>
+    <div class="helps" id="helps"></div>
   </div>
   <div class="touchbar" id="touchbar"></div>
   <div class="keys-hint"><kbd>?</kbd> الاختصارات</div>
@@ -891,6 +983,7 @@ body.lib{overflow:auto}
 <section id="library" class="hidden"></section>
 
 <div id="overlay" class="overlay hidden"></div>
+<div id="toast" class="toast hidden" role="status"></div>
 <button class="fs-ico home-ico" id="homeIco" type="button" tabindex="-1" aria-label="الشاشة الأولى" title="الشاشة الأولى (اللعبة تنحفظ)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5M10 20v-5.5h4V20"/></svg></button>
 <button class="fs-ico" id="fsIco" type="button" tabindex="-1" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
 
@@ -899,7 +992,7 @@ body.lib{overflow:auto}
 <script src="data/puzzles.js"></script>
 <!-- more puzzle files: each one adds pictures to BANK and puzzles to PUZZLES. Add a line here for every new file. -->
 <script src="data/batch2.js"></script>
-<!-- quiz questions (سؤال وجواب) -->
+<!-- questions for لوحة التحدي -->
 <script src="data/quiz.js"></script>
 <!-- word cards for الكلمة الممنوعة -->
 <script src="data/forbid.js"></script>
@@ -1073,14 +1166,17 @@ const defaults = {
   teams:[{name:"الأزرق", color:COLORS[1]}, {name:"الأحمر", color:COLORS[0]}],
   cats:Object.keys(CATS), levels:[2,3], rounds:5, time:60, steal:20, auto:4,
   mode:"turns", buzzN:10, hostPlays:false,   // mode: turns = each team in turn, buzz = fastest answer wins
-  game:"rebus", qcats:Object.keys(QCATS),    // game: rebus = picture puzzles, quiz = سؤال وجواب, forbid = الكلمة الممنوعة
+  game:"rebus", qcats:Object.keys(QCATS),    // game: rebus = picture puzzles, board = لوحة التحدي, forbid = الكلمة الممنوعة
+  bcats:["general","islamic","movies","series","sports","rebus"], bsize:"full",   // board: its six categories, full = 36 squares, short = 18
   fcats:Object.keys(FCATS), fwhere:"host", ftime:60   // forbid: where the card shows (host = laptop, tv = the TV), seconds per turn
 };
 let ST = Object.assign({}, defaults, load(LS.settings, {}));
 ST.cats = ST.cats.filter(c => CATS[c]); if (!ST.cats.length) ST.cats = Object.keys(CATS);
 ST.qcats = (ST.qcats || []).filter(c => QCATS[c]); if (!ST.qcats.length) ST.qcats = Object.keys(QCATS);
 ST.fcats = (ST.fcats || []).filter(c => FCATS[c]); if (!ST.fcats.length) ST.fcats = Object.keys(FCATS);
-if ((ST.game === "quiz" && !QUIZ.length) || (ST.game === "forbid" && !FORBID.length)) ST.game = "rebus";
+ST.bcats = (ST.bcats || []).filter(c => QCATS[c] || c === "rebus" || c === "forbid").slice(0, 6);
+if (ST.game === "quiz") ST.game = "board";   // سؤال وجواب became لوحة التحدي
+if ((ST.game === "board" && !QUIZ.length) || (ST.game === "forbid" && !FORBID.length)) ST.game = "rebus";
 ST.teams.forEach(t => { const i = OLD_COLORS.indexOf(t.color); if (i >= 0) t.color = COLORS[i]; });
 // the first default teams (الصقور / النخيل), never renamed: switch them to the new default, blue and red
 if (ST.teams.length === 2 && ST.teams[0].name === "الصقور" && ST.teams[1].name === "النخيل" && ST.teams[0].color === COLORS[0] && ST.teams[1].color === COLORS[1])
@@ -1091,7 +1187,8 @@ const saveUsed = () => save(LS.used, [...used]);
 // the games share teams, scores, timer and levels; the list and the categories differ
 const QZ = g => (g || ST.game) === "quiz";
 const FB = g => (g || ST.game) === "forbid";
-const LIST = g => QZ(g) ? QUIZ : FB(g) ? FORBID : PUZZLES;
+const BD = g => (g || ST.game) === "board";
+const LIST = g => QZ(g) || BD(g) ? QUIZ : FB(g) ? FORBID : PUZZLES;
 const CATSX = g => QZ(g) ? QCATS : FB(g) ? FCATS : CATS;
 const curCats = g => QZ(g) ? ST.qcats : FB(g) ? ST.fcats : ST.cats;
 const setCats = v => { if (QZ()) ST.qcats = v; else if (FB()) ST.fcats = v; else ST.cats = v; };
@@ -1101,8 +1198,8 @@ const KT = (key, tap) => `<span class="k-key">${key}</span><span class="k-tap">$
 // Arabic counting: 1 لغز واحد · 2 لغزين · 3-10 ألغاز · 11 and up لغز
 const CNT = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? few : many}`;
 const PTS = n => CNT(n, "نقطة", "نقطتين", "نقاط", "نقطة");
-const NOUN = g => QZ(g) ? "السؤال" : FB(g) ? "الكلمة" : "اللغز";
-function pool(g){ return LIST(g).filter(p => curCats(g).includes(p.cat) && ST.levels.includes(p.level) && !used.has(p.id)); }
+const NOUN = g => QZ(g) || BD(g) ? "السؤال" : FB(g) ? "الكلمة" : "اللغز";
+function pool(g){ if (BD(g)) return QUIZ; return LIST(g).filter(p => curCats(g).includes(p.cat) && ST.levels.includes(p.level) && !used.has(p.id)); }
 // how many pictures / clues a puzzle or question has (all of them are on screen after the reveal)
 const fullShown = pz => !pz ? 0 : pz.w ? 1 : pz.q ? (pz.type === "who" ? pz.clues.length : 1) : pz.parts.length;
 // the answer used for the letter hint: no honorifics, no text in brackets
@@ -1120,6 +1217,7 @@ let tickT = null, autoT = null;
 
 const BUZZ = () => !!(G && G.mode === "buzz");
 function newGame(){
+  if (BD()) return newBoard();
   const mode = FB() ? "turns" : ST.mode;   // الكلمة الممنوعة is always played in turns
   G = { teams: ST.teams.map(t => ({...t})), scores: ST.teams.map(() => 0), turn:0, round:1, mode, game:ST.game,
         totalRounds:mode === "buzz" ? ST.buzzN : ST.rounds, phase:"turn", puzzle:null, shown:0, revealed:[], tLeft:0, tTotal:0, paused:false };
@@ -1142,7 +1240,7 @@ function startPuzzle(){
 }
 function scheduleAuto(){
   clearTimeout(autoT);
-  if (!G || G.phase !== "play" || G.paused || ST.auto <= 0 || !G.puzzle || G.puzzle.q) return;   // quiz clues only come on Space / H
+  if (!G || G.phase !== "play" || G.paused || ST.auto <= 0 || !G.puzzle || G.puzzle.q || G.puzzle.w) return;   // quiz clues only come on Space / H
   if (G.shown >= G.puzzle.parts.length) return;
   autoT = setTimeout(() => { nextPic(); }, ST.auto * 1000);
 }
@@ -1153,7 +1251,10 @@ function nextPic(){
     SND.pic(); render(); scheduleAuto();
   }
 }
-function value(){ return G && G.puzzle ? POINTS[G.puzzle.level] : 0; }
+function value(i){   // board: the points of the square, doubled only for the team that used the helper
+  if (IB()) return G.sel ? BPTS[G.grid[G.sel[0]].sq[G.sel[1]].l] * (G.dbl && (i == null ? G.phase !== "steal" : i === G.turn) ? 2 : 1) : 0;
+  return G && G.puzzle ? POINTS[G.puzzle.level] : 0;
+}
 
 /* ---- timer ---- */
 function setTimer(sec){
@@ -1182,11 +1283,11 @@ function stopTimer(){ clearInterval(tickT); clearTimeout(autoT); if (G) G.tEnd =
 function timeUp(){
   SND.buzz();
   if (FG()) return fEnd();
-  if (G.phase === "play" && ST.steal > 0 && G.teams.length > 1 && !BUZZ()) toSteal();
+  if (G.phase === "play" && ST.steal > 0 && G.teams.length > 1 && !BUZZ() && canSteal()) toSteal();
   else reveal();
 }
 function toSteal(){
-  if (!G || G.phase !== "play" || BUZZ()) return;
+  if (!G || G.phase !== "play" || BUZZ() || !canSteal()) return;
   clearTimeout(autoT);
   G.phase = "steal"; G.shown = fullShown(G.puzzle);
   setTimer(ST.steal); render();
@@ -1219,16 +1320,19 @@ function reveal(){
   if (!G || !G.puzzle || G.phase === "reveal") return;
   // nobody scored yet: keep the points, so pressing a team's number after the reveal gives them the full points
   if (G.winner == null && ["play","steal"].includes(G.phase)) G.pending = value();
+  if (IB() && G.give != null && G.winner == null){ G.fine = value(G.give); G.scores[G.give] -= G.fine; }   // «خذوه ما نبغاه» and no right answer
   stopTimer(); G.phase = "reveal"; G.shown = fullShown(G.puzzle); render(); persist();
 }
 function award(i, pts){
   if (!G || i >= G.teams.length) return;
   if (pts == null){
-    if (["play","steal"].includes(G.phase)){ pts = value(); G.scores[i] += pts; G.winner = i; SND.win(); reveal(); flash(i); persist(); return; }
+    if (["play","steal"].includes(G.phase)){ pts = value(i); G.scores[i] += pts; G.winner = i; SND.win(); reveal(); flash(i); persist(); return; }
     if (G.phase === "reveal" && G.winner == null && G.pending){
-      pts = G.pending; G.pending = null; G.winner = i; G.scores[i] += pts; SND.win(); flash(i); render(); persist(); return;
+      pts = IB() ? value(i) : G.pending; G.pending = null;
+      if (IB() && G.fine && i === G.give){ G.scores[i] += G.fine; G.fine = 0; }   // it was right after all
+      G.winner = i; G.scores[i] += pts; SND.win(); flash(i); render(); persist(); return;
     }
-    pts = ADJ;
+    pts = adj();
   }
   G.scores[i] += pts; if (pts > 0) SND.hint(); flash(i); render(); persist();
 }
@@ -1240,6 +1344,7 @@ function skip(){
 }
 function nextTurn(){
   if (!G) return;
+  if (IB()) return bNext();
   if (G.phase === "turn"){ FG() ? fStart() : startPuzzle(); return; }
   if (G.phase !== "reveal" && G.phase !== "empty") return;
   stopTimer();
@@ -1296,13 +1401,14 @@ function renderTouch(){
   if (G.preview) return;
   const play = ["play","steal"].includes(G.phase);
   let B;
-  if (FG()) B = G.phase === "play" ? [["صح ✓","Space","ok"],["ممنوعة ✕","KeyB","no"],["تخطي ↷","KeyX",""],["إيقاف","KeyP",""]]
+  if (IB()) B = boardTouch();
+  else if (FG()) B = G.phase === "play" ? [["صح ✓","Space","ok"],["ممنوعة ✕","KeyB","no"],["تخطي ↷","KeyX",""],["إيقاف","KeyP",""]]
               : G.phase === "end" ? [["البداية","Escape","pri"]] : [[G.phase === "turn" ? "ابدأ الدور" : "الدور التالي","Space","pri"],["القائمة","Escape",""]];
   else if (play) B = [[QZ(G.game) ? (G.puzzle && G.puzzle.type === "who" ? "المعلومة التالية" : "التالي") : "الصورة التالية","Space",""],["تلميح","KeyH",""],["كشف","KeyR","pri"],["تخطي","KeyX",""]];
   else if (G.phase === "end") B = [["البداية","Escape","pri"]];
   else B = [[G.phase === "turn" ? "ابدأ" : "التالي","Space","pri"],["النتائج","KeyT",""],["القائمة","Escape",""]];
   tb.style.gridTemplateColumns = `repeat(${B.length},1fr)`;
-  if (play && !FG()) tb.appendChild(el("div","tip","مين جاوب صح؟ اضغطوا على اسم الفريق فوق"));
+  if ((play && !FG() && !(IB() && G.puzzle.w)) || (IB() && G.phase === "reveal" && G.winner == null)) tb.appendChild(el("div","tip","مين جاوب صح؟ اضغطوا على اسم الفريق فوق"));
   B.forEach(([t, c, cls]) => { const b = el("button", cls, t); b.onclick = () => handleKey(c, false); tb.appendChild(b); });
 }
 
@@ -1312,10 +1418,10 @@ function show(id){ ["setup","game","host","library"].forEach(s => $("#"+s).class
 function renderScores(){
   const box = $("#scores"); box.innerHTML = "";
   G.teams.forEach((t, i) => {
-    const s = el("div","score" + (i === G.turn && G.phase !== "end" && !BUZZ() ? " active" : ""));
+    const s = el("div","score" + (i === (G.give != null ? G.give : G.turn) && G.phase !== "end" && !BUZZ() ? " active" : ""));
     s.style.setProperty("--tc", t.color);
     s.innerHTML = `<span class="nm">${esc(t.name)}</span><span class="pt">${G.scores[i]}</span><span class="key">${i+1}</span>`;
-    s.onclick = () => { if ((NARROW() || SIDEWAYS()) && !FG() && !G.preview) handleKey("Digit" + (i+1)); };   // phone: tap the team that answered right
+    s.onclick = () => { if (IB() && ["grid","ready"].includes(G.phase)) return toggleOverlay("board"); if ((NARROW() || SIDEWAYS()) && !FG() && !G.preview) handleKey("Digit" + (i+1)); };   // phone: tap the team that answered right
     box.appendChild(s);
   });
 }
@@ -1355,12 +1461,15 @@ function hintRow(){
 function render(){
   if (MODE !== "tv" || !G) return;
   renderScores();
+  $("#game").classList.toggle("gridding", IB() && G.phase === "grid");
   if (FG()) return renderForbid();
+  if (IB() && (["grid","ready"].includes(G.phase) || (G.puzzle && G.puzzle.w))) return renderBoard();
   const team = G.teams[G.turn] || {};
   const N = NOUN(G.game);
   $("#roundInfo").innerHTML = G.phase === "end" ? "" : BUZZ() ? `أسرع جواب · ${N} <b>${Math.min(G.round, G.totalRounds)}</b> من ${G.totalRounds}`
     : `الجولة <b>${Math.min(G.round, G.totalRounds)}</b> من ${G.totalRounds}`;
   $("#lvlInfo").innerHTML = G.puzzle ? `${esc(catName(G.puzzle))}<span class="lv lv${G.puzzle.level}"><i></i><i></i><i></i></span>${LEVELS[G.puzzle.level]}` : "";
+  if (IB()) bMeta();
   const st = $("#stage"); st.innerHTML = "";
   if (G.phase === "turn"){
     const c = el("div","turn-card");
@@ -1381,7 +1490,8 @@ function render(){
       // choice / true-false: the right option lights up, so the answer line is only for open and «من هو؟» questions
       const ans = pz.q ? pz.a : pz.answer;
       if (!pz.q || pz.type === "open" || pz.type === "who") st.appendChild(el("div","answer" + (ans.length > 18 ? " long" : "") + (pz.q ? " qa" : ""), esc(ans)));
-      if (G.winner != null){
+      if (IB()) st.appendChild(bResult());
+      else if (G.winner != null){
         const w = G.teams[G.winner], won = el("div","won", `جواب صحيح من <b>${esc(w.name)}</b>`);
         won.style.setProperty("--tc", w.color); st.appendChild(won);
       }
@@ -1399,6 +1509,7 @@ function render(){
     confetti();
   }
   justShown = -1;
+  bHelpRow();
   updateTimer();
   renderTouch();
   fitPics();
@@ -1459,11 +1570,12 @@ function boardEl(final){
   const wrap = el("div","board");
   if (final){ wrap.appendChild(el("h2","ttl", "النتيجة النهائية")); wrap.appendChild(el("div","sadu")); }
   else wrap.appendChild(el("h2","", "النتائج"));
-  const order = G.teams.map((t, i) => ({...t, s:G.scores[i]})).sort((a, b) => b.s - a.s);
+  const order = G.teams.map((t, i) => ({...t, i, s:G.scores[i]})).sort((a, b) => b.s - a.s);
   order.forEach((t, r) => {
     const row = el("div","brow" + (final && r === 0 ? " win" : ""));
     row.style.setProperty("--tc", t.color);
     row.innerHTML = `<span class="rank">${r+1}</span><span class="nm">${esc(t.name)}</span><span class="sc">${t.s}</span>`;
+    if (IB() && !final) [["−50", -BADJ], ["+50", BADJ]].forEach(([x, p]) => { const b = el("button","adj",x); b.dir = "ltr"; b.onclick = () => { award(t.i, p); toggleOverlay("board"); toggleOverlay("board"); }; row.appendChild(b); });
     wrap.appendChild(row);
   });
   if (final) wrap.appendChild(el("div","note",KT("اضغط <kbd>Esc</kbd> للرجوع للبداية", "اضغطوا «البداية» للرجوع لأول شاشة")));
@@ -1519,10 +1631,10 @@ window.addEventListener("popstate", e => {
 });
 function helpBox(){
   const b = el("div","ov-box");
-  const K = [["مسافة","ابدأ / الصورة أو المعلومة التالية / الدور التالي"],["1 – 6","جواب صح للفريق (يكشف الجواب)"],["Shift + رقم","خصم 5 نقاط (تصحيح)"],
+  const K = [["مسافة","ابدأ / الصورة أو المعلومة التالية / الدور التالي"],["1 – 6","جواب صح للفريق (يكشف الجواب)"],["Shift + رقم","خصم 5 نقاط (تصحيح)، و50 في لوحة التحدي"],
     ["رقم بعد الكشف","النقاط للفريق إذا ما أحد أخذها، وإلا +5 تصحيح"],["H","تلميح (ما ينقص النقاط): حروف الجواب، أو حذف خيارين، أو معلومة زيادة"],["S","سرقة: فرصة للفريق الثاني (في اللعب بالدور)"],["R / Enter","كشف الجواب"],
-    ["X","تخطي (يرجع للمكتبة ويطلع غيره)"],["→ / N","الدور التالي"],["P","إيقاف مؤقت"],["T","لوحة النتائج"],["O","فتح شاشة المقدّم"],["M","كتم الصوت"],["F","ملء الشاشة"],["Esc","الإعدادات"],["1 / 2 / 3","في البداية: ألغاز الصور / سؤال وجواب / الكلمة الممنوعة"],["مسافة · B · X","في الكلمة الممنوعة: صح (+10) · قال كلمة ممنوعة (−5) · تخطي"],["Enter / Esc","في الإعدادات: التالي / رجوع"]];
-  const how = [["مين جاوب صح؟","اضغطوا على اسم الفريق فوق وياخذ النقاط: سهل 10 · متوسط 20 · صعب 30."],["ألغاز الصور","كل صورة كلمة. اجمعوا الكلمات وطلّعوا الجواب."],
+    ["X","تخطي (يرجع للمكتبة ويطلع غيره)"],["→ / N","الدور التالي"],["P","إيقاف مؤقت"],["T","لوحة النتائج"],["O","فتح شاشة المقدّم"],["M","كتم الصوت"],["F","ملء الشاشة"],["Esc","الإعدادات"],["1 / 2 / 3","في البداية: ألغاز الصور / لوحة التحدي / الكلمة الممنوعة"],["الأسهم · Enter","في لوحة التحدي: اختيار المربع"],["A","في لوحة التحدي: وسائل المساعدة"],["E","في لوحة التحدي: إنهاء اللعبة"],["مسافة · B · X","في الكلمة الممنوعة: صح (+10) · قال كلمة ممنوعة (−5) · تخطي"],["Enter / Esc","في الإعدادات: التالي / رجوع"]];
+  const how = [["مين جاوب صح؟","اضغطوا على اسم الفريق فوق وياخذ النقاط: سهل 10 · متوسط 20 · صعب 30، وفي لوحة التحدي 300 · 600 · 900."],["لوحة التحدي","كل فريق يختار مربع بدوره. لو غلط، الباقين لهم فرصة سرقة. «مساعدة» تفتح وسائل المساعدة، وكل وسيلة مرة وحدة باللعبة."],["ألغاز الصور","كل صورة كلمة. اجمعوا الكلمات وطلّعوا الجواب."],
     ["تلميح","يساعدكم، وما ينقص النقاط."],["كشف","يطلّع الجواب."],["تخطي","يبدّله بغيره."],["بالدور","كل فريق ياخذ دوره، ولو خلص الوقت تروح فرصة سرقة للباقين."],["أسرع جواب","أول فريق يجاوب صح ياخذ النقاط."],
     ["الكلمة الممنوعة",`واحد يوصف الكلمة لفريقه بدون ما يقول الكلمات الممنوعة. صح +${FPTS} · ممنوعة −${FMINUS} · تخطي بلا نقاط.`]];
   b.innerHTML = `<div class="k-key"><h2>الاختصارات</h2><div class="keys">${K.map(k => `<kbd>${k[0]}</kbd><span>${k[1]}</span>`).join("")}</div></div>
@@ -1535,6 +1647,7 @@ function toggleOverlay(kind){
   o.dataset.kind = kind;
   if (kind === "help") overlay(helpBox());
   if (kind === "board" && G){ const b = el("div","ov-box"); b.appendChild(boardEl(false)); overlay(b); }
+  if (kind === "helpers" && IB()) overlay(helpPick());
 }
 function fullscreen(){ if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen(); }
 
@@ -1555,6 +1668,7 @@ function handleKey(code, shift){
     if (!$("#overlay").classList.contains("hidden")) return overlay(null);
     return toSetup();
   }
+  if (IB()) return boardKey(code, shift);
   if (FG()){
     // الكلمة الممنوعة: Space = guessed, B = forbidden word, X = skip; a team's number = +5 correction
     if (code in DIGIT) return award(DIGIT[code], shift ? -ADJ : ADJ);
@@ -1583,10 +1697,10 @@ function handleKey(code, shift){
 
 /* ================= setup screen: home → 1 teams → 2 what to play → 3 ready ================= */
 let SSTEP = 0;   // 0 = home (pick a game), 1 = teams + way to play, 2 = categories + levels, 3 = summary + start
-const GAME_NAME = g => QZ(g) ? "سؤال وجواب" : FB(g) ? "الكلمة الممنوعة" : "ألغاز الصور";
-const PLURAL = g => QZ(g) ? "الأسئلة" : FB(g) ? "الكلمات" : "الألغاز";
-const stepName = i => i === 1 ? "الفرق" : i === 2 ? PLURAL() : "ابدأ";
-const step2ok = () => curCats().length > 0 && ST.levels.length > 0 && pool().length > 0;
+const GAME_NAME = g => BD(g) ? "لوحة التحدي" : QZ(g) ? "سؤال وجواب" : FB(g) ? "الكلمة الممنوعة" : "ألغاز الصور";
+const PLURAL = g => QZ(g) || BD(g) ? "الأسئلة" : FB(g) ? "الكلمات" : "الألغاز";
+const stepName = i => i === 1 ? "الفرق" : i === 2 ? (BD() ? "الفئات" : PLURAL()) : "ابدأ";
+const step2ok = () => BD() ? ST.bcats.length === 6 : curCats().length > 0 && ST.levels.length > 0 && pool().length > 0;
 function toSetup(){
   stopTimer(); overlay(null);
   if (G && G.phase !== "end"){ G.left = G.left || (inGame() && ["play","steal"].includes(G.phase)); persist(); }   // left in the middle of a question: it goes on from there
@@ -1594,6 +1708,7 @@ function toSetup(){
 }
 function goStep(n){
   if (n >= 3 && !step2ok()) n = 2;
+  if (n >= 2 && BD() && ST.teams.length > BMAX) n = 1;
   SSTEP = Math.max(0, Math.min(3, n)); renderSetup(); navSync();
   const w = $("#stepWizard .wiz-body"); if (w) w.scrollTop = 0;
 }
@@ -1611,15 +1726,15 @@ function setupBack(){
 }
 function renderHome(){
   $("#cntRebus").textContent = `${PUZZLES.length} لغز · ${Object.keys(CATS).length} فئات`;
-  $("#cntQuiz").textContent = QUIZ.length ? `${QUIZ.length} سؤال · ${Object.keys(QCATS).length} فئات` : "ما فيه أسئلة";
-  $("#pickQuiz").disabled = !QUIZ.length;
+  $("#cntBoard").textContent = `${QUIZ.length} سؤال · ${Object.keys(BCATS).length} فئة`;
+  $("#pickBoard").disabled = !QUIZ.length;
   $("#cntForbid").textContent = FORBID.length ? `${FORBID.length} كلمة · ${Object.keys(FCATS).length} فئات` : "ما فيه كلمات";
   $("#pickForbid").disabled = !FORBID.length;
   const s = load(LS.game, null), ok = !!(s && s.phase && s.phase !== "end" && s.teams), rb = $("#resumeBtn");
   rb.classList.toggle("hidden", !ok);
   if (ok) rb.innerHTML = `<span class="pl">▶</span><div><b>كمّلوا اللعبة السابقة</b> · ${GAME_NAME(s.game || "rebus")}` +
     `<div class="sc">${s.teams.map((t, i) => `<span style="color:${t.color}">${esc(t.name)}</span> ${s.scores[i]}`).join(" · ")}` +
-    ` · الجولة ${Math.min(s.round, s.totalRounds)} من ${s.totalRounds}</div></div>`;
+    ` · ${s.grid ? `باقي ${CNT(bLeft(s), "مربع واحد", "مربعين", "مربعات", "مربع")}` : `الجولة ${Math.min(s.round, s.totalRounds)} من ${s.totalRounds}`}</div></div>`;
 }
 function renderSetup(){
   $("#stepHome").classList.toggle("hidden", SSTEP !== 0);
@@ -1666,6 +1781,8 @@ function renderSetup(){
   });
 
   // step 2: categories + levels
+  $("#catChips").classList.toggle("five", BD());
+  $("#lvlTitle").textContent = "الصعوبة"; $("#lvlHint").textContent = "اختاروا أكثر من وحدة عشان تجي مخلوطة";
   $("#catTitle").textContent = `وش نوع ${P}؟`;
   const allC = Object.keys(CX).every(c => cur.includes(c));
   $("#allCats").textContent = allC ? "إلغاء الكل" : "اختيار الكل";
@@ -1751,13 +1868,14 @@ function renderSetup(){
       (n < need ? ` <span class="bad">— ما يكفي، بتخلص قبل آخر جولة</span>` : "");
     nb.textContent = "ابدأ اللعب"; nb.disabled = !n;
   }
+  if (BD()) renderSetupBoard();
   nb.classList.toggle("go", SSTEP === 3);
 }
 function initSetup(){
   $("#addTeam").onclick = () => { ST.teams.push({ name:"فريق " + (ST.teams.length + 1), color:COLORS[ST.teams.length % COLORS.length] }); saveSettings(); renderSetup();
     const ins = document.querySelectorAll("#teamList input"); const last = ins[ins.length - 1]; if (last){ last.focus(); last.select(); } };
   $("#pickRebus").onclick = () => { ST.game = "rebus"; saveSettings(); goStep(1); };
-  $("#pickQuiz").onclick  = () => { ST.game = "quiz";  saveSettings(); goStep(1); };
+  $("#pickBoard").onclick = () => { ST.game = "board";  saveSettings(); goStep(1); };
   $("#pickForbid").onclick = () => { ST.game = "forbid"; saveSettings(); goStep(1); };
   $("#nextBtn").onclick = setupNext;
   $("#backBtn").onclick = setupBack;
@@ -1770,6 +1888,7 @@ function initSetup(){
       clearInterval(tickT); tickT = setInterval(tick, 200); scheduleAuto(); render(); persist(); return;
     }
     G.left = false;
+    if (IB() && ["play","steal"].includes(G.phase)){ show("game"); reveal(); return; }
     if (G.game === "forbid" && G.phase === "play"){ if (G.card){ used.delete(G.card.id); saveUsed(); } G.card = null; G.phase = "reveal"; }
     else if (["play","steal"].includes(G.phase)){ G.phase = "reveal"; G.shown = fullShown(G.puzzle); }
     show("game"); render();
@@ -1777,7 +1896,7 @@ function initSetup(){
   $("#hostBtn").onclick = openHost;
   $("#phoneHostBtn").onclick = () => { location.href = "index.html?host"; };
   $("#hostPlays").onchange = e => { ST.hostPlays = e.target.checked; saveSettings(); renderSetup(); broadcast(); };
-  const lib = () => window.open("index.html?library" + (QZ() ? "&quiz" : FB() ? "&forbid" : ""), "_blank");
+  const lib = () => window.open("index.html?library" + (QZ() || BD() ? "&quiz" : FB() ? "&forbid" : ""), "_blank");
   $("#libBtn").onclick = lib; $("#libBtn2").onclick = lib;
   $("#fsBtn").onclick = fullscreen;
   $("#helpBtn").onclick = () => toggleOverlay("help");
@@ -1800,8 +1919,285 @@ function setupKey(e){
     e.preventDefault(); return setupNext();
   }
   if (SSTEP === 0 && (code === "Digit1" || code === "Numpad1")) return $("#pickRebus").click();
-  if (SSTEP === 0 && (code === "Digit2" || code === "Numpad2") && QUIZ.length) return $("#pickQuiz").click();
+  if (SSTEP === 0 && (code === "Digit2" || code === "Numpad2") && QUIZ.length) return $("#pickBoard").click();
   if (SSTEP === 0 && (code === "Digit3" || code === "Numpad3") && FORBID.length) return $("#pickForbid").click();
+}
+
+/* ================= لوحة التحدي: 6 categories, squares worth 300 / 600 / 900, three helpers per team =================
+   Phases: grid (pick a square) · ready (a forbidden-word square, before the card shows) · play · steal · reveal · end.
+   Questions, hints, timer and the reveal are the same code as the other games. */
+const IB = () => !!(G && G.game === "board");
+const BPTS = {1:300, 2:600, 3:900}, BADJ = 50, BWORD = 30, BSEARCH = 30, BMAX = 4;   // BWORD: seconds for a forbidden-word square
+const BCATS = {...QCATS, rebus:"ألغاز الصور", forbid:"الكلمة الممنوعة"};
+const bList = c => c === "rebus" ? PUZZLES : c === "forbid" ? FORBID : QUIZ.filter(q => q.cat === c);
+const HELPS = {
+  skip:["سكب","يبدّل السؤال بغيره من نفس الفئة."],
+  google:["قوقلها",`${BSEARCH} ثانية تبحثون فيها عن الجواب.`],
+  dbl:["دبلها","جوابكم الصح بضعف النقاط."],
+  give:["خذوه ما نبغاه","السؤال يروح للفريق الثاني: صح ياخذ نقاطه، وإلا تنخصم منه."],
+  lock:["قفل عليه","على سؤال غيركم: يمنعهم من وسائل المساعدة فيه."],
+  plan:["الخطة ي","مفاجأة تساعدكم: وقت زيادة، ضعف النقاط، سؤال أسهل، أو بدون سرقة."],
+};
+const HDEF = ["skip","google","dbl"], HMAX = 3;
+const teamHelps = t => (t.helps || HDEF).filter(k => HELPS[k]).slice(0, HMAX);
+// squares of one category, easy first. The short game keeps the turns even for 2, 3 and 4 teams.
+const bRows = () => ST.bsize === "short" ? (ST.teams.length === 4 ? [1,1,2,3] : [1,2,3]) : [1,1,1,2,2,3];
+// how many whole games a category lasts before a question comes back
+const bGames = c => { const need = {}; bRows().forEach(l => need[l] = (need[l] || 0) + 1); const L = bList(c);
+  return Math.min(...Object.keys(need).map(l => Math.floor(L.filter(q => q.level === +l && !used.has(q.id)).length / need[l]))); };
+const bLeft = g => g.grid.reduce((a, c) => a + c.sq.filter(s => !s.done).length, 0);
+const adj = () => IB() ? BADJ : ADJ;
+const canSteal = () => !IB() || (G.give == null && !G.solo && !(G.puzzle && G.puzzle.w));
+
+function newBoard(){
+  const rows = bRows();
+  G = { teams: ST.teams.map(t => ({...t})), scores: ST.teams.map(() => 0), turn:0, round:1, totalRounds: rows.length * ST.bcats.length, mode:"turns", game:"board",
+        phase:"grid", grid: ST.bcats.map(cat => ({ cat, sq: rows.map(l => ({ l, done:false, w:null })) })), cur:[0,0], sel:null, seen:[],
+        hp: ST.teams.map(t => Object.fromEntries(teamHelps(t).map(k => [k, 1]))), puzzle:null, shown:0, revealed:[], tLeft:0, tTotal:0, paused:false };
+  bClear(); show("game"); render(); persist();
+}
+function bClear(){ Object.assign(G, { puzzle:null, winner:null, pending:null, lh:0, cut:[], revealed:[], sel:null, hu:null, dbl:false, give:null, locked:false, solo:false, fine:0, paused:false }); }
+function bDraw(cat, level){
+  const all = bList(cat).filter(q => !G.seen.includes(q.id)), at = l => all.filter(q => q.level === l);
+  let p = at(level).filter(q => !used.has(q.id));
+  if (!p.length) p = at(level);                                                                  // all played before: they may come back in a new game
+  if (!p.length) p = at(level === 2 ? 1 : 2);
+  if (!p.length) p = all.length ? all : bList(cat);
+  const real = p.filter(q => q.type !== "tf"); if (level > 1 && real.length) p = real;           // true / false is a coin flip: not for 600 and 900
+  const q = p[Math.floor(Math.random() * p.length)];
+  G.seen.push(q.id); used.add(q.id); saveUsed();
+  return q;
+}
+function bPick(c, r){
+  if (!IB() || G.phase !== "grid") return;
+  const s = G.grid[c] && G.grid[c].sq[r]; if (!s || s.done) return;
+  overlay(null); bClear(); G.sel = [c, r]; G.cur = [c, r];
+  if (G.grid[c].cat === "forbid"){ G.phase = "ready"; SND.pic(); render(); persist(); return; }
+  bAsk(s.l);
+}
+function bAsk(level){   // show a new question of this category; the points stay those of the square
+  const pz = bDraw(G.grid[G.sel[0]].cat, level);
+  Object.assign(G, { phase:"play", puzzle:pz, shown:1, revealed:[], lh:0, cut:[], choices:null, paused:false }, pz.w ? {} : prep(pz));
+  justShown = 0; setTimer(pz.w ? BWORD : ST.time); SND.pic(); scheduleAuto(); render(); persist();
+}
+function bNext(){
+  if (G.phase !== "reveal") return;
+  stopTimer(); overlay(null);
+  Object.assign(G.grid[G.sel[0]].sq[G.sel[1]], { done:true, w:G.winner });
+  bClear(); G.turn = (G.turn + 1) % G.teams.length; G.round++;
+  G.phase = bLeft(G) ? "grid" : "end";
+  if (G.phase === "end"){ save(LS.game, null); SND.win(); render(); return; }
+  render(); persist();
+}
+function bFinish(){
+  if (G.phase !== "grid" || !confirm("تنهون اللعبة الحين وتطلع النتيجة؟")) return;
+  overlay(null); G.phase = "end"; save(LS.game, null); SND.win(); render();
+}
+
+/* helpers: one per question for the team whose turn it is; «قفل عليه» is the only one used on somebody else's question */
+function canHelp(g, i, k){
+  if (g.phase !== "play" || g.paused || !g.hp[i] || g.hp[i][k] !== 1 || g.hu || g.locked) return false;
+  if (k === "lock") return i !== g.turn;
+  return i === g.turn && !(g.puzzle.w && (k === "google" || k === "give"));
+}
+const anyHelp = g => g.hp.some((h, i) => Object.keys(h).some(k => canHelp(g, i, k)));
+function useHelp(i, k){
+  if (!IB() || !canHelp(G, i, k)) return;
+  G.hp[i][k] = 0; overlay(null);
+  const lv = G.grid[G.sel[0]].sq[G.sel[1]].l, name = G.teams[i].name; let msg = HELPS[k][0];
+  if (k === "lock"){ G.locked = true; msg += `: ${G.teams[G.turn].name} بدون وسائل مساعدة`; }
+  else {
+    G.hu = k;
+    if (k === "dbl"){ G.dbl = true; msg += ": النقاط مضاعفة"; }
+    if (k === "google"){ setTimer(BSEARCH); msg += `: ابحثوا، معكم ${BSEARCH} ثانية`; }
+    if (k === "give"){ G.give = (G.turn + 1) % G.teams.length; setTimer(ST.time); msg += `: السؤال على ${G.teams[G.give].name}`; }
+    if (k === "skip"){ msg += ": سؤال جديد"; bAsk(lv); }
+    if (k === "plan"){
+      const o = ["time","dbl"]; if (!G.puzzle.w){ if (lv > 1) o.push("easy"); if (ST.steal > 0) o.push("solo"); }
+      const r = o[Math.floor(Math.random() * o.length)];
+      if (r === "time"){ G.tLeft += 30; G.tTotal = Math.max(G.tTotal, G.tLeft); G.tEnd = Date.now() + G.tLeft * 1000; msg += ": 30 ثانية زيادة"; }
+      if (r === "dbl"){ G.dbl = true; msg += ": النقاط مضاعفة"; }
+      if (r === "solo"){ G.solo = true; msg += ": السؤال لكم لحالكم، ما فيه سرقة"; }
+      if (r === "easy"){ msg += ": سؤال أسهل بنفس النقاط"; bAsk(lv - 1); }
+    }
+  }
+  SND.ok(); render(); persist(); toast(`${name} · ${msg}`);
+}
+let toastT = null;
+function toast(t){ const b = $("#toast"); b.textContent = t; b.classList.remove("hidden"); clearTimeout(toastT); toastT = setTimeout(() => b.classList.add("hidden"), 3200); }
+function helpPick(){   // the box with the helpers (a phone's «مساعدة» button, or the A key)
+  const b = el("div","ov-box hpick"), L = [];
+  b.appendChild(el("h2","", "وسائل المساعدة"));
+  G.teams.forEach((t, i) => {
+    const ks = Object.keys(G.hp[i]).filter(k => i === G.turn ? k !== "lock" : k === "lock"); if (!ks.length) return;
+    const h = el("div","hpt", esc(t.name)); h.style.color = t.color; b.appendChild(h);
+    ks.forEach(k => {
+      const ok = canHelp(G, i, k), x = el("button","hpb", `<b>${ok ? `<i class="k-key">${L.length + 1}</i>` : ""}${HELPS[k][0]}</b><span>${G.hp[i][k] ? HELPS[k][1] : "استخدمتوها"}</span>`);
+      x.disabled = !ok; if (ok) L.push([i, k]); x.onclick = () => useHelp(i, k); b.appendChild(x);
+    });
+  });
+  if (!L.length) b.appendChild(el("p","fine", G.locked ? "مقفول عليهم بهذا السؤال." : G.hu ? "وسيلة وحدة لكل سؤال." : "ما بقي وسائل تنفع هنا."));
+  b._list = L; return b;
+}
+function bHelpRow(){   // TV: the same helpers as small buttons beside the timer
+  const h = $("#helps"); h.innerHTML = ""; if (!IB() || G.phase !== "play") return;
+  G.teams.forEach((t, i) => Object.keys(G.hp[i]).filter(k => i === G.turn ? k !== "lock" : k === "lock").forEach(k => {
+    const x = el("button", G.hp[i][k] ? "" : "gone", HELPS[k][0]); x.style.setProperty("--tc", t.color); x.title = HELPS[k][1];
+    x.disabled = !canHelp(G, i, k); x.tabIndex = -1; x.onclick = () => { x.blur(); useHelp(i, k); }; h.appendChild(x);
+  }));
+}
+
+function bMeta(){
+  const nm = i => `<b style="color:${G.teams[i].color}">${esc(G.teams[i].name)}</b>`;
+  if (G.phase === "end"){ $("#roundInfo").innerHTML = $("#lvlInfo").innerHTML = ""; return; }
+  $("#roundInfo").innerHTML = G.give != null ? `السؤال على ${nm(G.give)}` : `الدور على ${nm(G.turn)}` + (G.dbl ? " · ضعف النقاط" : "") + (G.locked ? " · مقفول" : "") + (G.solo ? " · بدون سرقة" : "");
+  if (G.phase === "grid"){ $("#lvlInfo").innerHTML = `اختاروا مربع · باقي ${bLeft(G)}`; return; }
+  const c = G.grid[G.sel[0]], l = c.sq[G.sel[1]].l;
+  $("#lvlInfo").innerHTML = `${esc(BCATS[c.cat])}<span class="lv lv${l}"><i></i><i></i><i></i></span>${LEVELS[l]}`;
+}
+function bGridEl(){
+  const w = el("div","bgrid"), n = G.grid[0].sq.length; w.style.setProperty("--r", n);
+  G.grid.forEach((c, ci) => {
+    w.appendChild(el("div","bcat", `<span>${esc(BCATS[c.cat])}</span>`));
+    c.sq.forEach((s, ri) => {
+      const b = el("button","bsq" + (s.done ? " done" : "") + (G.cur[0] === ci && G.cur[1] === ri ? " cur" : ""),
+        s.done ? (s.w == null ? "–" : "✓") : `<b>${BPTS[s.l]}</b><span class="lv lv${s.l}"><i></i><i></i><i></i></span>`);
+      if (s.done && s.w != null){ b.classList.add("won-by"); b.style.setProperty("--tc", G.teams[s.w].color); }
+      b.disabled = s.done; b.tabIndex = -1; b.onclick = () => bPick(ci, ri); w.appendChild(b);
+    });
+  });
+  return w;
+}
+function renderBoard(){   // the grid, and the forbidden-word squares; every other question is drawn by render()
+  const st = $("#stage"), team = G.teams[G.turn], pz = G.puzzle; st.innerHTML = ""; bMeta();
+  if (G.phase === "grid") st.appendChild(bGridEl());
+  else if (G.phase === "ready"){
+    st.appendChild(el("div","turn-card", `<div class="small">الكلمة الممنوعة</div><div class="who" style="color:${team.color}">${esc(team.name)}</div><div class="sadu"></div>
+      <div class="press">واحد منكم يشوف الشاشة ويوصف الكلمة، والباقين يعطون ظهرهم للشاشة.<br>معكم ${BWORD} ثانية، وما يقول الكلمات الممنوعة.</div>
+      <div class="frule">${KT("اضغط <kbd>مسافة</kbd> إذا جاهزين", "اضغطوا «ابدأ» إذا جاهزين")}</div>`));
+  } else {
+    const c = el("div","fcard");
+    c.appendChild(el("div","fw" + (pz.w.length > 9 ? " long" : ""), esc(pz.w)));
+    c.appendChild(el("div","fno", pz.no.map(x => `<span>${esc(x)}</span>`).join("")));
+    st.appendChild(c);
+    if (G.phase === "reveal") st.appendChild(bResult());
+    if (G.paused) st.appendChild(el("div","paused","موقف مؤقتاً"));
+  }
+  justShown = -1; bHelpRow(); updateTimer(); renderTouch(); broadcast();
+}
+function bResult(){   // the line under a revealed answer
+  const w = G.winner, i = w != null ? w : G.fine ? G.give : null;
+  const e = el("div","won", w != null ? `<b>${esc(G.teams[w].name)}</b> <bdi dir="ltr">+${value(w)}</bdi>` : G.fine ? `<b>${esc(G.teams[G.give].name)}</b> <bdi dir="ltr">−${G.fine}</bdi>` : "ما أحد أخذ النقاط");
+  if (i != null) e.style.setProperty("--tc", G.teams[i].color);
+  return e;
+}
+function boardTouch(){
+  const help = anyHelp(G) ? [["مساعدة","KeyA",""]] : [], pz = G.puzzle;
+  switch (G.phase){
+    case "grid": return [["النتائج","KeyT",""],["إنهاء اللعبة","KeyE",""],["القائمة","Escape",""]];
+    case "ready": return [["ابدأ","Space","pri"],["القائمة","Escape",""]];
+    case "end": return [["البداية","Escape","pri"]];
+    case "reveal": return [["التالي","Space","pri"],["النتائج","KeyT",""]];
+  }
+  if (pz.w) return [["صح ✓","Space","ok"],["ما عرفوها ✕","KeyB","no"], ...help];
+  return [...(pz.parts && G.shown < pz.parts.length ? [["الصورة التالية","Space",""]] : pz.type === "tf" ? [] : [["تلميح","KeyH",""]]),
+          ...(G.phase === "play" && ST.steal > 0 && canSteal() ? [["غلط: سرقة","KeyS",""]] : []), ...help, ["كشف","KeyR","pri"]];
+}
+function boardKey(code, shift){
+  let m;
+  if ((m = /^Sq:(\d+):(\d+)$/.exec(code))) return bPick(+m[1], +m[2]);     // from the host screen
+  if ((m = /^Hp:(\d+):(\w+)$/.exec(code))) return useHelp(+m[1], m[2]);
+  const box = !$("#overlay").classList.contains("hidden") && $("#overlay .hpick");
+  if (box && code in DIGIT){ const h = box._list[DIGIT[code]]; return h && useHelp(h[0], h[1]); }
+  if (code in DIGIT) return shift ? award(DIGIT[code], -BADJ) : award(DIGIT[code]);
+  if (code === "KeyT" || code === "Tab") return toggleOverlay("board");
+  if (G.phase === "grid"){
+    const [c, r] = G.cur, nc = G.grid.length, nr = G.grid[0].sq.length;
+    const go = (x, y) => { G.cur = [(x + nc) % nc, (y + nr) % nr]; render(); };
+    switch (code){
+      case "ArrowLeft": return go(c + 1, r);
+      case "ArrowRight": return go(c - 1, r);
+      case "ArrowDown": return go(c, r + 1);
+      case "ArrowUp": return go(c, r - 1);
+      case "Enter": case "NumpadEnter": case "Space": return bPick(c, r);
+      case "KeyE": return bFinish();
+    }
+    return;
+  }
+  const word = G.puzzle && G.puzzle.w, play = ["play","steal"].includes(G.phase);
+  switch (code){
+    case "Space": case "Enter": case "NumpadEnter": case "KeyN": case "ArrowLeft": case "ArrowRight":
+      if (G.phase === "ready") return code === "KeyN" ? null : bAsk(G.grid[G.sel[0]].sq[G.sel[1]].l);
+      if (G.phase === "reveal") return bNext();
+      if (!play || G.paused) return;
+      if (word) return code === "Space" || code.includes("Enter") ? award(G.turn) : null;
+      return code === "Space" ? nextPic() : code.includes("Enter") ? reveal() : null;
+    case "KeyB": return word && play ? (SND.no(), reveal()) : null;
+    case "KeyH": return word ? null : hint();
+    case "KeyS": return ST.steal > 0 ? toSteal() : null;
+    case "KeyR": return play ? reveal() : null;
+    case "KeyX": return play && !G.paused ? bAsk(G.grid[G.sel[0]].sq[G.sel[1]].l) : null;      // a bad question: swap it, costs nothing
+    case "KeyP": return togglePause();
+    case "KeyA": if (G.phase === "play") toggleOverlay("helpers"); return;
+  }
+}
+
+/* setup steps for the board: written over what renderSetup() made */
+function renderSetupBoard(){
+  const max = ST.teams.length > BMAX, rows = bRows(), n = rows.length * 6, per = n / ST.teams.length;
+  $("#addTeam").classList.toggle("hidden", ST.teams.length >= BMAX);
+  $("#modeTitle").textContent = `وسائل المساعدة: كل فريق يختار ${HMAX}`;
+  const mc = $("#modeCards"); mc.innerHTML = "";
+  ST.teams.forEach(t => {
+    const on = teamHelps(t), p = el("div","panel hsel", `<div class="hsn"><b style="color:${t.color}">${esc(t.name)}</b><small>${on.length} من ${HMAX}</small></div>`), g = el("div","hsg");
+    Object.entries(HELPS).forEach(([k, [name]]) => {
+      const x = el("button","chip" + (on.includes(k) ? " on" : ""), name);
+      x.disabled = !on.includes(k) && on.length >= HMAX;
+      x.onclick = () => { t.helps = on.includes(k) ? on.filter(y => y !== k) : [...on, k]; saveSettings(); renderSetup(); };
+      g.appendChild(x);
+    });
+    p.appendChild(g); mc.appendChild(p);
+  });
+  mc.appendChild(el("div","hlegend", Object.values(HELPS).map(([a, d]) => `<p><b>${a}:</b> ${d}</p>`).join("")));
+
+  $("#catTitle").textContent = "اختاروا 6 فئات";
+  $("#allCats").textContent = "اختيار عشوائي";
+  $("#allCats").onclick = () => { const k = shuffle(Object.keys(BCATS)); ST.bcats = [...k.filter(c => bGames(c) > 0), ...k.filter(c => bGames(c) < 1)].slice(0, 6); saveSettings(); renderSetup(); };
+  const cc = $("#catChips"), cur = ST.bcats, full = cur.length >= 6; cc.innerHTML = "";
+  Object.entries(BCATS).forEach(([k, name]) => {
+    const g = bGames(k), on = cur.includes(k);
+    const c = el("button","tile" + (on ? " on" : full ? " off" : ""), `<b>${esc(name)}</b><small>${g > 0 ? "تكفي " + CNT(g, "لعبة وحدة", "لعبتين", "ألعاب", "لعبة") : "بعض الأسئلة بتتكرر"}</small>`);
+    c.onclick = () => { if (!on && full) return; ST.bcats = on ? cur.filter(x => x !== k) : [...cur, k]; saveSettings(); renderSetup(); };
+    cc.appendChild(c);
+  });
+  $("#lvlTitle").textContent = "طول اللعبة"; $("#lvlHint").textContent = "";
+  const lc = $("#levelChips"); lc.innerHTML = "";
+  [["full","كاملة","36 مربع"],["short","قصيرة",`${ST.teams.length === 4 ? 24 : 18} مربع`]].forEach(([k, t, d]) => {
+    const c = el("button","tile" + (ST.bsize === k ? " on" : ""), `<b>${t}</b><small>${d}</small>`);
+    c.onclick = () => { ST.bsize = k; saveSettings(); renderSetup(); }; lc.appendChild(c);
+  });
+
+  const sr = $("#sumRows"); sr.innerHTML = "";
+  [["اللعبة", GAME_NAME(), 0],
+   ["الفرق", ST.teams.map(t => `<span style="color:${t.color};font-weight:600">${esc(t.name)}</span>`).join(" · "), 1],
+   ["المساعدة", ST.teams.map(t => `<span style="color:${t.color}">${esc(t.name)}</span> <small>${teamHelps(t).map(k => HELPS[k][0]).join("، ") || "بدون"}</small>`).join("<br>"), 1],
+   ["الفئات", cur.map(c => esc(BCATS[c])).join("، "), 2],
+   ["اللوحة", `${n} مربع <small>(${per} لكل فريق: سهل 300 · متوسط 600 · صعب 900)</small>`, 2]].forEach(([k, v, st]) => {
+    const r = el("div","srow", `<span class="k">${k}</span><span class="v">${v}</span>`), b = el("button","link", st ? "تعديل" : "تغيير");
+    b.onclick = () => goStep(st); r.appendChild(b); sr.appendChild(r);
+  });
+  ["#rowBuzz","#rowRounds"].forEach(q => $(q).classList.add("hidden"));
+  $("#rowAuto").classList.remove("hidden");
+  $("#levelFine").innerHTML = "كل فريق يختار مربع بدوره. لو غلط أو خلص الوقت، الباقين لهم فرصة سرقة." +
+    "<br>وسيلة مساعدة وحدة لكل سؤال، وكل وسيلة مرة وحدة باللعبة. التلميح ما ينقص النقاط." +
+    `<br>تعديل النقاط بعد السؤال: ${KT("رقم الفريق +50، ومع Shift −50", "من «النتائج»")}.` +
+    "<br>«المقدّم يلعب معنا» يخفي الجواب عن شاشة المقدّم لين الكشف.";
+  const nb = $("#nextBtn"), pi = $("#poolInfo");
+  if (SSTEP === 1){
+    pi.innerHTML = max ? `<span class="bad">هذي اللعبة من فريقين إلى ${BMAX} فرق. احذفوا فريق</span>` : CNT(ST.teams.length, "فريق", "فريقين", "فرق", "فريق"); nb.disabled = max;
+  } else if (SSTEP === 2){
+    pi.innerHTML = cur.length === 6 ? "اخترتوا <b>6</b> فئات" : `اخترتوا <b>${cur.length}</b> من 6`; nb.disabled = cur.length !== 6;
+  } else { pi.innerHTML = `<b>${n}</b> مربع · ${per} لكل فريق`; nb.disabled = false; }
 }
 
 /* ================= TV <-> host sync ================= */
@@ -1826,10 +2222,16 @@ function renderHost(){
   if (!g || HS.screen !== "game"){ h.appendChild(el("p","ph","اللعبة على شاشة الإعدادات. اضغط «ابدأ اللعب» على التلفزيون.")); return; }
   if (g.game === "forbid") return renderHostForbid(h, g);
   const N = NOUN(g.game), quiz = QZ(g.game);
-  const ph = {turn:`بانتظار بدء ${N}`, play:`${N} معروض`, steal:"فرصة سرقة", reveal:"تم كشف الجواب", end:"انتهت اللعبة", empty: quiz ? "خلصت الأسئلة" : "خلصت الألغاز"}[g.phase] || g.phase;
-  const team = g.teams[g.turn] || {}, buzz = g.mode === "buzz";
+  const ph = {turn:`بانتظار بدء ${N}`, play:`${N} معروض`, steal:"فرصة سرقة", reveal:"تم كشف الجواب", end:"انتهت اللعبة", grid:"يختارون مربع", ready:"كلمة ممنوعة: بانتظار البداية", empty: quiz ? "خلصت الأسئلة" : "خلصت الألغاز"}[g.phase] || g.phase;
+  const team = g.teams[g.give != null ? g.give : g.turn] || {}, buzz = g.mode === "buzz", bd = !!g.grid;
   h.appendChild(el("div","ph", (buzz ? `أسرع جواب · ${N} <b>${Math.min(g.round,g.totalRounds)}/${g.totalRounds}</b>`
-      : `الجولة <b>${Math.min(g.round,g.totalRounds)}/${g.totalRounds}</b> · الدور: <b style="color:${team.color}">${esc(team.name||"")}</b>`) + ` · ${ph}` + (["play","steal"].includes(g.phase) ? ` · الوقت <b id="htime">${g.tLeft}</b> · النقاط <b>${g.value}</b>` : "")));
+      : (bd ? `باقي <b>${bLeft(g)}</b> مربع` : `الجولة <b>${Math.min(g.round,g.totalRounds)}/${g.totalRounds}</b>`) + ` · الدور: <b style="color:${team.color}">${esc(team.name||"")}</b>`) + ` · ${ph}` + (["play","steal"].includes(g.phase) ? ` · الوقت <b id="htime">${g.tLeft}</b> · النقاط <b>${g.value}</b>` : "")));
+  if (bd && g.phase === "grid"){   // pick the square from here
+    const w = el("div","hgrid"); w.style.setProperty("--r", g.grid[0].sq.length);
+    g.grid.forEach((c, ci) => { w.appendChild(el("span","",esc(BCATS[c.cat])));
+      c.sq.forEach((s, ri) => { const b = el("button","", s.done ? "✓" : BPTS[s.l]); b.disabled = s.done; b.onclick = () => hostCmd(`Sq:${ci}:${ri}`); w.appendChild(b); }); });
+    h.appendChild(w);
+  }
   if (g.puzzle){
     const pz = g.puzzle, c = el("div","card");
     if (HS.hostPlays && g.phase !== "reveal"){
@@ -1837,6 +2239,11 @@ function renderHost(){
       c.appendChild(el("div","ans hid", "الجواب مخفي لأنك تلعب معهم. لما أحد يجاوب اضغط «كشف»، وإذا طلع صح اضغط «صح» لفريقه."));
       c.appendChild(el("div","hnote", `${esc(catName(pz))} · ${LEVELS[pz.level]}`));
       if (pz.q) c.appendChild(el("div","parts", esc(pz.q)));
+      h.appendChild(c);
+    } else if (pz.w){
+      c.classList.add("fhc");
+      c.appendChild(el("div","fw", esc(pz.w)));
+      c.appendChild(el("div","fno", pz.no.map(x => `<span>${esc(x)}</span>`).join("")));
       h.appendChild(c);
     } else if (pz.q){
       c.appendChild(el("div","parts", esc(pz.q)));
@@ -1853,8 +2260,11 @@ function renderHost(){
     h.appendChild(c);
     }
   }
+  if (bd && g.phase === "play") g.teams.forEach((t, i) => { const ks = Object.keys(g.hp[i]).filter(k => canHelp(g, i, k)); if (!ks.length) return;
+    const r = el("div","hhelps", `<b style="color:${t.color}">${esc(t.name)}</b>`); ks.forEach(k => { const b = el("button","",HELPS[k][0]); b.onclick = () => hostCmd(`Hp:${i}:${k}`); r.appendChild(b); }); h.appendChild(r); });
   const btns = el("div","hbtns");
-  [["ابدأ / التالي","Space"],[quiz ? "المعلومة التالية" : "الصورة التالية","Space"],["تلميح H","KeyH"],["سرقة S","KeyS"],["كشف R","KeyR"],["تخطي X","KeyX"],["التالي N","KeyN"],["إيقاف P","KeyP"],["النتائج T","KeyT"],["كتم M","KeyM"]]
+  (bd ? [["ابدأ / التالي","Space"],["تلميح H","KeyH"],["غلط: سرقة S","KeyS"],["كشف R","KeyR"],["تبديل السؤال X","KeyX"],["إيقاف P","KeyP"],["النتائج T","KeyT"],["كتم M","KeyM"]]
+    : [["ابدأ / التالي","Space"],[quiz ? "المعلومة التالية" : "الصورة التالية","Space"],["تلميح H","KeyH"],["سرقة S","KeyS"],["كشف R","KeyR"],["تخطي X","KeyX"],["التالي N","KeyN"],["إيقاف P","KeyP"],["النتائج T","KeyT"],["كتم M","KeyM"]])
     .filter(([t, c]) => !(buzz && c === "KeyS"))
     .forEach(([t, c], i) => { const b = el("button", i === 0 ? "pri" : "", t); b.onclick = () => hostCmd(c); btns.appendChild(b); });
   h.appendChild(btns);
@@ -1864,7 +2274,7 @@ function renderHost(){
     r.style.setProperty("--tc", t.color);
     r.innerHTML = `<span class="nm">${esc(t.name)}</span><span class="sc">${g.scores[i]}</span>`;
     const ok = el("button","ok", "صح"); ok.onclick = () => hostCmd("Digit" + (i+1));
-    const mi = el("button","mi", "−5"); mi.onclick = () => hostCmd("Digit" + (i+1), true);
+    const mi = el("button","mi", bd ? "−50" : "−5"); mi.onclick = () => hostCmd("Digit" + (i+1), true);
     r.append(ok, mi); ts.appendChild(r);
   });
   h.appendChild(ts);
@@ -1919,7 +2329,7 @@ function renderHostForbid(h, g){
 
 /* ================= library page ================= */
 function libSwitch(kind){
-  const T = [["rebus","","ألغاز الصور"],["quiz","&quiz","سؤال وجواب"],["forbid","&forbid","الكلمة الممنوعة"]];
+  const T = [["rebus","","ألغاز الصور"],["quiz","&quiz","أسئلة اللوحة"],["forbid","&forbid","الكلمة الممنوعة"]];
   return el("div","switch", T.map(([k, q, t]) => `<a href="index.html?library${q}" class="${k === kind ? "on" : ""}">${t}</a>`).join(""));
 }
 function renderForbidLibrary(){
@@ -2058,7 +2468,7 @@ document.addEventListener("keydown", e => {
   }
   if (MODE === "tv" && !$("#setup").classList.contains("hidden")) return setupKey(e);
   const code = e.code;
-  if (["Space","Tab","Slash","F1","ArrowLeft","ArrowRight","Enter"].includes(code)) e.preventDefault();
+  if (["Space","Tab","Slash","F1","ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Enter"].includes(code)) e.preventDefault();
   if (MODE === "host"){ if (code === "KeyF") return fullscreen(); hostCmd(code, e.shiftKey); return; }
   handleKey(code, e.shiftKey);
 });
