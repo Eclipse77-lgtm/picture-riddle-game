@@ -121,21 +121,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .game-card:hover,.game-card:focus-visible{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.45);outline:none}
 .game-card:disabled{opacity:.4;transform:none;border-color:var(--line);cursor:default}
 .gc-art{width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;margin-bottom:.7rem;background:var(--bg2)}
-.gc-art.pics4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px}
-.gc-art.pics4 img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
-.gc-art.qart{display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1.8rem}
-.qart .qbar{height:1.1rem;border-radius:6px;background:var(--ink);opacity:.85;width:78%;margin:0 auto .6rem}
-.qart .qbar.s{width:46%;opacity:.5;margin-bottom:1.3rem}
-.qart .qopts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
-.qart .qopts i{height:2.5rem;border-radius:9px;background:var(--panel2);border:1px solid var(--line2)}
-.qart .qopts i.ok{background:color-mix(in srgb, var(--green) 45%, var(--panel2));border-color:var(--green)}
 .gc-name{font-size:2.5rem;font-weight:700}
 .gc-desc{font-size:1.15rem;color:var(--dim);line-height:1.6;min-height:3.2em;max-width:24rem}
-.gc-art.fart{display:flex;align-items:center;justify-content:center}
-.fart .mc{width:44%;height:84%;background:var(--card);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;transform:rotate(-4deg);box-shadow:0 10px 26px rgba(0,0,0,.4)}
-.fart .mc b{color:var(--red2);font-size:1.7rem;margin-bottom:.2rem}
-.fart .mc i{height:.5rem;width:62%;border-radius:4px;background:#d9c7a8;position:relative}
-.fart .mc i::before{content:"✕";position:absolute;right:-1.1rem;top:50%;transform:translateY(-50%);color:var(--red);font-size:.75rem;font-style:normal;font-weight:700}
 .gc-count{font-size:1rem;color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
 .resume-card{display:flex;align-items:center;gap:1.1rem;background:color-mix(in srgb, var(--gold) 9%, var(--panel));border:1px solid var(--gold);
   border-radius:14px;padding:.85rem 1.6rem;font-size:1.25rem;color:var(--ink);text-align:start}
@@ -379,6 +366,33 @@ button{font:inherit;cursor:pointer;color:inherit}
 #host .fdone span{font-size:1.15rem}
 
 /* ---------- لوحة التحدي ---------- */
+.score{cursor:pointer}
+.score:hover{border-color:var(--tc)}
+.choice.tapq{cursor:pointer}
+.choice.tapq:hover{border-color:var(--gold)}
+.choice.miss{border-color:var(--danger)}
+.mbtn{border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--ink);padding:.5rem 1.5rem;font-size:1.3rem;font-weight:600;white-space:nowrap}
+.mbtn:hover{border-color:var(--gold)}
+.mbtn.pri,.acts .pri{background:var(--red);border-color:var(--red);color:#fff}
+.won .mbtn{margin-inline-start:1rem}
+.won.ask{flex-wrap:wrap;justify-content:center;gap:.6rem .8rem;margin-top:0}
+.aq{color:var(--ink);font-weight:600;font-size:1.1em}
+.hero .gc-count{font-size:1.15rem}
+.at{border:1px solid var(--tc);border-radius:10px;background:color-mix(in srgb, var(--tc) 30%, var(--panel));color:var(--ink);padding:.6rem 2rem;font-size:1.7rem;font-weight:700}
+.at:hover{background:color-mix(in srgb, var(--tc) 55%, var(--panel))}
+.won.ask .mbtn{margin:0}
+.ov-box > .mbtn{margin-top:1rem}
+.acts{--tc:var(--line2)}
+.acts button{background:var(--panel)}
+.acts .ok{background:var(--green);border-color:var(--green);color:#fff}
+.acts .no{background:var(--red);border-color:var(--red);color:#fff}
+.game-card.hero{width:min(66rem,92vw);display:grid;grid-template-columns:1.15fr 1fr;gap:2.4rem;align-items:center;padding:1.6rem;text-align:start}
+.hero .gc-art{margin:0}
+.hero-t{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
+.hero .gc-desc{font-size:1.5rem;min-height:0;color:var(--ink)}
+.hero-go{background:var(--red);color:#fff;border-radius:12px;padding:.8rem 2.2rem;font-size:1.6rem;font-weight:700}
+.bart .p{position:relative;overflow:hidden}
+.bart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gc-art.bart{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:.8fr 1fr 1fr;gap:5%;padding:7%}
 .bart b{background:var(--card);border-radius:14%/22%}
 .bart i{background:var(--panel2);border:1px solid var(--line2);border-radius:14%/22%}
@@ -529,16 +543,6 @@ body.lib{overflow:auto}
   .game-card{width:100%;display:grid;grid-template-columns:6.2rem 1fr;column-gap:1rem;row-gap:.15rem;align-items:center;text-align:start;padding:.75rem;border-radius:16px}
   .game-card:hover,.game-card:focus-visible{transform:none}
   .gc-art{grid-row:1 / span 3;margin:0;aspect-ratio:1;border-radius:10px}
-  .gc-art.pics4{gap:2px}
-  .gc-art.qart{padding:.55rem}
-  .qart .qbar{height:.45rem;margin-bottom:.3rem}
-  .qart .qbar.s{margin-bottom:.5rem}
-  .qart .qopts{gap:.25rem}
-  .qart .qopts i{height:1rem;border-radius:4px}
-  .fart .mc{width:62%;gap:.22rem;border-radius:6px}
-  .fart .mc b{font-size:.8rem;margin:0}
-  .fart .mc i{height:.22rem}
-  .fart .mc i::before{font-size:.45rem;right:-.6rem}
   .gc-name{font-size:1.4rem}
   .gc-desc{font-size:.88rem;min-height:0;max-width:none;line-height:1.5}
   .gc-count{font-size:.82rem}
@@ -582,7 +586,7 @@ body.lib{overflow:auto}
   .pool-line{font-size:.88rem}
   .big-btn{padding:.75rem 1.4rem;font-size:1.25rem;flex:none}
 }
-/* unfolded: the three games side by side, so the card for going on with a game stays in view */
+/* unfolded */
 @media (pointer: coarse) and (min-width: 601px) and (max-width: 1200px) and (min-height: 501px){
   .home{gap:.8rem;padding-top:.7rem}
   .phone-host{flex-direction:row;align-items:center;justify-content:center;width:auto;padding:.55rem 1.2rem}
@@ -590,8 +594,6 @@ body.lib{overflow:auto}
   .game-cards{flex-direction:row;gap:.8rem}
   .game-card{flex:1 1 0;width:auto;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.2rem;padding:.8rem}
   .gc-art{width:100%;height:9rem;aspect-ratio:auto;margin-bottom:.4rem}
-  .gc-art.pics4{grid-template-rows:repeat(2,minmax(0,1fr))}
-  .fart .mc{width:6rem;height:88%}
   .resume-card{width:auto}
 }
 /* the game screen, when the phone itself is the screen (upright, or held sideways) */
@@ -676,7 +678,6 @@ body.lib{overflow:auto}
   .touchbar .ok{background:var(--green);border-color:var(--green);color:#fff}
   .touchbar .no{background:var(--red);border-color:var(--red);color:#fff}
   .touchbar .tip{grid-column:1 / -1;font-size:.85rem;color:var(--dim);text-align:center}
-  .score{cursor:pointer}
   .helps{display:none}
   .toast{font-size:1.15rem;padding:.6rem 1.1rem}
   .bgrid{gap:.4rem;padding-top:.2rem}
@@ -710,16 +711,6 @@ body.lib{overflow:auto}
   .game-card{width:auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.1rem;padding:.6rem .6rem .5rem;border-radius:14px}
   .game-card:hover,.game-card:focus-visible{transform:none}
   .gc-art{flex:1 1 0;min-height:3.4rem;max-height:12rem;aspect-ratio:auto;margin:0 0 .3rem;border-radius:9px}
-  .gc-art.pics4{grid-template-columns:repeat(4,1fr);grid-template-rows:minmax(0,1fr);gap:3px}
-  .gc-art.qart{padding:.3rem 18%}
-  .qart .qbar{height:.45rem;margin-bottom:.3rem}
-  .qart .qbar.s{margin-bottom:.45rem}
-  .qart .qopts{gap:.25rem}
-  .qart .qopts i{height:.85rem;border-radius:4px}
-  .fart .mc{width:5.4rem;height:88%;gap:.16rem;border-radius:6px}
-  .fart .mc b{font-size:.75rem;line-height:1.2;margin:0}
-  .fart .mc i{height:.2rem}
-  .fart .mc i::before{font-size:.42rem;right:-.6rem}
   .gc-name{font-size:1.35rem;line-height:1.35}
   .gc-desc{font-size:.82rem;min-height:2.9em;max-width:none;line-height:1.45}
   .gc-count{font-size:.82rem}
@@ -792,6 +783,36 @@ body.lib{overflow:auto}
   .pane-title{font-size:1.4rem;margin:0 0 .2rem}
   .sub-title{margin-top:.3rem}
   .hpick h2,.hpick .hpt,.hpick .fine{grid-column:1 / -1;margin:0}
+}
+/* the one big card on phones: picture on top, or beside the words when the phone is sideways or unfolded */
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1200px) and (min-height: 501px), (max-height: 500px) and (orientation: landscape){
+  .at{padding:.5rem 1.1rem;font-size:1.1rem;min-height:44px}
+  .won.ask{gap:.45rem .6rem}
+  .hero .gc-desc{font-size:1.1rem}
+  .hero .gc-count{font-size:.9rem}
+  .hero-go{font-size:1.25rem;padding:.7rem 1.8rem}
+}
+@media (max-width: 760px) and (min-height: 501px), (pointer: coarse) and (max-width: 1200px) and (min-height: 501px){
+  .game-card.hero{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:1rem;padding:1rem;flex:1 1 auto}
+  .hero .gc-art{width:100%;height:auto;aspect-ratio:16/10;max-height:36vh}
+  .hero-t{align-items:center;text-align:center;gap:.7rem}
+}
+@media (max-width: 600px) and (min-height: 501px){ .hero .gc-art{max-height:max(6rem, 100vh - 39rem)} }
+@media (pointer: coarse) and (min-width: 740px) and (max-width: 1200px) and (min-height: 501px){
+  .game-card.hero{flex-direction:row;align-items:center}
+  .hero .gc-art{flex:1 1 0;width:auto}
+  .hero-t{flex:1 1 0}
+}
+@media (max-height: 500px) and (orientation: landscape){
+  .home{grid-template-rows:auto minmax(0,1fr) auto}
+  .game-cards{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;height:100%}
+  .tile b{font-size:1.15rem;padding-inline-end:1.2rem}
+  .game-card.hero{display:grid;grid-template-columns:1fr 1.2fr;grid-template-rows:minmax(0,1fr);gap:1.2rem;width:auto;padding:.7rem}
+  .hero .gc-art{height:100%;min-height:0;max-height:none;margin:0;padding:.5rem;gap:.35rem}
+  .hero .gc-desc{display:block;font-size:1rem}
+  .hero-t{gap:.4rem;min-height:0}
+  .hero-go{padding:.45rem 1.5rem;font-size:1.15rem}
+  .at{min-height:36px;padding:.25rem 1rem}
 }
 /* sideways with the browser's own bars still showing: very little height, so everything is a size smaller */
 @media (max-height: 340px) and (orientation: landscape){
@@ -866,30 +887,20 @@ body.lib{overflow:auto}
 <section id="setup" class="screen hidden">
   <div class="sadu"></div>
 
-  <!-- home: only the two games, a resume card and a few quiet links -->
+  <!-- home: the game, a resume card and a few quiet links -->
   <div class="step" id="stepHome">
     <div class="home">
       <button class="phone-host" id="phoneHostBtn"><b>خلّ هذا الجوال شاشة المقدّم</b>
         <span>اللعبة شغالة على التلفزيون (DeX) بنفس المتصفح؟ اضغط هنا وتصير شاشة الجوال للأجوبة والأزرار.</span></button>
-      <h1 class="home-title">وش نلعب <span>الليلة؟</span></h1>
+      <h1 class="home-title">لوحة <span>التحدي</span></h1>
       <div class="game-cards">
-        <button class="game-card" id="pickRebus">
-          <div class="gc-art pics4"><img src="images/palm.jpg" alt=""><img src="images/coffee.jpg" alt=""><img src="images/falcon.jpg" alt=""><img src="images/moon.jpg" alt=""></div>
-          <div class="gc-name">ألغاز الصور</div>
-          <div class="gc-desc">كل صورة كلمة. اجمعوا الكلمات وطلّعوا الجواب.</div>
-          <div class="gc-count" id="cntRebus"></div>
-        </button>
-        <button class="game-card" id="pickBoard">
-          <div class="gc-art bart"><b></b><b></b><b></b><b></b><i></i><i></i><i class="a"></i><i></i><i class="b"></i><i></i><i></i><i></i></div>
-          <div class="gc-name">لوحة التحدي</div>
-          <div class="gc-desc">اختاروا 6 فئات، وكل فريق يختار مربعه: أسئلة وألغاز بـ 300 و600 و900.</div>
-          <div class="gc-count" id="cntBoard"></div>
-        </button>
-        <button class="game-card" id="pickForbid">
-          <div class="gc-art fart"><div class="mc"><b>قهوة</b><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="gc-name">الكلمة الممنوعة</div>
-          <div class="gc-desc">واحد يوصف الكلمة لفريقه بدون ما يقول الكلمات الممنوعة.</div>
-          <div class="gc-count" id="cntForbid"></div>
+        <button class="game-card hero" id="pickBoard">
+          <span class="gc-art bart"><b></b><b></b><b></b><b></b><i class="p"><img src="images/falcon.jpg" alt=""></i><i></i><i class="a"></i><i></i><i class="b"></i><i class="p"><img src="images/coffee.jpg" alt=""></i><i></i><i class="p"><img src="images/moon.jpg" alt=""></i></span>
+          <span class="hero-t">
+            <span class="gc-desc">اختاروا 6 فئات، وكل فريق يختار مربعه: أسئلة، ألغاز صور، وكلمات ممنوعة.</span>
+            <span class="gc-count" id="cntBoard"></span>
+            <span class="hero-go">ابدأ لعبة جديدة</span>
+          </span>
         </button>
       </div>
       <button class="resume-card hidden" id="resumeBtn"></button>
@@ -971,6 +982,7 @@ body.lib{overflow:auto}
     <div class="timer" id="timer"><i id="tbar"></i></div>
     <div class="value" id="value"></div>
     <div class="helps" id="helps"></div>
+    <div class="helps acts" id="acts"></div>
   </div>
   <div class="touchbar" id="touchbar"></div>
   <div class="keys-hint"><kbd>?</kbd> الاختصارات</div>
@@ -1166,8 +1178,8 @@ const defaults = {
   teams:[{name:"الأزرق", color:COLORS[1]}, {name:"الأحمر", color:COLORS[0]}],
   cats:Object.keys(CATS), levels:[2,3], rounds:5, time:60, steal:20, auto:4,
   mode:"turns", buzzN:10, hostPlays:false,   // mode: turns = each team in turn, buzz = fastest answer wins
-  game:"rebus", qcats:Object.keys(QCATS),    // game: rebus = picture puzzles, board = لوحة التحدي, forbid = الكلمة الممنوعة
-  bcats:["general","islamic","movies","series","sports","rebus"], bsize:"full",   // board: its six categories, full = 36 squares, short = 18
+  game:"board", qcats:Object.keys(QCATS),    // game: always board (لوحة التحدي). rebus / quiz / forbid = the older games on their own, only for saved games and the library
+  bcats:["rebus","forbid","general","islamic","movies","series"], bsize:"full",   // board: its six categories, full = 36 squares, short = 18
   fcats:Object.keys(FCATS), fwhere:"host", ftime:60   // forbid: where the card shows (host = laptop, tv = the TV), seconds per turn
 };
 let ST = Object.assign({}, defaults, load(LS.settings, {}));
@@ -1175,7 +1187,8 @@ ST.cats = ST.cats.filter(c => CATS[c]); if (!ST.cats.length) ST.cats = Object.ke
 ST.qcats = (ST.qcats || []).filter(c => QCATS[c]); if (!ST.qcats.length) ST.qcats = Object.keys(QCATS);
 ST.fcats = (ST.fcats || []).filter(c => FCATS[c]); if (!ST.fcats.length) ST.fcats = Object.keys(FCATS);
 ST.bcats = (ST.bcats || []).filter(c => QCATS[c] || c === "rebus" || c === "forbid").slice(0, 6);
-if (ST.game === "quiz") ST.game = "board";   // سؤال وجواب became لوحة التحدي
+if (ST.bcats.join() === "general,islamic,movies,series,sports,rebus") ST.bcats = [...defaults.bcats];   // the first default, never changed
+ST.game = "board";   // the other games are categories of لوحة التحدي now
 if ((ST.game === "board" && !QUIZ.length) || (ST.game === "forbid" && !FORBID.length)) ST.game = "rebus";
 ST.teams.forEach(t => { const i = OLD_COLORS.indexOf(t.color); if (i >= 0) t.color = COLORS[i]; });
 // the first default teams (الصقور / النخيل), never renamed: switch them to the new default, blue and red
@@ -1408,7 +1421,7 @@ function renderTouch(){
   else if (G.phase === "end") B = [["البداية","Escape","pri"]];
   else B = [[G.phase === "turn" ? "ابدأ" : "التالي","Space","pri"],["النتائج","KeyT",""],["القائمة","Escape",""]];
   tb.style.gridTemplateColumns = `repeat(${B.length},1fr)`;
-  if ((play && !FG() && !(IB() && G.puzzle.w)) || (IB() && G.phase === "reveal" && G.winner == null)) tb.appendChild(el("div","tip","مين جاوب صح؟ اضغطوا على اسم الفريق فوق"));
+  if (play && !FG() && !(IB() && G.puzzle.w)) tb.appendChild(el("div","tip","مين جاوب صح؟ اضغطوا على اسم الفريق فوق"));
   B.forEach(([t, c, cls]) => { const b = el("button", cls, t); b.onclick = () => handleKey(c, false); tb.appendChild(b); });
 }
 
@@ -1421,7 +1434,7 @@ function renderScores(){
     const s = el("div","score" + (i === (G.give != null ? G.give : G.turn) && G.phase !== "end" && !BUZZ() ? " active" : ""));
     s.style.setProperty("--tc", t.color);
     s.innerHTML = `<span class="nm">${esc(t.name)}</span><span class="pt">${G.scores[i]}</span><span class="key">${i+1}</span>`;
-    s.onclick = () => { if (IB() && ["grid","ready"].includes(G.phase)) return toggleOverlay("board"); if ((NARROW() || SIDEWAYS()) && !FG() && !G.preview) handleKey("Digit" + (i+1)); };   // phone: tap the team that answered right
+    s.onclick = () => { if (IB()) return bTap(i); if ((NARROW() || SIDEWAYS()) && !FG() && !G.preview) handleKey("Digit" + (i+1)); };   // tap or click the team that answered right
     box.appendChild(s);
   });
 }
@@ -1441,8 +1454,11 @@ function quizEl(pz, rev){
     const tf = pz.type === "tf", opts = tf ? ["صح","خطأ"] : (G.choices || pz.choices), right = tf ? pz.a : pz.choices[0];
     const g = el("div","choices" + (tf ? " tf" : "")), L = ["أ","ب","ج","د"];
     opts.forEach((o, i) => {
-      const cls = rev ? (o === right ? " right" : " dim") : ((G.cut || []).includes(o) ? " cut" : "");
-      g.appendChild(el("div","choice" + cls, (tf ? "" : `<b>${L[i]}</b>`) + `<span>${esc(o)}</span>`));
+      const bad = (G.bad || []).includes(o);
+      const cls = rev ? (o === right ? " right" : bad ? " dim miss" : " dim") : bad ? " cut miss" : (G.cut || []).includes(o) ? " cut" : "";
+      const c = el("div","choice" + cls, (tf ? "" : `<b>${L[i]}</b>`) + `<span>${esc(o)}</span>`);
+      if (IB() && !rev && !cls){ c.classList.add("tapq"); c.onclick = () => bChoose(o, o === right); }
+      g.appendChild(c);
     });
     w.appendChild(g);
   }
@@ -1509,7 +1525,7 @@ function render(){
     confetti();
   }
   justShown = -1;
-  bHelpRow();
+  bHelpRow(); bActs();
   updateTimer();
   renderTouch();
   fitPics();
@@ -1631,12 +1647,12 @@ window.addEventListener("popstate", e => {
 });
 function helpBox(){
   const b = el("div","ov-box");
-  const K = [["مسافة","ابدأ / الصورة أو المعلومة التالية / الدور التالي"],["1 – 6","جواب صح للفريق (يكشف الجواب)"],["Shift + رقم","خصم 5 نقاط (تصحيح)، و50 في لوحة التحدي"],
-    ["رقم بعد الكشف","النقاط للفريق إذا ما أحد أخذها، وإلا +5 تصحيح"],["H","تلميح (ما ينقص النقاط): حروف الجواب، أو حذف خيارين، أو معلومة زيادة"],["S","سرقة: فرصة للفريق الثاني (في اللعب بالدور)"],["R / Enter","كشف الجواب"],
-    ["X","تخطي (يرجع للمكتبة ويطلع غيره)"],["→ / N","الدور التالي"],["P","إيقاف مؤقت"],["T","لوحة النتائج"],["O","فتح شاشة المقدّم"],["M","كتم الصوت"],["F","ملء الشاشة"],["Esc","الإعدادات"],["1 / 2 / 3","في البداية: ألغاز الصور / لوحة التحدي / الكلمة الممنوعة"],["الأسهم · Enter","في لوحة التحدي: اختيار المربع"],["A","في لوحة التحدي: وسائل المساعدة"],["E","في لوحة التحدي: إنهاء اللعبة"],["مسافة · B · X","في الكلمة الممنوعة: صح (+10) · قال كلمة ممنوعة (−5) · تخطي"],["Enter / Esc","في الإعدادات: التالي / رجوع"]];
-  const how = [["مين جاوب صح؟","اضغطوا على اسم الفريق فوق وياخذ النقاط: سهل 10 · متوسط 20 · صعب 30، وفي لوحة التحدي 300 · 600 · 900."],["لوحة التحدي","كل فريق يختار مربع بدوره. لو غلط، الباقين لهم فرصة سرقة. «مساعدة» تفتح وسائل المساعدة، وكل وسيلة مرة وحدة باللعبة."],["ألغاز الصور","كل صورة كلمة. اجمعوا الكلمات وطلّعوا الجواب."],
-    ["تلميح","يساعدكم، وما ينقص النقاط."],["كشف","يطلّع الجواب."],["تخطي","يبدّله بغيره."],["بالدور","كل فريق ياخذ دوره، ولو خلص الوقت تروح فرصة سرقة للباقين."],["أسرع جواب","أول فريق يجاوب صح ياخذ النقاط."],
-    ["الكلمة الممنوعة",`واحد يوصف الكلمة لفريقه بدون ما يقول الكلمات الممنوعة. صح +${FPTS} · ممنوعة −${FMINUS} · تخطي بلا نقاط.`]];
+  const K = [["مسافة","ابدأ / الصورة أو المعلومة التالية / الدور التالي"],["1 – 6","جواب صح للفريق (يكشف الجواب)"],["Shift + رقم","خصم 50 نقطة (تصحيح)"],
+    ["رقم بعد الكشف","النقاط للفريق إذا ما أحد أخذها، وإلا +50 تصحيح"],["H","تلميح (ما ينقص النقاط): حروف الجواب، أو حذف خيارين، أو معلومة زيادة"],["S","سرقة: فرصة للفريق الثاني (في اللعب بالدور)"],["R / Enter","كشف الجواب، وبعده تختارون مين جاوب صح"],
+    ["X","تخطي (يرجع للمكتبة ويطلع غيره)"],["→ / N","الدور التالي"],["P","إيقاف مؤقت"],["T","لوحة النتائج"],["O","فتح شاشة المقدّم"],["M","كتم الصوت"],["F","ملء الشاشة"],["Esc","الإعدادات"],["الماوس","اضغطوا المربع، الجواب، أو اسم الفريق اللي جاوب صح"],["الأسهم · Enter","اختيار المربع"],["A","وسائل المساعدة"],["E","إنهاء اللعبة"],["مسافة · B","في الكلمة الممنوعة: صح · ما عرفوها"],["Enter / Esc","في الإعدادات: التالي / رجوع"]];
+  const how = [["مين جاوب صح؟","اضغطوا على اسم الفريق وياخذ النقاط: سهل 300 · متوسط 600 · صعب 900. وفي أسئلة الخيارات اضغطوا الجواب نفسه."],["لوحة التحدي","كل فريق يختار مربع بدوره. لو غلط، الباقين لهم فرصة سرقة. «مساعدة» تفتح وسائل المساعدة، وكل وسيلة مرة وحدة باللعبة."],["ألغاز الصور","كل صورة كلمة. اجمعوا الكلمات وطلّعوا الجواب."],
+    ["تلميح","يساعدكم، وما ينقص النقاط."],["كشف","يطلّع الجواب."],
+    ["الكلمة الممنوعة",`واحد يوصف الكلمة لفريقه بدون ما يقول الكلمات الممنوعة، معه ${BWORD} ثانية.`]];
   b.innerHTML = `<div class="k-key"><h2>الاختصارات</h2><div class="keys">${K.map(k => `<kbd>${k[0]}</kbd><span>${k[1]}</span>`).join("")}</div></div>
     <div class="k-tap how"><h2>طريقة اللعب</h2>${how.map(k => `<p><b>${k[0]}:</b> ${k[1]}</p>`).join("")}</div>`;
   return b;
@@ -1646,7 +1662,9 @@ function toggleOverlay(kind){
   if (!o.classList.contains("hidden") && o.dataset.kind === kind){ overlay(null); return; }
   o.dataset.kind = kind;
   if (kind === "help") overlay(helpBox());
-  if (kind === "board" && G){ const b = el("div","ov-box"); b.appendChild(boardEl(false)); overlay(b); }
+  if (kind === "board" && G){ const b = el("div","ov-box"); b.appendChild(boardEl(false));
+    if (IB() && G.phase === "grid"){ const x = el("button","k-key mbtn","إنهاء اللعبة"); x.onclick = bFinish; b.appendChild(x); }
+    overlay(b); }
   if (kind === "helpers" && IB()) overlay(helpPick());
 }
 function fullscreen(){ if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen(); }
@@ -1725,11 +1743,8 @@ function setupBack(){
   if (SSTEP > 0) goStep(SSTEP - 1);
 }
 function renderHome(){
-  $("#cntRebus").textContent = `${PUZZLES.length} لغز · ${Object.keys(CATS).length} فئات`;
-  $("#cntBoard").textContent = `${QUIZ.length} سؤال · ${Object.keys(BCATS).length} فئة`;
+  $("#cntBoard").textContent = `${Object.keys(BCATS).length} فئة · ${QUIZ.length} سؤال · ${PUZZLES.length} لغز صور · ${FORBID.length} كلمة ممنوعة`;
   $("#pickBoard").disabled = !QUIZ.length;
-  $("#cntForbid").textContent = FORBID.length ? `${FORBID.length} كلمة · ${Object.keys(FCATS).length} فئات` : "ما فيه كلمات";
-  $("#pickForbid").disabled = !FORBID.length;
   const s = load(LS.game, null), ok = !!(s && s.phase && s.phase !== "end" && s.teams), rb = $("#resumeBtn");
   rb.classList.toggle("hidden", !ok);
   if (ok) rb.innerHTML = `<span class="pl">▶</span><div><b>كمّلوا اللعبة السابقة</b> · ${GAME_NAME(s.game || "rebus")}` +
@@ -1874,9 +1889,7 @@ function renderSetup(){
 function initSetup(){
   $("#addTeam").onclick = () => { ST.teams.push({ name:"فريق " + (ST.teams.length + 1), color:COLORS[ST.teams.length % COLORS.length] }); saveSettings(); renderSetup();
     const ins = document.querySelectorAll("#teamList input"); const last = ins[ins.length - 1]; if (last){ last.focus(); last.select(); } };
-  $("#pickRebus").onclick = () => { ST.game = "rebus"; saveSettings(); goStep(1); };
   $("#pickBoard").onclick = () => { ST.game = "board";  saveSettings(); goStep(1); };
-  $("#pickForbid").onclick = () => { ST.game = "forbid"; saveSettings(); goStep(1); };
   $("#nextBtn").onclick = setupNext;
   $("#backBtn").onclick = setupBack;
   $("#homeIco").onclick = () => { $("#homeIco").blur(); toSetup(); };
@@ -1918,9 +1931,7 @@ function setupKey(e){
     if (a && a !== document.body && a.tagName === "BUTTON" && a.id !== "nextBtn") return;   // Enter on a focused button clicks it
     e.preventDefault(); return setupNext();
   }
-  if (SSTEP === 0 && (code === "Digit1" || code === "Numpad1")) return $("#pickRebus").click();
-  if (SSTEP === 0 && (code === "Digit2" || code === "Numpad2") && QUIZ.length) return $("#pickBoard").click();
-  if (SSTEP === 0 && (code === "Digit3" || code === "Numpad3") && FORBID.length) return $("#pickForbid").click();
+  if (SSTEP === 0 && (code === "Enter" || code === "NumpadEnter") && (document.activeElement === document.body || !document.activeElement)) return $("#pickBoard").click();
 }
 
 /* ================= لوحة التحدي: 6 categories, squares worth 300 / 600 / 900, three helpers per team =================
@@ -1928,7 +1939,7 @@ function setupKey(e){
    Questions, hints, timer and the reveal are the same code as the other games. */
 const IB = () => !!(G && G.game === "board");
 const BPTS = {1:300, 2:600, 3:900}, BADJ = 50, BWORD = 30, BSEARCH = 30, BMAX = 4;   // BWORD: seconds for a forbidden-word square
-const BCATS = {...QCATS, rebus:"ألغاز الصور", forbid:"الكلمة الممنوعة"};
+const BCATS = {rebus:"ألغاز الصور", forbid:"الكلمة الممنوعة", ...QCATS};
 const bList = c => c === "rebus" ? PUZZLES : c === "forbid" ? FORBID : QUIZ.filter(q => q.cat === c);
 const HELPS = {
   skip:["سكب","يبدّل السؤال بغيره من نفس الفئة."],
@@ -1956,7 +1967,7 @@ function newBoard(){
         hp: ST.teams.map(t => Object.fromEntries(teamHelps(t).map(k => [k, 1]))), puzzle:null, shown:0, revealed:[], tLeft:0, tTotal:0, paused:false };
   bClear(); show("game"); render(); persist();
 }
-function bClear(){ Object.assign(G, { puzzle:null, winner:null, pending:null, lh:0, cut:[], revealed:[], sel:null, hu:null, dbl:false, give:null, locked:false, solo:false, fine:0, paused:false }); }
+function bClear(){ Object.assign(G, { puzzle:null, winner:null, pending:null, lh:0, cut:[], revealed:[], sel:null, hu:null, dbl:false, give:null, locked:false, solo:false, fine:0, bad:[], miss:false, paused:false }); }
 function bDraw(cat, level){
   const all = bList(cat).filter(q => !G.seen.includes(q.id)), at = l => all.filter(q => q.level === l);
   let p = at(level).filter(q => !used.has(q.id));
@@ -1977,7 +1988,7 @@ function bPick(c, r){
 }
 function bAsk(level){   // show a new question of this category; the points stay those of the square
   const pz = bDraw(G.grid[G.sel[0]].cat, level);
-  Object.assign(G, { phase:"play", puzzle:pz, shown:1, revealed:[], lh:0, cut:[], choices:null, paused:false }, pz.w ? {} : prep(pz));
+  Object.assign(G, { phase:"play", puzzle:pz, shown:1, revealed:[], lh:0, cut:[], bad:[], miss:false, choices:null, paused:false }, pz.w ? {} : prep(pz));
   justShown = 0; setTimer(pz.w ? BWORD : ST.time); SND.pic(); scheduleAuto(); render(); persist();
 }
 function bNext(){
@@ -1988,6 +1999,25 @@ function bNext(){
   G.phase = bLeft(G) ? "grid" : "end";
   if (G.phase === "end"){ save(LS.game, null); SND.win(); render(); return; }
   render(); persist();
+}
+// a team's name was tapped or clicked: it answered right. After the answer the points can still move to another team.
+function bTap(i){
+  if (["grid","ready"].includes(G.phase)) return toggleOverlay("board");
+  if (G.phase !== "reveal" || G.winner == null) return ["play","steal","reveal"].includes(G.phase) ? award(i) : null;
+  if (i === G.winner) return;
+  G.scores[G.winner] -= value(G.winner);
+  if (G.fine && i === G.give){ G.scores[i] += G.fine; G.fine = 0; }
+  G.winner = i; G.scores[i] += value(i); SND.win(); flash(i); render(); persist();
+}
+// an option was tapped or clicked: that is the answer of the team whose turn it is
+function bChoose(o, right){
+  if (!["play","steal"].includes(G.phase) || G.paused) return;
+  const st = G.phase === "steal", who = !st ? (G.give != null ? G.give : G.turn) : G.teams.length === 2 ? 1 - G.turn : null;
+  if (right) return who != null ? award(who) : reveal();                        // three or four teams in a steal: the game asks who it was
+  SND.no(); G.bad = [...(G.bad || []), o];
+  if (!st && G.puzzle.type !== "tf" && ST.steal > 0 && canSteal()) return toSteal();
+  if (st && G.teams.length > 2 && G.choices.filter(c => !G.bad.includes(c) && !G.cut.includes(c)).length > 1) return render();
+  G.miss = true; reveal();
 }
 function bFinish(){
   if (G.phase !== "grid" || !confirm("تنهون اللعبة الحين وتطلع النتيجة؟")) return;
@@ -2074,7 +2104,8 @@ function renderBoard(){   // the grid, and the forbidden-word squares; every oth
   else if (G.phase === "ready"){
     st.appendChild(el("div","turn-card", `<div class="small">الكلمة الممنوعة</div><div class="who" style="color:${team.color}">${esc(team.name)}</div><div class="sadu"></div>
       <div class="press">واحد منكم يشوف الشاشة ويوصف الكلمة، والباقين يعطون ظهرهم للشاشة.<br>معكم ${BWORD} ثانية، وما يقول الكلمات الممنوعة.</div>
-      <div class="frule">${KT("اضغط <kbd>مسافة</kbd> إذا جاهزين", "اضغطوا «ابدأ» إذا جاهزين")}</div>`));
+      <div class="frule">${KT(`<button class="mbtn pri">ابدأ</button>`, "اضغطوا «ابدأ» إذا جاهزين")}</div>`));
+    st.querySelector(".mbtn").onclick = () => handleKey("Space", false);
   } else {
     const c = el("div","fcard");
     c.appendChild(el("div","fw" + (pz.w.length > 9 ? " long" : ""), esc(pz.w)));
@@ -2083,13 +2114,24 @@ function renderBoard(){   // the grid, and the forbidden-word squares; every oth
     if (G.phase === "reveal") st.appendChild(bResult());
     if (G.paused) st.appendChild(el("div","paused","موقف مؤقتاً"));
   }
-  justShown = -1; bHelpRow(); updateTimer(); renderTouch(); broadcast();
+  justShown = -1; bHelpRow(); bActs(); updateTimer(); renderTouch(); broadcast();
 }
-function bResult(){   // the line under a revealed answer
-  const w = G.winner, i = w != null ? w : G.fine ? G.give : null;
-  const e = el("div","won", w != null ? `<b>${esc(G.teams[w].name)}</b> <bdi dir="ltr">+${value(w)}</bdi>` : G.fine ? `<b>${esc(G.teams[G.give].name)}</b> <bdi dir="ltr">−${G.fine}</bdi>` : "ما أحد أخذ النقاط");
+const bAskWho = () => G.phase === "reveal" && G.winner == null && !G.miss;
+function bResult(){   // under a revealed answer: who got the points, or the question who answered right
+  const w = G.winner, i = w != null ? w : G.fine ? G.give : null, ask = bAskWho();
+  const fine = G.fine ? `<b>${esc(G.teams[G.give].name)}</b> <bdi dir="ltr">−${G.fine}</bdi>` : "";
+  const e = el("div","won" + (ask ? " ask" : ""), w != null ? `<b>${esc(G.teams[w].name)}</b> <bdi dir="ltr">+${value(w)}</bdi>` : fine || (ask ? "" : "ما أحد أخذ النقاط"));
   if (i != null) e.style.setProperty("--tc", G.teams[i].color);
+  if (ask){
+    e.appendChild(el("span","aq","مين جاوب صح؟"));
+    G.teams.forEach((t, k) => { const b = el("button","at", esc(t.name)); b.style.setProperty("--tc", t.color); b.onclick = () => bTap(k); e.appendChild(b); });
+  }
+  const n = el("button","k-key mbtn" + (ask ? "" : " pri"), ask ? "ولا أحد" : "التالي"); n.onclick = bNext; e.appendChild(n);   // a phone has this one in its bar
   return e;
+}
+function bActs(){   // TV and PC: the phone's buttons for the mouse, beside the timer
+  const h = $("#acts"); h.innerHTML = ""; if (!IB() || G.preview || !["play","steal"].includes(G.phase)) return;
+  boardTouch().filter(x => x[1] !== "KeyA").forEach(([t, c, cls]) => { const b = el("button", cls, t); b.tabIndex = -1; b.onclick = () => handleKey(c, false); h.appendChild(b); });
 }
 function boardTouch(){
   const help = anyHelp(G) ? [["مساعدة","KeyA",""]] : [], pz = G.puzzle;
@@ -2097,7 +2139,7 @@ function boardTouch(){
     case "grid": return [["النتائج","KeyT",""],["إنهاء اللعبة","KeyE",""],["القائمة","Escape",""]];
     case "ready": return [["ابدأ","Space","pri"],["القائمة","Escape",""]];
     case "end": return [["البداية","Escape","pri"]];
-    case "reveal": return [["التالي","Space","pri"],["النتائج","KeyT",""]];
+    case "reveal": return [[bAskWho() ? "ولا أحد" : "التالي","Space", bAskWho() ? "" : "pri"],["النتائج","KeyT",""]];
   }
   if (pz.w) return [["صح ✓","Space","ok"],["ما عرفوها ✕","KeyB","no"], ...help];
   return [...(pz.parts && G.shown < pz.parts.length ? [["الصورة التالية","Space",""]] : pz.type === "tf" ? [] : [["تلميح","KeyH",""]]),
@@ -2132,7 +2174,7 @@ function boardKey(code, shift){
       if (!play || G.paused) return;
       if (word) return code === "Space" || code.includes("Enter") ? award(G.turn) : null;
       return code === "Space" ? nextPic() : code.includes("Enter") ? reveal() : null;
-    case "KeyB": return word && play ? (SND.no(), reveal()) : null;
+    case "KeyB": return word && play ? (SND.no(), G.miss = true, reveal()) : null;
     case "KeyH": return word ? null : hint();
     case "KeyS": return ST.steal > 0 ? toSteal() : null;
     case "KeyR": return play ? reveal() : null;
@@ -2178,8 +2220,7 @@ function renderSetupBoard(){
   });
 
   const sr = $("#sumRows"); sr.innerHTML = "";
-  [["اللعبة", GAME_NAME(), 0],
-   ["الفرق", ST.teams.map(t => `<span style="color:${t.color};font-weight:600">${esc(t.name)}</span>`).join(" · "), 1],
+  [["الفرق", ST.teams.map(t => `<span style="color:${t.color};font-weight:600">${esc(t.name)}</span>`).join(" · "), 1],
    ["المساعدة", ST.teams.map(t => `<span style="color:${t.color}">${esc(t.name)}</span> <small>${teamHelps(t).map(k => HELPS[k][0]).join("، ") || "بدون"}</small>`).join("<br>"), 1],
    ["الفئات", cur.map(c => esc(BCATS[c])).join("، "), 2],
    ["اللوحة", `${n} مربع <small>(${per} لكل فريق: سهل 300 · متوسط 600 · صعب 900)</small>`, 2]].forEach(([k, v, st]) => {
@@ -2190,7 +2231,7 @@ function renderSetupBoard(){
   $("#rowAuto").classList.remove("hidden");
   $("#levelFine").innerHTML = "كل فريق يختار مربع بدوره. لو غلط أو خلص الوقت، الباقين لهم فرصة سرقة." +
     "<br>وسيلة مساعدة وحدة لكل سؤال، وكل وسيلة مرة وحدة باللعبة. التلميح ما ينقص النقاط." +
-    `<br>تعديل النقاط بعد السؤال: ${KT("رقم الفريق +50، ومع Shift −50", "من «النتائج»")}.` +
+    `<br>تعديل النقاط: اضغطوا اسم الفريق وأنتم على اللوحة (+50 أو −50).` +
     "<br>«المقدّم يلعب معنا» يخفي الجواب عن شاشة المقدّم لين الكشف.";
   const nb = $("#nextBtn"), pi = $("#poolInfo");
   if (SSTEP === 1){
