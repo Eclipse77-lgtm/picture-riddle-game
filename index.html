@@ -4,36 +4,46 @@
 <meta charset="utf-8">
 <title>وش نلعب الليلة؟</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#15110e">
+<meta name="theme-color" content="#1e1a3a">
+<script>/* light or dark: the last choice, otherwise what the phone or PC uses. Set before anything is drawn. */
+document.documentElement.dataset.theme = (() => { try { const t = JSON.parse(localStorage.getItem("rebus.theme")); if (t === "light" || t === "dark") return t; } catch {} return matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; })();
+</script>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 /* =====================================================================
-   Look: warm night, Sadu weave accents (red / wool / saffron on charcoal)
+   Look: colourful, light and dark (data-theme on <html>, button #themeIco)
+   pri = buttons, gold = marks and points, each board column has its own colour (BCOL, --c)
    ===================================================================== */
 :root{
-  --bg:#15110e; --bg2:#1b1612; --panel:#211b16; --panel2:#2a231d; --line:#3a3129; --line2:#4b4036;
-  --ink:#f5eee2; --dim:#ab9c8c; --faint:#6e6258;
-  --red:#c8392e; --red2:#962a22; --gold:#e3a63d; --green:#3c9f6b; --danger:#d64a3f;
-  --card:#f8f2e7; --card2:#efe6d6;
+  color-scheme:dark;
+  --bg:#1e1a3a; --bg2:#262149; --panel:#2e2857; --panel2:#3b346d; --line:#443c7b; --line2:#6459a3;
+  --ink:#f5f3ff; --dim:#c0b9e2; --faint:#9c94c6;
+  --pri:#8f78ff; --on:#140e30; --gold:#ffc93c; --ongold:#231a00;
+  --red:#d6334a; --red2:#5b3fd6; --green:#1a8453; --greentxt:#57d79b; --danger:#ff7587;
+  --card:#ffffff; --card2:#efecfb; --cardink:#1d1838; --cardline:#cfc8ee;
+  --shadow:rgba(8,5,30,.42); --tmix:62%; --cmix:58%; --cto:#fff;
   --radius:18px;
-  --sadu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='20'%3E%3Crect width='32' height='20' fill='%23b5302a'/%3E%3Cpath d='M0 0h32v2.2H0zM0 17.8h32V20H0z' fill='%2317120e'/%3E%3Cpath d='M0 2.2h32v1H0zM0 16.8h32v1H0z' fill='%23efe4d2'/%3E%3Cpath d='M16 4.6l7 5.4-7 5.4-7-5.4zM0 4.6l7 5.4-7 5.4zM32 4.6l-7 5.4 7 5.4z' fill='%2317120e'/%3E%3Cpath d='M16 7.4l3.4 2.6-3.4 2.6-3.4-2.6zM0 7.4l3.4 2.6L0 12.6zM32 7.4l-3.4 2.6 3.4 2.6z' fill='%23efe4d2'/%3E%3Cpath d='M16 9l1.3 1-1.3 1-1.3-1zM0 9l1.3 1L0 11zM32 9l-1.3 1 1.3 1z' fill='%23b5302a'/%3E%3Cpath d='M8 4.4l1.6 1.4H6.4zM24 4.4l1.6 1.4h-3.2zM8 15.6l1.6-1.4H6.4zM24 15.6l1.6-1.4h-3.2z' fill='%23e3a63d'/%3E%3C/svg%3E");
   font-size: clamp(14px, min(1.05vw, 1.87vh), 26px);
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#f5f4fb; --bg2:#ffffff; --panel:#ffffff; --panel2:#e9e6f7; --line:#dcd8ee; --line2:#b9b1da;
+  --ink:#1d1838; --dim:#544e76; --faint:#6e6891;
+  --pri:#5b3fd6; --on:#ffffff; --gold:#5b3fd6; --ongold:#ffffff;
+  --green:#16804f; --greentxt:#13744a; --danger:#c42a42;
+  --shadow:rgba(50,38,110,.16); --tmix:56%; --cmix:84%; --cto:#000;
 }
 @media (min-width: 1201px) and (min-height: 501px) and (max-height: 748px){ :root{font-size:max(11px, 1.87vh)} }
 @font-face{font-family:"Readex Pro";src:url("fonts/ReadexPro.ttf") format("truetype");font-weight:160 700;font-display:block}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
   font-family:"Readex Pro","Segoe UI","Tahoma","Arial",sans-serif;overflow:hidden}
-body{background:
-  radial-gradient(120% 70% at 50% -10%, rgba(227,166,61,.10) 0%, rgba(227,166,61,0) 55%),
-  radial-gradient(90% 60% at 50% 120%, rgba(200,57,46,.08) 0%, rgba(200,57,46,0) 60%), var(--bg)}
 button{font:inherit;cursor:pointer;color:inherit}
 .hidden{display:none!important}
 .emoji{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
-.sadu{height:22px;background:var(--sadu) repeat-x center/auto 100%;flex:none}
-.sadu.thin{height:16px}
+.sadu{height:36px;background:var(--bg2);border-bottom:1px solid var(--line);flex:none}   /* the strip at the top, with the small icons */
 
 /* ---------- screens ---------- */
 .screen{position:absolute;inset:0;display:flex;flex-direction:column}
@@ -53,7 +63,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:1.1rem}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.4rem 1.2rem}
 .box h2{margin:0 0 .85rem;font-size:.95rem;font-weight:600;color:var(--dim);letter-spacing:.02em;display:flex;align-items:center;gap:.6rem}
-.box h2::before{content:"";width:.55rem;height:.55rem;background:var(--red);transform:rotate(45deg);flex:none}
+.box h2::before{content:"";width:.55rem;height:.55rem;background:var(--pri);border-radius:50%;flex:none}
 .box h2 + * {}
 .team-row{display:flex;align-items:center;gap:.8rem;margin-bottom:.6rem}
 .team-row input{flex:1;min-width:0;font:inherit;font-size:1.3rem;font-weight:600;padding:.55rem .9rem;border-radius:10px;
@@ -68,13 +78,13 @@ button{font:inherit;cursor:pointer;color:inherit}
 .chip{border:1px solid var(--line);background:var(--bg2);color:var(--dim);border-radius:10px;
   padding:.55rem 1rem;font-size:1.15rem;display:flex;gap:.6rem;align-items:center;transition:background .15s,border-color .15s}
 .chip:hover{border-color:var(--line2);color:var(--ink)}
-.chip.on{background:rgba(227,166,61,.13);color:var(--ink);border-color:var(--gold);font-weight:600}
+.chip.on{background:color-mix(in srgb, var(--gold) 13%, var(--panel));color:var(--ink);border-color:var(--gold);font-weight:600}
 .chip small{font-size:.85em;color:var(--faint);font-weight:400;font-variant-numeric:tabular-nums}
 .chip.on small{color:var(--gold)}
 .seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
 .seg .chip{border:none;background:none;border-radius:8px;padding:.5rem 1.05rem}
-.seg .chip.on{background:var(--gold);color:#22180c}
-.seg .chip.on small{color:#5c4320}
+.seg .chip.on{background:var(--gold);color:var(--ongold)}
+.seg .chip.on small{color:var(--ongold)}
 .settings{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1.6rem;margin-top:1.1rem}
 .row{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:1.1rem;color:var(--ink)}
 .row label{color:var(--dim)}
@@ -92,17 +102,17 @@ button{font:inherit;cursor:pointer;color:inherit}
 .tog input{appearance:none;-webkit-appearance:none;width:2.6rem;height:1.45rem;border-radius:1rem;background:var(--bg2);border:1px solid var(--line2);position:relative;cursor:pointer;flex:none;margin:0}
 .tog input::after{content:"";position:absolute;top:2px;right:2px;width:1.05rem;height:1.05rem;border-radius:50%;background:var(--dim);transition:right .15s}
 .tog input:checked{background:var(--gold);border-color:var(--gold)}
-.tog input:checked::after{right:calc(100% - 1.05rem - 4px);background:#22180c}
-.big-btn{background:var(--red);color:#fff;border:none;border-radius:12px;padding:.95rem 2.8rem;font-size:1.6rem;font-weight:700;
-  box-shadow:0 10px 30px rgba(200,57,46,.28);display:inline-flex;align-items:center;gap:.9rem}
+.tog input:checked::after{right:calc(100% - 1.05rem - 4px);background:var(--ongold)}
+.big-btn{background:var(--pri);color:var(--on);border:none;border-radius:12px;padding:.95rem 2.8rem;font-size:1.6rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:.9rem}
 .big-btn::after{content:"";width:0;height:0;border-block:.42em solid transparent;border-inline-end:.62em solid currentColor}
-.big-btn:hover{background:#d4453a}
+.big-btn:hover,.hero:hover .hero-go{background:color-mix(in srgb, var(--pri) 88%, var(--ink))}
 .big-btn:disabled{opacity:.35;cursor:default;box-shadow:none}
 .btn{background:none;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:.65rem 1.2rem;font-size:1.05rem}
 .btn:hover{background:var(--panel2)}
 .btn kbd{font-size:.8em;margin-inline-start:.4rem}
 .btn.warn{border-color:transparent;color:var(--danger)}
-.btn.warn:hover{background:rgba(214,74,63,.1)}
+.btn.warn:hover{background:color-mix(in srgb, var(--danger) 12%, transparent)}
 .btn.add{border-style:dashed;color:var(--dim);margin-top:.3rem}
 .actions{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;padding-top:.2rem}
 .actions .spacer{flex:1}
@@ -114,11 +124,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 .step{flex:1;display:flex;flex-direction:column;min-height:0}
 .home{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6rem;padding:1rem 2rem}
 .home-title{margin:0;font-size:4.4rem;font-weight:700;text-align:center;line-height:1.2}
-.home-title span{color:var(--gold)}
+.home-title span{color:var(--pri)}
 .game-cards{display:flex;gap:2rem}
 .game-card{width:27rem;background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:1.4rem 1.4rem 1.7rem;
   display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;transition:transform .2s,border-color .2s,box-shadow .2s}
-.game-card:hover,.game-card:focus-visible{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.45);outline:none}
+.game-card:hover,.game-card:focus-visible{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 24px 60px var(--shadow);outline:none}
 .game-card:disabled{opacity:.4;transform:none;border-color:var(--line);cursor:default}
 .gc-art{width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;margin-bottom:.7rem;background:var(--bg2)}
 .gc-name{font-size:2.5rem;font-weight:700}
@@ -127,7 +137,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .resume-card{display:flex;align-items:center;gap:1.1rem;background:color-mix(in srgb, var(--gold) 9%, var(--panel));border:1px solid var(--gold);
   border-radius:14px;padding:.85rem 1.6rem;font-size:1.25rem;color:var(--ink);text-align:start}
 .resume-card:hover{background:color-mix(in srgb, var(--gold) 16%, var(--panel))}
-.resume-card .pl{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--gold);color:#22180c;display:flex;align-items:center;justify-content:center;font-size:1rem;flex:none}
+.resume-card .pl{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--gold);color:var(--ongold);display:flex;align-items:center;justify-content:center;font-size:1rem;flex:none}
 .resume-card b{color:var(--gold)}
 .resume-card .sc{color:var(--dim);font-size:1.05rem;margin-top:.15rem;font-variant-numeric:tabular-nums}
 .home-foot{display:flex;justify-content:center;gap:.5rem;padding:.6rem 0 1.3rem}
@@ -141,7 +151,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .dot{display:flex;align-items:center;gap:.6rem;color:var(--faint);font-size:1.15rem;background:none;border:none;padding:.3rem .4rem;cursor:default}
 .dot i{width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:1rem}
 .dot.on{color:var(--ink);font-weight:600}
-.dot.on i{background:var(--gold);border-color:var(--gold);color:#22180c}
+.dot.on i{background:var(--gold);border-color:var(--gold);color:var(--ongold)}
 .dot.done{color:var(--dim);cursor:pointer}
 .dot.done i{border-color:var(--gold);color:var(--gold)}
 .dot.done:hover{color:var(--ink)}
@@ -156,7 +166,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .sub-row .spacer{flex:1}
 .sub-title{font-size:1.2rem;color:var(--dim);font-weight:600;margin:.8rem 0 .1rem;display:flex;align-items:center;gap:.6rem}
 .sub-row .sub-title{margin:0}
-.sub-title::before{content:"";width:.55rem;height:.55rem;background:var(--red);transform:rotate(45deg);flex:none}
+.sub-title::before{content:"";width:.55rem;height:.55rem;background:var(--pri);border-radius:50%;flex:none}
 .hint-txt{color:var(--faint);font-size:1rem}
 .opt-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .opt,.tile{background:var(--panel);border:2px solid var(--line);border-radius:14px;text-align:start;display:flex;flex-direction:column;gap:.3rem;
@@ -166,7 +176,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .opt span{color:var(--dim);font-size:1.05rem;line-height:1.55}
 .opt:hover,.tile:hover{border-color:var(--line2)}
 .opt.on,.tile.on{border-color:var(--gold);background:color-mix(in srgb, var(--gold) 10%, var(--panel))}
-.opt.on::after,.tile.on::after{content:"✓";position:absolute;top:.6rem;left:.8rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--gold);color:#22180c;
+.opt.on::after,.tile.on::after{content:"✓";position:absolute;top:.6rem;left:.8rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--gold);color:var(--ongold);
   display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:700}
 .tile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
 .tile-grid.three{grid-template-columns:repeat(3,1fr)}
@@ -236,28 +246,28 @@ button{font:inherit;cursor:pointer;color:inherit}
 @keyframes pop{0%{opacity:0;transform:translateY(24px) scale(.94)}100%{opacity:1;transform:none}}
 .pic{width:var(--psize,26rem);height:var(--psize,26rem);border-radius:var(--radius);background:var(--card);
   display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
-  box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.05)}
+  box-shadow:0 22px 50px var(--shadow),0 0 0 1px rgba(255,255,255,.05)}
 .pic img{width:100%;height:100%;object-fit:cover}
 .pic .em{font-size:calc(var(--psize,26rem) * .5);line-height:1}
-.pic .cap{position:absolute;bottom:7%;left:0;right:0;text-align:center;color:#231a12;font-weight:700;font-size:calc(var(--psize,26rem) * .1)}
+.pic .cap{position:absolute;bottom:7%;left:0;right:0;text-align:center;color:var(--cardink);font-weight:700;font-size:calc(var(--psize,26rem) * .1)}
 .pic.has-cap .em{transform:translateY(-8%)}
-.pic .cap.pill{left:50%;right:auto;transform:translateX(-50%);bottom:6%;background:rgba(22,17,13,.82);color:#fff;
+.pic .cap.pill{left:50%;right:auto;transform:translateX(-50%);bottom:6%;background:rgba(20,14,48,.82);color:#fff;
   padding:.1em .6em;border-radius:.35em;white-space:nowrap;font-size:calc(var(--psize,26rem) * .085)}
 .pic.letter{background:var(--card)}
-.pic.letter::before{content:"";position:absolute;inset:7%;border:2px solid #e6d7bd;border-radius:calc(var(--radius) * .6)}
+.pic.letter::before{content:"";position:absolute;inset:7%;border:2px solid var(--cardline);border-radius:calc(var(--radius) * .6)}
 .pic.letter .lt{color:var(--red2);font-weight:700;font-size:calc(var(--psize,26rem) * .44);line-height:1;position:relative}
 .pic.letter .lt.long{font-size:calc(var(--psize,26rem) * .26)}
 .pic.desc{background:var(--card2)}
-.pic.desc::before{content:"";position:absolute;inset:6%;border:2px dashed #c9b99f;border-radius:calc(var(--radius) * .6)}
-.pic.desc .d{color:#3b2e22;font-weight:600;font-size:calc(var(--psize,26rem) * .095);text-align:center;padding:0 12%;line-height:1.4;position:relative}
+.pic.desc::before{content:"";position:absolute;inset:6%;border:2px dashed var(--cardline);border-radius:calc(var(--radius) * .6)}
+.pic.desc .d{color:var(--cardink);font-weight:600;font-size:calc(var(--psize,26rem) * .095);text-align:center;padding:0 12%;line-height:1.4;position:relative}
 .pic.desc .tag{position:absolute;top:9%;left:50%;transform:translateX(-50%);font-size:calc(var(--psize,26rem) * .055);
-  color:#8a7660;letter-spacing:.04em;font-weight:600}
+  color:#6d6691;letter-spacing:.04em;font-weight:600}
 .pic.flip > *{transform:rotate(180deg)}
 .pic-word{font-size:2.3rem;font-weight:700;color:var(--gold);min-height:3rem}
 .plus{font-size:3rem;color:var(--gold);opacity:.7;font-weight:300;margin-bottom:3.9rem}
 .slot{width:var(--psize,26rem);height:var(--psize,26rem);border-radius:var(--radius);background:var(--bg2);
-  border:2px dashed var(--line2);box-shadow:inset 0 6px 24px rgba(0,0,0,.35);
-  display:flex;align-items:center;justify-content:center;font-size:calc(var(--psize,26rem) * .32);font-weight:700;color:var(--line2);
+  border:2px dashed var(--line2);box-shadow:inset 0 6px 24px var(--shadow);
+  display:flex;align-items:center;justify-content:center;font-size:calc(var(--psize,26rem) * .32);font-weight:700;color:var(--faint);
   margin-bottom:3.9rem;font-variant-numeric:tabular-nums}
 
 .hintrow{display:flex;gap:1.8rem;justify-content:center;flex-wrap:wrap;direction:rtl}
@@ -267,7 +277,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .answer{font-size:5.2rem;font-weight:700;color:var(--ink);text-align:center;line-height:1.2;max-width:90%}
 .answer.long{font-size:3.8rem}
 .won{font-size:1.6rem;color:var(--dim);display:flex;align-items:center;gap:.7rem;margin-top:-.6rem}
-.won b{color:var(--tc);font-weight:700}
+.won b{color:color-mix(in srgb, var(--tc) var(--tmix), var(--ink));font-weight:700}
 .won .pts{background:color-mix(in srgb, var(--tc) 22%, transparent);color:var(--ink);border-radius:8px;padding:.05rem .65rem;font-weight:700}
 .note{font-size:1.8rem;color:var(--dim);text-align:center}
 .banner{font-size:2.2rem;font-weight:700;padding:.5rem 2rem;border-radius:10px;background:var(--red2);color:#fff;
@@ -294,7 +304,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .choices.tf{width:min(100%,62rem)}
 .choice{display:flex;align-items:center;gap:1.2rem;background:var(--panel);border:1px solid var(--line2);border-radius:16px;
   padding:1.1rem 1.6rem;font-size:2.7rem;font-weight:600;line-height:1.3;transition:opacity .3s,background .3s,border-color .3s}
-.choice b{width:3.4rem;height:3.4rem;border-radius:50%;background:var(--gold);color:#22180c;display:flex;align-items:center;justify-content:center;
+.choice b{width:3.4rem;height:3.4rem;border-radius:50%;background:var(--gold);color:var(--ongold);display:flex;align-items:center;justify-content:center;
   font-size:1.9rem;flex:none}
 .choices.tf .choice{justify-content:center;font-size:3.6rem;padding:1.5rem}
 .choice.right{background:color-mix(in srgb, var(--green) 32%, var(--panel));border-color:var(--green);box-shadow:0 0 0 3px var(--green)}
@@ -305,9 +315,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 .clues{display:flex;flex-direction:column;gap:1rem;width:min(100%,92rem)}
 .clue{display:flex;align-items:center;gap:1.3rem;background:var(--panel);border:1px solid var(--line2);border-radius:14px;
   padding:1rem 1.6rem;font-size:2.7rem;font-weight:600;min-height:5.6rem;line-height:1.35}
-.clue span{width:3rem;height:3rem;border-radius:50%;background:var(--gold);color:#22180c;display:flex;align-items:center;justify-content:center;
+.clue span{width:3rem;height:3rem;border-radius:50%;background:var(--gold);color:var(--ongold);display:flex;align-items:center;justify-content:center;
   font-size:1.6rem;flex:none;font-variant-numeric:tabular-nums}
-.clue.slot2{background:var(--bg2);border-style:dashed;box-shadow:inset 0 4px 16px rgba(0,0,0,.3)}
+.clue.slot2{background:var(--bg2);border-style:dashed;box-shadow:inset 0 4px 16px var(--shadow)}
 .clue.slot2 span{background:var(--line);color:var(--faint)}
 .clue.new{animation:pop .5s cubic-bezier(.2,.8,.25,1)}
 #library .lq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;cursor:pointer;transition:border-color .15s}
@@ -318,14 +328,14 @@ button{font:inherit;cursor:pointer;color:inherit}
 #library .lq .lm{color:var(--faint);font-size:.9rem;margin-top:.2rem}
 #library .switch{display:flex;gap:.6rem;margin:.6rem 0}
 #library .switch a{color:var(--dim);border:1px solid var(--line2);border-radius:10px;padding:.4rem 1rem;text-decoration:none}
-#library .switch a.on{background:var(--gold);color:#22180c;border-color:var(--gold);font-weight:700}
+#library .switch a.on{background:var(--gold);color:var(--ongold);border-color:var(--gold);font-weight:700}
 #host .qopts{font-size:1.2rem;margin:.3rem 0;line-height:1.7}
-#host .qopts .r{color:var(--green);font-weight:700}
+#host .qopts .r{color:var(--greentxt);font-weight:700}
 
 /* ---------- الكلمة الممنوعة ---------- */
-.fcard{width:min(92%,44rem);background:var(--card);color:#231a12;border-radius:26px;padding:1.8rem 2.4rem 2rem;text-align:center;
-  box-shadow:0 26px 60px rgba(0,0,0,.5);animation:pop .4s cubic-bezier(.2,.8,.25,1)}
-.fcard .fw{font-size:5rem;font-weight:700;line-height:1.2;color:var(--red2);padding-bottom:1rem;border-bottom:3px dashed #d9c7a8;margin-bottom:1rem}
+.fcard{width:min(92%,44rem);background:var(--card);color:var(--cardink);border-radius:26px;padding:1.8rem 2.4rem 2rem;text-align:center;
+  box-shadow:0 26px 60px var(--shadow);animation:pop .4s cubic-bezier(.2,.8,.25,1)}
+.fcard .fw{font-size:5rem;font-weight:700;line-height:1.2;color:var(--red2);padding-bottom:1rem;border-bottom:3px dashed var(--cardline);margin-bottom:1rem}
 .fcard .fw.long{font-size:3.9rem}
 .fcard .fno{display:flex;flex-direction:column;gap:.35rem}
 .fcard .fno span{font-size:2.3rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:.8rem}
@@ -336,7 +346,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .fcard.cover .fb2{font-size:1.5rem;color:var(--dim);margin-top:.8rem;line-height:1.6}
 .ftally{display:flex;gap:1rem;font-size:1.9rem;font-weight:700}
 .ftally span{padding:.3rem 1.3rem;border-radius:12px;background:var(--panel);border:1px solid var(--line2);font-variant-numeric:tabular-nums}
-.ftally .ok{color:var(--green)}
+.ftally .ok{color:var(--greentxt)}
 .ftally .no{color:var(--danger)}
 .ftally .skip{color:var(--dim)}
 .fdone{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;max-width:92%}
@@ -361,7 +371,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 #host .fbtns .ok{background:var(--green)}
 #host .fbtns .no{background:var(--red)}
 #host .fbtns .skip{background:var(--panel2);color:var(--ink);border:1px solid var(--line2)}
-#host .fbig{display:block;width:100%;padding:1.3rem;border:none;border-radius:12px;background:var(--red);color:#fff;font-size:1.6rem;font-weight:700;margin:.6rem 0}
+#host .fbig{display:block;width:100%;padding:1.3rem;border:none;border-radius:12px;background:var(--pri);color:var(--on);font-size:1.6rem;font-weight:700;margin:.6rem 0}
 #host .fdone{justify-content:flex-start;max-width:none;margin:.4rem 0}
 #host .fdone span{font-size:1.15rem}
 
@@ -373,7 +383,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .choice.miss{border-color:var(--danger)}
 .mbtn{border:1px solid var(--line2);border-radius:10px;background:var(--panel);color:var(--ink);padding:.5rem 1.5rem;font-size:1.3rem;font-weight:600;white-space:nowrap}
 .mbtn:hover{border-color:var(--gold)}
-.mbtn.pri,.acts .pri{background:var(--red);border-color:var(--red);color:#fff}
+.mbtn.pri,.acts .pri{background:var(--pri);border-color:var(--pri);color:var(--on)}
 .won .mbtn{margin-inline-start:1rem}
 .won.ask{flex-wrap:wrap;justify-content:center;gap:.6rem .8rem;margin-top:0}
 .aq{color:var(--ink);font-weight:600;font-size:1.1em}
@@ -390,19 +400,19 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hero .gc-art{margin:0}
 .hero-t{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
 .hero .gc-desc{font-size:1.5rem;min-height:0;color:var(--ink)}
-.hero-go{background:var(--red);color:#fff;border-radius:12px;padding:.8rem 2.2rem;font-size:1.6rem;font-weight:700}
+.hero-go{background:var(--pri);color:var(--on);border-radius:12px;padding:.8rem 2.2rem;font-size:1.6rem;font-weight:700}
 .bart .p{position:relative;overflow:hidden}
 .bart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gc-art.bart{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:.8fr 1fr 1fr;gap:5%;padding:7%}
-.bart b{background:var(--card);border-radius:14%/22%}
+.bart b{background:var(--c);border-radius:14%/22%}
 .bart i{background:var(--panel2);border:1px solid var(--line2);border-radius:14%/22%}
 .bart i.a{background:color-mix(in srgb, #3f7fe0 45%, var(--panel2))}
 .bart i.b{background:color-mix(in srgb, #d8463c 45%, var(--panel2))}
 #game.gridding .bottombar{display:none}
 .bgrid{flex:1 1 auto;align-self:stretch;min-height:0;display:grid;grid-auto-flow:column;grid-template-rows:minmax(0,1.15fr) repeat(var(--r),minmax(0,1fr));grid-auto-columns:minmax(0,1fr);gap:.8rem;padding-top:1.2rem}
-.bcat{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--card);color:var(--red2);border-radius:12px;font-size:1.9rem;font-weight:700;line-height:1.25;padding:.2rem .5rem;overflow:hidden}
-.bsq{display:flex;align-items:center;justify-content:center;gap:1.1rem;min-width:0;padding:0;border-radius:12px;border:1px solid var(--line2);background:var(--panel);font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s}
-.bsq b{font-size:2.5rem;font-weight:700}
+.bcat{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--c);color:#fff;border-radius:16px;font-size:1.9rem;font-weight:700;line-height:1.25;padding:.2rem .5rem;overflow:hidden}
+.bsq{display:flex;align-items:center;justify-content:center;gap:1.1rem;min-width:0;padding:0;border-radius:16px;border:1px solid color-mix(in srgb, var(--c) 48%, var(--panel));background:var(--panel);font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s}
+.bsq b{font-size:2.5rem;font-weight:700;color:color-mix(in srgb, var(--c) var(--cmix), var(--cto))}
 .bsq:hover:not(:disabled){background:var(--panel2);border-color:var(--gold)}
 .bsq.cur:not(.done){outline:3px solid var(--gold);outline-offset:1px}
 .bsq.done{background:none;border-style:dashed;border-color:var(--line);color:var(--faint);font-size:1.7rem;cursor:default}
@@ -413,8 +423,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .helps button:hover:not(:disabled){background:color-mix(in srgb, var(--tc) 38%, var(--panel))}
 .helps button:disabled{opacity:.4;cursor:default}
 .helps button.gone{text-decoration:line-through;opacity:.3}
-.toast{position:fixed;z-index:15;top:24%;left:50%;transform:translateX(-50%);max-width:92vw;width:max-content;background:var(--gold);color:#22180c;border-radius:14px;padding:.8rem 2rem;font-size:2rem;font-weight:700;text-align:center;
-  box-shadow:0 20px 60px rgba(0,0,0,.6);pointer-events:none}
+.toast{position:fixed;z-index:15;top:24%;left:50%;transform:translateX(-50%);max-width:92vw;width:max-content;background:var(--gold);color:var(--ongold);border-radius:14px;padding:.8rem 2rem;font-size:2rem;font-weight:700;text-align:center;
+  box-shadow:0 20px 60px var(--shadow);pointer-events:none}
 .hpick{display:flex;flex-direction:column;gap:.6rem}
 .hpick h2{margin-bottom:0}
 .hpt{font-size:1.4rem;font-weight:700;margin-top:.4rem}
@@ -445,11 +455,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 #host .hhelps button{min-height:44px;padding:.4rem 1rem;border-radius:9px;border:1px solid var(--gold);background:var(--panel)}
 
 /* ---------- overlays ---------- */
-.overlay{position:absolute;inset:0;background:rgba(12,9,7,.84);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:44px 0 1rem;z-index:10}
+.overlay{position:absolute;inset:0;background:color-mix(in srgb, var(--bg) 84%, transparent);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:44px 0 1rem;z-index:10}
 .overlay .ov-box{flex:0 1 auto;min-height:0;max-height:none}
-.ov-close{flex:none;min-width:12rem;min-height:44px;padding:.6rem 2rem;border-radius:12px;border:1px solid var(--line2);background:var(--red);color:#fff;font-size:1.2rem;font-weight:600}
+.ov-close{flex:none;min-width:12rem;min-height:44px;padding:.6rem 2rem;border-radius:12px;border:0;background:var(--pri);color:var(--on);font-size:1.2rem;font-weight:600}
 .ov-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:2rem 2.6rem;min-width:40rem;max-width:80vw;max-height:88vh;overflow:auto;
-  box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  box-shadow:0 30px 80px var(--shadow)}
 .ov-box h2{margin-top:0;font-size:2rem;font-weight:700}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:.65rem 1.6rem;font-size:1.25rem;align-items:center}
 kbd{display:inline-block;background:var(--bg2);border:1px solid var(--line2);border-bottom-width:3px;border-radius:7px;padding:.05rem .6rem;
@@ -467,9 +477,9 @@ kbd{display:inline-block;background:var(--bg2);border:1px solid var(--line2);bor
 .brow .nm{flex:1}
 .brow .sc{font-weight:700;font-variant-numeric:tabular-nums}
 .brow.win{background:color-mix(in srgb, var(--gold) 14%, var(--bg2));border-color:var(--gold);border-inline-start-color:var(--tc);font-size:2.8rem}
-.brow.win .rank{background:var(--gold);color:#22180c}
+.brow.win .rank{background:var(--gold);color:var(--ongold)}
 .board .note{font-size:1.3rem;margin-top:1rem}
-.paused{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(12,9,7,.7);
+.paused{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb, var(--bg) 7%, transparent);
   font-size:4rem;font-weight:700;color:var(--ink);letter-spacing:.02em;border-radius:12px}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .confetti i{position:absolute;top:-5vh;width:.9rem;height:.9rem;animation:fall linear forwards;transform:rotate(45deg)}
@@ -494,7 +504,7 @@ body.host{overflow:auto;font-size:18px}
 #host .hbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.9rem 0}
 #host .hbtns button{padding:.8rem .4rem;border-radius:10px;border:1px solid var(--line2);background:var(--panel);font-size:1.05rem}
 #host .hbtns button:hover{background:var(--panel2)}
-#host .hbtns button.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+#host .hbtns button.pri{background:var(--pri);border-color:var(--pri);color:var(--on);font-weight:700}
 #host .tscores{display:flex;flex-direction:column;gap:.5rem}
 #host .ts{display:flex;align-items:center;gap:.7rem;background:var(--panel);border:1px solid var(--line);border-inline-start:5px solid var(--tc);border-radius:10px;padding:.5rem .8rem;font-size:1.25rem}
 #host .ts .nm{flex:1;font-weight:600}
@@ -509,7 +519,7 @@ body.lib{overflow:auto}
 #library > .sadu{margin:0 -2rem 1.2rem}
 #library h1{margin:.2rem 0;font-weight:700}
 #library .lcat{margin:1.8rem 0 .7rem;font-size:1.4rem;font-weight:600;display:flex;align-items:center;gap:.6rem}
-#library .lcat::before{content:"";width:.55rem;height:.55rem;background:var(--red);transform:rotate(45deg)}
+#library .lcat::before{content:"";width:.55rem;height:.55rem;background:var(--pri);border-radius:50%}
 #library .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:.8rem}
 #library .lp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;transition:border-color .15s}
 #library .lp:hover{border-color:var(--gold)}
@@ -531,7 +541,7 @@ body.lib{overflow:auto}
 /* an unfolded phone (or a tablet) is a big phone: same layout with touch buttons, but everything larger */
 @media (pointer: coarse) and (max-width: 1200px) and (min-height: 501px) and (min-width: 601px){ :root{font-size:clamp(14px, min(2.6vw, 2.4vh), 22px)} }
 .off-status{color:var(--faint);font-size:.95rem;padding:.5rem 1rem;display:inline-flex;align-items:center}
-.off-status.ok{color:var(--green)}
+.off-status.ok{color:var(--greentxt)}
 @media (max-width: 760px), (pointer: coarse) and (max-width: 1200px) and (min-height: 501px){
   .home{justify-content:flex-start;gap:1.1rem;padding:1rem 1rem 0;overflow:auto}
   .home-title{font-size:2.4rem}
@@ -674,7 +684,7 @@ body.lib{overflow:auto}
   .keys{font-size:1rem}
   .touchbar{display:grid;gap:.45rem;padding-top:.6rem}
   .touchbar button{padding:.85rem .3rem;border-radius:12px;border:1px solid var(--line2);background:var(--panel);font-size:1.05rem;font-weight:600}
-  .touchbar .pri{background:var(--red);border-color:var(--red);color:#fff}
+  .touchbar .pri{background:var(--pri);border-color:var(--pri);color:var(--on)}
   .touchbar .ok{background:var(--green);border-color:var(--green);color:#fff}
   .touchbar .no{background:var(--red);border-color:var(--red);color:#fff}
   .touchbar .tip{grid-column:1 / -1;font-size:.85rem;color:var(--dim);text-align:center}
@@ -864,12 +874,12 @@ body.lib{overflow:auto}
   .keys-hint,#host .keyhelp{display:none}
 }
 /* Full-screen icon, web version only (class "web" is set below, never when opened from the folder).
-   It sits inside the woven strip at the top of every screen, so it never covers the game.
+   It sits inside the strip at the top of every screen, so it never covers the game.
    The strip is a little taller to give a finger-size target, and stays at the top on pages that scroll. */
 .fs-ico{display:none}
-.web .fs-ico{display:flex;align-items:center;justify-content:center;position:fixed;top:0;left:10px;width:52px;height:36px;z-index:20;padding:0;
-  border:none;background:var(--bg);color:var(--gold);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.web .fs-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.web .fs-ico,.fs-ico.theme-ico{display:flex;align-items:center;justify-content:center;position:fixed;top:0;left:10px;width:52px;height:36px;z-index:20;padding:0;
+  border:none;background:none;color:var(--dim);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.web .fs-ico svg,.theme-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .web .fs-ico .out{display:none}
 .web .fs-ico.on{color:var(--faint)}
 .web .fs-ico.on .in{display:none}
@@ -877,8 +887,22 @@ body.lib{overflow:auto}
 /* home icon beside it, on every screen except the first one (body.away is set by navSync) */
 .web .home-ico{left:62px;display:none}
 .web .away .home-ico{display:flex}
-.web .screen > .sadu,.web #host > .sadu,.web #library > .sadu{height:36px}
-.web #host > .sadu,.web #library > .sadu{position:sticky;top:0;z-index:5}
+/* light / dark, at the other end of the strip, also when opened from the folder */
+.fs-ico.theme-ico{left:auto;right:10px}
+.fs-ico:hover{color:var(--ink)}
+.theme-ico path{fill:currentColor;stroke:none}
+#host > .sadu,#library > .sadu{position:sticky;top:0;z-index:5}
+.turn-card .sadu,.board .sadu{height:4px!important;border:0;background:var(--gold)}
+.fcard.cover .sadu{border:0;background:var(--pri)}
+.lv i{border-radius:50%;transform:none}
+.resume-card{--tmix:50%}
+.turn-card .who{--tmix:85%}
+@media (min-width: 1201px){ .tile-grid.five .tile b{font-size:1.28rem} }
+.choice,.score,.game-card,.at,.mbtn,.big-btn,.hero-go,.touchbar button,.tile,.chip{border-radius:14px}
+.seg .chip{border-radius:9px}
+[data-theme=light] :is(.bsq:not(.done),.choice,.score,.touchbar button,.mbtn){box-shadow:0 1px 2px var(--shadow)}
+[data-theme=light] .choice.right{box-shadow:0 0 0 3px var(--green)}
+[data-theme=light] .fcard:not(.cover){border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -895,7 +919,7 @@ body.lib{overflow:auto}
       <h1 class="home-title">لوحة <span>التحدي</span></h1>
       <div class="game-cards">
         <button class="game-card hero" id="pickBoard">
-          <span class="gc-art bart"><b></b><b></b><b></b><b></b><i class="p"><img src="images/falcon.jpg" alt=""></i><i></i><i class="a"></i><i></i><i class="b"></i><i class="p"><img src="images/coffee.jpg" alt=""></i><i></i><i class="p"><img src="images/moon.jpg" alt=""></i></span>
+          <span class="gc-art bart"><b style="--c:#d2366c"></b><b style="--c:#b8590a"></b><b style="--c:#0d7f74"></b><b style="--c:#3570d2"></b><i class="p"><img src="images/falcon.jpg" alt=""></i><i></i><i class="a"></i><i></i><i class="b"></i><i class="p"><img src="images/coffee.jpg" alt=""></i><i></i><i class="p"><img src="images/moon.jpg" alt=""></i></span>
           <span class="hero-t">
             <span class="gc-desc">اختاروا 6 فئات، وكل فريق يختار مربعه: أسئلة، ألغاز صور، وكلمات ممنوعة.</span>
             <span class="gc-count" id="cntBoard"></span>
@@ -996,6 +1020,7 @@ body.lib{overflow:auto}
 
 <div id="overlay" class="overlay hidden"></div>
 <div id="toast" class="toast hidden" role="status"></div>
+<button class="fs-ico theme-ico" id="themeIco" type="button" tabindex="-1" aria-label="فاتح أو داكن" title="فاتح / داكن"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button>
 <button class="fs-ico home-ico" id="homeIco" type="button" tabindex="-1" aria-label="الشاشة الأولى" title="الشاشة الأولى (اللعبة تنحفظ)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5M10 20v-5.5h4V20"/></svg></button>
 <button class="fs-ico" id="fsIco" type="button" tabindex="-1" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
 
@@ -1017,6 +1042,8 @@ const FPTS = 10, FMINUS = 5;   // الكلمة الممنوعة: a right guess +
 const LEVELS = {1:"سهل", 2:"متوسط", 3:"صعب"};
 const POINTS = {1:10, 2:20, 3:30}, ADJ = 5;   // hints never change the points
 const COLORS = ["#d8463c","#3f7fe0","#2f9e6a","#e3a63d","#9b5bc9","#e8793a"];
+const TC = c => `color-mix(in srgb, ${c} var(--tmix), var(--ink))`;   // a team's colour as text, readable in light and dark
+const BCOL = ["#d2366c","#b8590a","#0d7f74","#3570d2","#7d49d8","#34873f"];   // the board's columns
 const OLD_COLORS = ["#e5484d","#3e9bff","#2ec27e","#f2c14e","#b56cf0","#ff8a3d"];   // colours saved by the first version
 const LS = { used:"rebus.used", settings:"rebus.settings", game:"rebus.game" };
 const MODE = location.search.includes("host") ? "host" : location.search.includes("library") ? "library" : "tv";
@@ -1491,7 +1518,7 @@ function render(){
     const c = el("div","turn-card");
     c.innerHTML = BUZZ() ? `<div class="small">${N} ${G.round} من ${G.totalRounds}</div><div class="who all">أسرع جواب</div>
       <div class="sadu"></div><div class="press">الكل يلعب، وأول فريق يجاوب صح ياخذ النقاط<br><br>${KT(`اضغط <kbd>مسافة</kbd> لعرض ${N}`, `اضغطوا «ابدأ» لعرض ${N}`)}</div>`
-      : `<div class="small">الدور على</div><div class="who" style="color:${team.color}">${esc(team.name)}</div>
+      : `<div class="small">الدور على</div><div class="who" style="color:${TC(team.color)}">${esc(team.name)}</div>
       <div class="sadu"></div><div class="press">${KT(`اضغط <kbd>مسافة</kbd> لعرض ${N}`, `اضغطوا «ابدأ» لعرض ${N}`)}</div>`;
     st.appendChild(c);
   } else if (G.phase === "play" || G.phase === "steal" || G.phase === "reveal"){
@@ -1544,7 +1571,7 @@ function renderForbid(){
   st.innerHTML = "";
   if (G.phase === "turn"){
     const c = el("div","turn-card");
-    c.innerHTML = `<div class="small">الدور على</div><div class="who" style="color:${team.color}">${esc(team.name)}</div><div class="sadu"></div>
+    c.innerHTML = `<div class="small">الدور على</div><div class="who" style="color:${TC(team.color)}">${esc(team.name)}</div><div class="sadu"></div>
       <div class="press">${tv ? "الواصف يقابل التلفزيون، وفريقه يعطي ظهره للشاشة."
                               : "الواصف ياخذ شاشة المقدّم (لابتوب أو جوال)، والبطاقات تطلع عنده."}<br>${KT(`اضغط <kbd>مسافة</kbd> لبدء الوقت`, `اضغطوا «ابدأ الدور» لبدء الوقت`)}</div>
       <div class="frule">صح +${FPTS} · كلمة ممنوعة −${FMINUS} · تخطي بلا نقاط · الدور ${ST.ftime} ثانية</div>`;
@@ -1558,7 +1585,7 @@ function renderForbid(){
       st.appendChild(c);
     } else {
       st.appendChild(el("div","fcard cover", `<div class="sadu"></div><div class="fb1">الكلمة ${d.length + 1}</div>
-        <div class="fb2">البطاقة على شاشة المقدّم عند <b style="color:${team.color}">${esc(team.name)}</b></div>`));
+        <div class="fb2">البطاقة على شاشة المقدّم عند <b style="color:${TC(team.color)}">${esc(team.name)}</b></div>`));
     }
     st.appendChild(el("div","ftally", `<span class="ok">✓ ${n("ok")}</span><span class="no">✕ ${n("no")}</span><span class="skip">↷ ${n("skip")}</span>`));
     if (d.length) st.appendChild(fDoneEl(d.slice(-8)));
@@ -1566,7 +1593,7 @@ function renderForbid(){
   } else if (G.phase === "reveal"){
     const d = G.done || [], w = el("div","fsum"), p = G.turnPts || 0;
     w.appendChild(el("div","t", G.fEmpty ? "خلصت الكلمات" : "خلص الوقت!"));
-    const tm = el("div","tm", esc(team.name)); tm.style.color = team.color; w.appendChild(tm);
+    const tm = el("div","tm", esc(team.name)); tm.style.color = TC(team.color); w.appendChild(tm);
     w.appendChild(el("div","pts", `${p > 0 ? "+" : ""}${p} ${Math.abs(p) >= 3 && Math.abs(p) <= 10 ? "نقاط" : "نقطة"} · ${CNT(d.filter(x => x.r === "ok").length, "كلمة وحدة صح", "كلمتين صح", "كلمات صح", "كلمة صح")}`));
     w.appendChild(d.length ? fDoneEl(d) : el("div","t","ما لعبتوا ولا كلمة"));
     w.appendChild(el("div","press", KT(`اضغط <kbd>مسافة</kbd> للدور التالي`, `اضغطوا «الدور التالي»`)));
@@ -1600,7 +1627,7 @@ function boardEl(final){
 function confetti(){
   const c = el("div","confetti");
   for (let i = 0; i < 90; i++){
-    const p = el("i"); p.style.left = Math.random()*100 + "vw"; p.style.background = [...COLORS, "#f3ebdd"][i % (COLORS.length + 1)];
+    const p = el("i"); p.style.left = Math.random()*100 + "vw"; p.style.background = [...COLORS, "#ffc93c"][i % (COLORS.length + 1)];
     p.style.animationDuration = (2.5 + Math.random()*2.5) + "s"; p.style.animationDelay = Math.random()*1.5 + "s"; c.appendChild(p);
   }
   $("#stage").appendChild(c);
@@ -1748,7 +1775,7 @@ function renderHome(){
   const s = load(LS.game, null), ok = !!(s && s.phase && s.phase !== "end" && s.teams), rb = $("#resumeBtn");
   rb.classList.toggle("hidden", !ok);
   if (ok) rb.innerHTML = `<span class="pl">▶</span><div><b>كمّلوا اللعبة السابقة</b> · ${GAME_NAME(s.game || "rebus")}` +
-    `<div class="sc">${s.teams.map((t, i) => `<span style="color:${t.color}">${esc(t.name)}</span> ${s.scores[i]}`).join(" · ")}` +
+    `<div class="sc">${s.teams.map((t, i) => `<span style="color:${TC(t.color)}">${esc(t.name)}</span> ${s.scores[i]}`).join(" · ")}` +
     ` · ${s.grid ? `باقي ${CNT(bLeft(s), "مربع واحد", "مربعين", "مربعات", "مربع")}` : `الجولة ${Math.min(s.round, s.totalRounds)} من ${s.totalRounds}`}</div></div>`;
 }
 function renderSetup(){
@@ -1826,7 +1853,7 @@ function renderSetup(){
   const catsTxt = allC ? `الكل <small>(${Object.keys(CX).length} فئات)</small>` : cur.map(c => esc(CX[c])).join("، ");
   const rows = [
     ["اللعبة", GAME_NAME(), 0],
-    ["الفرق", ST.teams.map(t => `<span style="color:${t.color};font-weight:600">${esc(t.name)}</span>`).join(" · "), 1],
+    ["الفرق", ST.teams.map(t => `<span style="color:${TC(t.color)};font-weight:600">${esc(t.name)}</span>`).join(" · "), 1],
     fb ? ["البطاقة", ST.fwhere === "tv" ? "على التلفزيون" : "على شاشة المقدّم <small>(لابتوب أو جوال)</small>", 1]
        : ["طريقة اللعب", buzz ? "أسرع جواب" : "بالدور" + (ST.steal > 0 ? ` <small>(مع سرقة ${ST.steal} ث)</small>` : ""), 1],
     [P, catsTxt, 2],
@@ -2060,7 +2087,7 @@ function helpPick(){   // the box with the helpers (a phone's «مساعدة» b
   b.appendChild(el("h2","", "وسائل المساعدة"));
   G.teams.forEach((t, i) => {
     const ks = Object.keys(G.hp[i]).filter(k => i === G.turn ? k !== "lock" : k === "lock"); if (!ks.length) return;
-    const h = el("div","hpt", esc(t.name)); h.style.color = t.color; b.appendChild(h);
+    const h = el("div","hpt", esc(t.name)); h.style.color = TC(t.color); b.appendChild(h);
     ks.forEach(k => {
       const ok = canHelp(G, i, k), x = el("button","hpb", `<b>${ok ? `<i class="k-key">${L.length + 1}</i>` : ""}${HELPS[k][0]}</b><span>${G.hp[i][k] ? HELPS[k][1] : "استخدمتوها"}</span>`);
       x.disabled = !ok; if (ok) L.push([i, k]); x.onclick = () => useHelp(i, k); b.appendChild(x);
@@ -2078,7 +2105,7 @@ function bHelpRow(){   // TV: the same helpers as small buttons beside the timer
 }
 
 function bMeta(){
-  const nm = i => `<b style="color:${G.teams[i].color}">${esc(G.teams[i].name)}</b>`;
+  const nm = i => `<b style="color:${TC(G.teams[i].color)}">${esc(G.teams[i].name)}</b>`;
   if (G.phase === "end"){ $("#roundInfo").innerHTML = $("#lvlInfo").innerHTML = ""; return; }
   $("#roundInfo").innerHTML = G.give != null ? `السؤال على ${nm(G.give)}` : `الدور على ${nm(G.turn)}` + (G.dbl ? " · ضعف النقاط" : "") + (G.locked ? " · مقفول" : "") + (G.solo ? " · بدون سرقة" : "");
   if (G.phase === "grid"){ $("#lvlInfo").innerHTML = `اختاروا مربع · باقي ${bLeft(G)}`; return; }
@@ -2088,12 +2115,12 @@ function bMeta(){
 function bGridEl(){
   const w = el("div","bgrid"), n = G.grid[0].sq.length; w.style.setProperty("--r", n);
   G.grid.forEach((c, ci) => {
-    w.appendChild(el("div","bcat", `<span>${esc(BCATS[c.cat])}</span>`));
+    const hd = el("div","bcat", `<span>${esc(BCATS[c.cat])}</span>`); hd.style.setProperty("--c", BCOL[ci % 6]); w.appendChild(hd);
     c.sq.forEach((s, ri) => {
       const b = el("button","bsq" + (s.done ? " done" : "") + (G.cur[0] === ci && G.cur[1] === ri ? " cur" : ""),
         s.done ? (s.w == null ? "–" : "✓") : `<b>${BPTS[s.l]}</b><span class="lv lv${s.l}"><i></i><i></i><i></i></span>`);
       if (s.done && s.w != null){ b.classList.add("won-by"); b.style.setProperty("--tc", G.teams[s.w].color); }
-      b.disabled = s.done; b.tabIndex = -1; b.onclick = () => bPick(ci, ri); w.appendChild(b);
+      b.style.setProperty("--c", BCOL[ci % 6]); b.disabled = s.done; b.tabIndex = -1; b.onclick = () => bPick(ci, ri); w.appendChild(b);
     });
   });
   return w;
@@ -2102,7 +2129,7 @@ function renderBoard(){   // the grid, and the forbidden-word squares; every oth
   const st = $("#stage"), team = G.teams[G.turn], pz = G.puzzle; st.innerHTML = ""; bMeta();
   if (G.phase === "grid") st.appendChild(bGridEl());
   else if (G.phase === "ready"){
-    st.appendChild(el("div","turn-card", `<div class="small">الكلمة الممنوعة</div><div class="who" style="color:${team.color}">${esc(team.name)}</div><div class="sadu"></div>
+    st.appendChild(el("div","turn-card", `<div class="small">الكلمة الممنوعة</div><div class="who" style="color:${TC(team.color)}">${esc(team.name)}</div><div class="sadu"></div>
       <div class="press">واحد منكم يشوف الشاشة ويوصف الكلمة، والباقين يعطون ظهرهم للشاشة.<br>معكم ${BWORD} ثانية، وما يقول الكلمات الممنوعة.</div>
       <div class="frule">${KT(`<button class="mbtn pri">ابدأ</button>`, "اضغطوا «ابدأ» إذا جاهزين")}</div>`));
     st.querySelector(".mbtn").onclick = () => handleKey("Space", false);
@@ -2191,7 +2218,7 @@ function renderSetupBoard(){
   $("#modeTitle").textContent = `وسائل المساعدة: كل فريق يختار ${HMAX}`;
   const mc = $("#modeCards"); mc.innerHTML = "";
   ST.teams.forEach(t => {
-    const on = teamHelps(t), p = el("div","panel hsel", `<div class="hsn"><b style="color:${t.color}">${esc(t.name)}</b><small>${on.length} من ${HMAX}</small></div>`), g = el("div","hsg");
+    const on = teamHelps(t), p = el("div","panel hsel", `<div class="hsn"><b style="color:${TC(t.color)}">${esc(t.name)}</b><small>${on.length} من ${HMAX}</small></div>`), g = el("div","hsg");
     Object.entries(HELPS).forEach(([k, [name]]) => {
       const x = el("button","chip" + (on.includes(k) ? " on" : ""), name);
       x.disabled = !on.includes(k) && on.length >= HMAX;
@@ -2220,8 +2247,8 @@ function renderSetupBoard(){
   });
 
   const sr = $("#sumRows"); sr.innerHTML = "";
-  [["الفرق", ST.teams.map(t => `<span style="color:${t.color};font-weight:600">${esc(t.name)}</span>`).join(" · "), 1],
-   ["المساعدة", ST.teams.map(t => `<span style="color:${t.color}">${esc(t.name)}</span> <small>${teamHelps(t).map(k => HELPS[k][0]).join("، ") || "بدون"}</small>`).join("<br>"), 1],
+  [["الفرق", ST.teams.map(t => `<span style="color:${TC(t.color)};font-weight:600">${esc(t.name)}</span>`).join(" · "), 1],
+   ["المساعدة", ST.teams.map(t => `<span style="color:${TC(t.color)}">${esc(t.name)}</span> <small>${teamHelps(t).map(k => HELPS[k][0]).join("، ") || "بدون"}</small>`).join("<br>"), 1],
    ["الفئات", cur.map(c => esc(BCATS[c])).join("، "), 2],
    ["اللوحة", `${n} مربع <small>(${per} لكل فريق: سهل 300 · متوسط 600 · صعب 900)</small>`, 2]].forEach(([k, v, st]) => {
     const r = el("div","srow", `<span class="k">${k}</span><span class="v">${v}</span>`), b = el("button","link", st ? "تعديل" : "تغيير");
@@ -2266,7 +2293,7 @@ function renderHost(){
   const ph = {turn:`بانتظار بدء ${N}`, play:`${N} معروض`, steal:"فرصة سرقة", reveal:"تم كشف الجواب", end:"انتهت اللعبة", grid:"يختارون مربع", ready:"كلمة ممنوعة: بانتظار البداية", empty: quiz ? "خلصت الأسئلة" : "خلصت الألغاز"}[g.phase] || g.phase;
   const team = g.teams[g.give != null ? g.give : g.turn] || {}, buzz = g.mode === "buzz", bd = !!g.grid;
   h.appendChild(el("div","ph", (buzz ? `أسرع جواب · ${N} <b>${Math.min(g.round,g.totalRounds)}/${g.totalRounds}</b>`
-      : (bd ? `باقي <b>${bLeft(g)}</b> مربع` : `الجولة <b>${Math.min(g.round,g.totalRounds)}/${g.totalRounds}</b>`) + ` · الدور: <b style="color:${team.color}">${esc(team.name||"")}</b>`) + ` · ${ph}` + (["play","steal"].includes(g.phase) ? ` · الوقت <b id="htime">${g.tLeft}</b> · النقاط <b>${g.value}</b>` : "")));
+      : (bd ? `باقي <b>${bLeft(g)}</b> مربع` : `الجولة <b>${Math.min(g.round,g.totalRounds)}/${g.totalRounds}</b>`) + ` · الدور: <b style="color:${TC(team.color)}">${esc(team.name||"")}</b>`) + ` · ${ph}` + (["play","steal"].includes(g.phase) ? ` · الوقت <b id="htime">${g.tLeft}</b> · النقاط <b>${g.value}</b>` : "")));
   if (bd && g.phase === "grid"){   // pick the square from here
     const w = el("div","hgrid"); w.style.setProperty("--r", g.grid[0].sq.length);
     g.grid.forEach((c, ci) => { w.appendChild(el("span","",esc(BCATS[c.cat])));
@@ -2302,7 +2329,7 @@ function renderHost(){
     }
   }
   if (bd && g.phase === "play") g.teams.forEach((t, i) => { const ks = Object.keys(g.hp[i]).filter(k => canHelp(g, i, k)); if (!ks.length) return;
-    const r = el("div","hhelps", `<b style="color:${t.color}">${esc(t.name)}</b>`); ks.forEach(k => { const b = el("button","",HELPS[k][0]); b.onclick = () => hostCmd(`Hp:${i}:${k}`); r.appendChild(b); }); h.appendChild(r); });
+    const r = el("div","hhelps", `<b style="color:${TC(t.color)}">${esc(t.name)}</b>`); ks.forEach(k => { const b = el("button","",HELPS[k][0]); b.onclick = () => hostCmd(`Hp:${i}:${k}`); r.appendChild(b); }); h.appendChild(r); });
   const btns = el("div","hbtns");
   (bd ? [["ابدأ / التالي","Space"],["تلميح H","KeyH"],["غلط: سرقة S","KeyS"],["كشف R","KeyR"],["تبديل السؤال X","KeyX"],["إيقاف P","KeyP"],["النتائج T","KeyT"],["كتم M","KeyM"]]
     : [["ابدأ / التالي","Space"],[quiz ? "المعلومة التالية" : "الصورة التالية","Space"],["تلميح H","KeyH"],["سرقة S","KeyS"],["كشف R","KeyR"],["تخطي X","KeyX"],["التالي N","KeyN"],["إيقاف P","KeyP"],["النتائج T","KeyT"],["كتم M","KeyM"]])
@@ -2326,7 +2353,7 @@ function renderHostForbid(h, g){
   // الكلمة الممنوعة: this screen is the describer's card and the three big buttons
   const team = g.teams[g.turn] || {}, MK = { ok:"✓ ", no:"✕ ", skip:"↷ " };
   const ph = {turn:"بانتظار بدء الدور", play:"الدور شغال", reveal:"خلص الدور", end:"انتهت اللعبة", empty:"خلصت الكلمات"}[g.phase] || g.phase;
-  h.appendChild(el("div","ph", `الجولة <b>${Math.min(g.round,g.totalRounds)}/${g.totalRounds}</b> · الدور: <b style="color:${team.color}">${esc(team.name||"")}</b> · ${ph}` +
+  h.appendChild(el("div","ph", `الجولة <b>${Math.min(g.round,g.totalRounds)}/${g.totalRounds}</b> · الدور: <b style="color:${TC(team.color)}">${esc(team.name||"")}</b> · ${ph}` +
     (g.phase === "play" ? ` · الوقت <b id="htime">${g.tLeft}</b> · هالدور <b>${g.turnPts || 0}</b>` : "")));
   const big = (t, code) => { const b = el("button","fbig", t); b.onclick = () => hostCmd(code); h.appendChild(b); };
   if (g.phase === "play" && g.card){
@@ -2342,7 +2369,7 @@ function renderHostForbid(h, g){
   } else if (g.phase === "play"){
     h.appendChild(el("div","card", `<div class="parts">البطاقة على التلفزيون.</div>`));
   } else if (g.phase === "turn"){
-    h.appendChild(el("div","card", `<div class="parts">الواصف من <b style="color:${team.color}">${esc(team.name)}</b> ياخذ هذا الجهاز. لما يجهز يضغط «ابدأ الدور» ويبدأ الوقت.</div>` +
+    h.appendChild(el("div","card", `<div class="parts">الواصف من <b style="color:${TC(team.color)}">${esc(team.name)}</b> ياخذ هذا الجهاز. لما يجهز يضغط «ابدأ الدور» ويبدأ الوقت.</div>` +
       `<div class="hnote">صح +${FPTS} · كلمة ممنوعة −${FMINUS} · تخطي بلا نقاط. الفريق الثاني يقدر يراقب الكلمات الممنوعة معك.</div>`));
     big("ابدأ الدور", "Space");
   } else if (g.phase === "reveal"){
@@ -2499,6 +2526,13 @@ function renderLibrary(){
       `<b>الباقي (مؤقتاً إيموجي أو وصف):</b> ${missing.filter(id => !BANK[id].photo).map(id => `<code>${id}</code>${esc(BANK[id].word)}`).join(" · ")}`;
   }, 2500);
 }
+
+/* ================= light / dark ================= */
+function setTheme(t){ document.documentElement.dataset.theme = t; $('meta[name="theme-color"]').content = t === "light" ? "#ffffff" : "#262149"; }
+setTheme(document.documentElement.dataset.theme);
+$("#themeIco").onclick = () => { $("#themeIco").blur(); const t = document.documentElement.dataset.theme === "light" ? "dark" : "light"; save("rebus.theme", t); setTheme(t); };
+window.addEventListener("storage", e => { if (e.key === "rebus.theme") setTheme(load("rebus.theme", "dark")); });          // the host screen changes along
+matchMedia("(prefers-color-scheme: light)").addEventListener("change", e => { if (!load("rebus.theme", null)) setTheme(e.matches ? "light" : "dark"); });
 
 /* ================= boot ================= */
 document.addEventListener("keydown", e => {
