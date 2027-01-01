@@ -124,7 +124,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 .step{flex:1;display:flex;flex-direction:column;min-height:0}
 .home{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6rem;padding:1rem 2rem}
 .home-title{margin:0;font-size:4.4rem;font-weight:700;text-align:center;line-height:1.2}
-.home-title span{color:var(--pri)}
 .game-cards{display:flex;gap:2rem}
 .game-card{width:27rem;background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:1.4rem 1.4rem 1.7rem;
   display:flex;flex-direction:column;align-items:center;gap:.6rem;text-align:center;transition:transform .2s,border-color .2s,box-shadow .2s}
@@ -219,10 +218,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 .score .pt{font-size:2.5rem;font-weight:700;min-width:3.2rem;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1}
 .score .key{font-size:.85rem;color:var(--faint);width:1.5rem;height:1.5rem;border:1px solid var(--line2);border-radius:50%;
   display:flex;align-items:center;justify-content:center}
-.score.active{background:color-mix(in srgb, var(--tc) 16%, var(--panel));border-color:var(--tc)}
-.score.active .key{color:var(--ink);border-color:var(--tc)}
+.score.active{background:var(--tf);border-color:var(--tf);color:var(--to)}
+.score.active .key{color:var(--to);border-color:currentColor}
 .score.bump .pt{animation:bump .6s}
-@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35);color:var(--gold)}100%{transform:scale(1)}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
 .meta{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:.3rem;color:var(--dim);font-size:1.2rem}
 .meta .rnd b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .meta .lvl{display:flex;align-items:center;gap:.6rem;font-size:1.2rem;color:var(--ink)}
@@ -304,7 +303,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .choices.tf{width:min(100%,62rem)}
 .choice{display:flex;align-items:center;gap:1.2rem;background:var(--panel);border:1px solid var(--line2);border-radius:16px;
   padding:1.1rem 1.6rem;font-size:2.7rem;font-weight:600;line-height:1.3;transition:opacity .3s,background .3s,border-color .3s}
-.choice b{width:3.4rem;height:3.4rem;border-radius:50%;background:var(--gold);color:var(--ongold);display:flex;align-items:center;justify-content:center;
+.choice b{width:1.8em;height:1.8em;border-radius:50%;background:var(--gold);color:var(--ongold);display:flex;align-items:center;justify-content:center;
   font-size:1.9rem;flex:none}
 .choices.tf .choice{justify-content:center;font-size:3.6rem;padding:1.5rem}
 .choice.right{background:color-mix(in srgb, var(--green) 32%, var(--panel));border-color:var(--green);box-shadow:0 0 0 3px var(--green)}
@@ -315,7 +314,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .clues{display:flex;flex-direction:column;gap:1rem;width:min(100%,92rem)}
 .clue{display:flex;align-items:center;gap:1.3rem;background:var(--panel);border:1px solid var(--line2);border-radius:14px;
   padding:1rem 1.6rem;font-size:2.7rem;font-weight:600;min-height:5.6rem;line-height:1.35}
-.clue span{width:3rem;height:3rem;border-radius:50%;background:var(--gold);color:var(--ongold);display:flex;align-items:center;justify-content:center;
+.clue span{width:1.8em;height:1.8em;border-radius:50%;background:var(--gold);color:var(--ongold);display:flex;align-items:center;justify-content:center;
   font-size:1.6rem;flex:none;font-variant-numeric:tabular-nums}
 .clue.slot2{background:var(--bg2);border-style:dashed;box-shadow:inset 0 4px 16px var(--shadow)}
 .clue.slot2 span{background:var(--line);color:var(--faint)}
@@ -387,9 +386,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .won .mbtn{margin-inline-start:1rem}
 .won.ask{flex-wrap:wrap;justify-content:center;gap:.6rem .8rem;margin-top:0}
 .aq{color:var(--ink);font-weight:600;font-size:1.1em}
-.hero .gc-count{font-size:1.15rem}
-.at{border:1px solid var(--tc);border-radius:10px;background:color-mix(in srgb, var(--tc) 30%, var(--panel));color:var(--ink);padding:.6rem 2rem;font-size:1.7rem;font-weight:700}
-.at:hover{background:color-mix(in srgb, var(--tc) 55%, var(--panel))}
+.at{border:1px solid var(--tc);border-radius:10px;background:var(--tf);color:var(--to);padding:.6rem 2rem;font-size:1.7rem;font-weight:700}
+.at:hover{box-shadow:0 0 0 3px var(--ink)}
 .won.ask .mbtn{margin:0}
 .ov-box > .mbtn{margin-top:1rem}
 .acts{--tc:var(--line2)}
@@ -401,13 +399,14 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hero-t{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
 .hero .gc-desc{font-size:1.5rem;min-height:0;color:var(--ink)}
 .hero-go{background:var(--pri);color:var(--on);border-radius:12px;padding:.8rem 2.2rem;font-size:1.6rem;font-weight:700}
-.bart .p{position:relative;overflow:hidden}
-.bart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.gc-art.bart{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:.8fr 1fr 1fr;gap:5%;padding:7%}
-.bart b{background:var(--c);border-radius:14%/22%}
-.bart i{background:var(--panel2);border:1px solid var(--line2);border-radius:14%/22%}
-.bart i.a{background:color-mix(in srgb, #3f7fe0 45%, var(--panel2))}
-.bart i.b{background:color-mix(in srgb, #d8463c 45%, var(--panel2))}
+/* first screen: a small real board with the six chosen categories */
+.game-card.hero{display:flex;flex-direction:column;align-items:stretch;gap:1.4rem}
+.hero .gc-desc{max-width:36rem}
+.hero .hero-t{flex-direction:row;align-items:center;justify-content:space-between;gap:2rem}
+.gc-art.bart{--n:3;aspect-ratio:auto;background:none;border-radius:0;overflow:visible;display:grid;grid-auto-flow:column;grid-template-rows:3.6rem repeat(3,2.9rem);grid-auto-columns:minmax(0,1fr);gap:.5rem}
+.bart b,.bart i{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;font-style:normal;font-weight:700;min-width:0;overflow:hidden}
+.bart b{background:var(--c);color:#fff;font-size:1.3rem;line-height:1.15;padding:.1rem .4rem}
+.bart i{background:var(--bg2);border:1px solid color-mix(in srgb, var(--c) 48%, var(--panel));color:color-mix(in srgb, var(--c) var(--cmix), var(--cto));font-size:1.5rem}
 #game.gridding .bottombar{display:none}
 .bgrid{flex:1 1 auto;align-self:stretch;min-height:0;display:grid;grid-auto-flow:column;grid-template-rows:minmax(0,1.15fr) repeat(var(--r),minmax(0,1fr));grid-auto-columns:minmax(0,1fr);gap:.8rem;padding-top:1.2rem}
 .bcat{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--c);color:#fff;border-radius:16px;font-size:1.9rem;font-weight:700;line-height:1.25;padding:.2rem .5rem;overflow:hidden}
@@ -416,7 +415,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .bsq:hover:not(:disabled){background:var(--panel2);border-color:var(--gold)}
 .bsq.cur:not(.done){outline:3px solid var(--gold);outline-offset:1px}
 .bsq.done{background:none;border-style:dashed;border-color:var(--line);color:var(--faint);font-size:1.7rem;cursor:default}
-.bsq.won-by{background:color-mix(in srgb, var(--tc) 20%, var(--bg));color:color-mix(in srgb, var(--tc) 70%, var(--ink));font-weight:700}
+.bsq.won-by{background:var(--tf);color:var(--to);border:1px solid var(--tf);font-size:2rem;font-weight:700}
 .helps{display:flex;gap:.5rem}
 .helps:empty{display:none}
 .helps button{border:1px solid var(--tc);border-radius:10px;background:color-mix(in srgb, var(--tc) 18%, var(--panel));padding:.45rem 1rem;font-size:1.2rem;font-weight:600;white-space:nowrap}
@@ -468,17 +467,12 @@ kbd{display:inline-block;background:var(--bg2);border:1px solid var(--line2);bor
 .how p{margin:0 0 .7rem;line-height:1.7}
 .how b{color:var(--gold)}
 .board{display:flex;flex-direction:column;gap:.7rem;min-width:46rem}
-.board .ttl{font-size:3rem;font-weight:700;text-align:center;margin:0 0 .4rem}
-.board .sadu{width:20rem;height:20px;margin:0 auto 1.4rem;border-radius:2px}
 .brow{display:flex;align-items:center;gap:1.2rem;font-size:2.3rem;font-weight:600;padding:.7rem 1.4rem;border-radius:12px;
   background:var(--bg2);border:1px solid var(--line);border-inline-start:6px solid var(--tc)}
 .brow .rank{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--panel2);color:var(--dim);font-size:1.3rem;
   display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 .brow .nm{flex:1}
 .brow .sc{font-weight:700;font-variant-numeric:tabular-nums}
-.brow.win{background:color-mix(in srgb, var(--gold) 14%, var(--bg2));border-color:var(--gold);border-inline-start-color:var(--tc);font-size:2.8rem}
-.brow.win .rank{background:var(--gold);color:var(--ongold)}
-.board .note{font-size:1.3rem;margin-top:1rem}
 .paused{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb, var(--bg) 7%, transparent);
   font-size:4rem;font-weight:700;color:var(--ink);letter-spacing:.02em;border-radius:12px}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
@@ -652,11 +646,11 @@ body.lib{overflow:auto}
   .qq.who{font-size:1.3rem}
   .choices{grid-template-columns:1fr;gap:.5rem}
   .choice{font-size:1.3rem;padding:.6rem .9rem;gap:.7rem}
-  .choice b{width:2rem;height:2rem;font-size:1.1rem}
+  .choice b{width:1.8em;height:1.8em;font-size:1.1rem}
   .choices.tf .choice{font-size:1.7rem;padding:.8rem}
   .clues{gap:.5rem}
   .clue{font-size:1.2rem;padding:.6rem .9rem;min-height:3rem;gap:.7rem}
-  .clue span{width:1.9rem;height:1.9rem;font-size:1rem}
+  .clue span{width:1.8em;height:1.8em;font-size:1rem}
   .fcard{padding:1.1rem 1.2rem 1.3rem;border-radius:18px}
   .fcard .fw{font-size:2.8rem}
   .fcard .fw.long{font-size:2.2rem}
@@ -673,8 +667,6 @@ body.lib{overflow:auto}
   .frule{font-size:.95rem}
   .board{min-width:0;width:100%}
   .brow{font-size:1.4rem}
-  .brow.win{font-size:1.6rem}
-  .board .ttl{font-size:2rem}
   .bottombar{gap:.8rem}
   .tnum{font-size:1.8rem;min-width:2.6rem}
   .value{font-size:.95rem}
@@ -760,16 +752,13 @@ body.lib{overflow:auto}
   .choice{font-size:1.2rem;padding:.4rem .8rem}
   .clues{gap:.3rem}
   .clue{font-size:1.1rem;padding:.2rem .8rem;min-height:2.2rem}
-  .clue span{width:1.6rem;height:1.6rem;font-size:.9rem}
+  .clue span{width:1.8em;height:1.8em;font-size:.9rem}
   .fcard{width:min(96%,40rem);padding:.6rem 1.2rem .8rem}
   .fcard .fw{padding-bottom:.4rem;margin-bottom:.5rem}
   .fcard .fno{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.2rem 1.6rem}
   .fcard.cover .sadu{height:20px;margin-bottom:.8rem}
   .board{gap:.3rem}
-  .board .ttl{font-size:1.5rem;margin:0}
-  .board .sadu{height:14px;margin:0 auto .3rem}
-  .board .note{font-size:.95rem;margin-top:.2rem}
-  .brow,.brow.win{font-size:1.2rem;padding:.2rem .9rem}
+  .brow{font-size:1.2rem;padding:.2rem .9rem}
   .brow .rank{width:1.7rem;height:1.7rem;font-size:.95rem}
   .fsum{gap:.3rem}
   .fsum .t{font-size:1.2rem}
@@ -799,34 +788,40 @@ body.lib{overflow:auto}
   .at{padding:.5rem 1.1rem;font-size:1.1rem;min-height:44px}
   .won.ask{gap:.45rem .6rem}
   .hero .gc-desc{font-size:1.1rem}
-  .hero .gc-count{font-size:.9rem}
   .hero-go{font-size:1.25rem;padding:.7rem 1.8rem}
 }
-@media (max-width: 760px) and (min-height: 501px), (pointer: coarse) and (max-width: 1200px) and (min-height: 501px){
-  .game-card.hero{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:1rem;padding:1rem;flex:1 1 auto}
-  .hero .gc-art{width:100%;height:auto;aspect-ratio:16/10;max-height:36vh}
-  .hero-t{align-items:center;text-align:center;gap:.7rem}
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1200px) and (min-height: 501px), (max-height: 500px) and (orientation: landscape){
+  .gc-art.bart{grid-auto-flow:row;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(0,1fr);gap:.3rem;max-height:none}
+  .bart b{font-size:.92rem;border-radius:8px;white-space:nowrap}
+  .bart i{font-size:1rem;border-radius:8px}
 }
-@media (max-width: 600px) and (min-height: 501px){ .hero .gc-art{max-height:max(6rem, 100vh - 39rem)} }
+@media (max-width: 760px) and (min-height: 501px), (pointer: coarse) and (max-width: 1200px) and (min-height: 501px){
+  .game-card.hero{width:100%;gap:1rem;padding:1rem;flex:1 1 auto}
+  .hero .gc-art{width:100%;flex:none;height:clamp(10rem, 100vh - 43rem, 17rem)}
+  .hero .hero-t{flex-direction:column;align-items:center;text-align:center;gap:.7rem}
+}
+@media (max-width: 600px) and (min-height: 501px) and (max-height: 760px){ .hero .gc-art{height:clamp(5.4rem, 100vh - 43rem, 8rem)} .bart > :nth-child(n+13){display:none} }
 @media (pointer: coarse) and (min-width: 740px) and (max-width: 1200px) and (min-height: 501px){
   .game-card.hero{flex-direction:row;align-items:center}
-  .hero .gc-art{flex:1 1 0;width:auto}
-  .hero-t{flex:1 1 0}
+  .hero .gc-art{flex:1.35 1 0;width:auto;height:17rem}
+  .bart b{font-size:.8rem;padding:.1rem .2rem}
+  .hero .hero-t{flex:1 1 0}
 }
 @media (max-height: 500px) and (orientation: landscape){
   .home{grid-template-rows:auto minmax(0,1fr) auto}
   .game-cards{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;height:100%}
   .tile b{font-size:1.15rem;padding-inline-end:1.2rem}
   .game-card.hero{display:grid;grid-template-columns:1fr 1.2fr;grid-template-rows:minmax(0,1fr);gap:1.2rem;width:auto;padding:.7rem}
-  .hero .gc-art{height:100%;min-height:0;max-height:none;margin:0;padding:.5rem;gap:.35rem}
+  .hero .gc-art{height:100%;min-height:0;max-height:none;margin:0;padding:0;gap:.25rem}
   .hero .gc-desc{display:block;font-size:1rem}
-  .hero-t{gap:.4rem;min-height:0}
+  .hero .hero-t{flex-direction:column;align-items:flex-start;justify-content:center;gap:.4rem;min-height:0}
   .hero-go{padding:.45rem 1.5rem;font-size:1.15rem}
   .at{min-height:36px;padding:.25rem 1rem}
 }
 /* sideways with the browser's own bars still showing: very little height, so everything is a size smaller */
 @media (max-height: 340px) and (orientation: landscape){
   .gc-desc{display:none}
+  .bart > :nth-child(n+13){display:none}
   .home{gap:.3rem .8rem;padding-top:.2rem}
   .home-title{font-size:1.6rem}
   .game-card{padding:.4rem .5rem .3rem}
@@ -892,8 +887,7 @@ body.lib{overflow:auto}
 .fs-ico:hover{color:var(--ink)}
 .theme-ico path{fill:currentColor;stroke:none}
 #host > .sadu,#library > .sadu{position:sticky;top:0;z-index:5}
-.turn-card .sadu,.board .sadu{height:4px!important;border:0;background:var(--gold)}
-.fcard.cover .sadu{border:0;background:var(--pri)}
+.turn-card .sadu,.fcard.cover .sadu{border:0;background:var(--pri)}
 .lv i{border-radius:50%;transform:none}
 .resume-card{--tmix:50%}
 .turn-card .who{--tmix:85%}
@@ -903,6 +897,98 @@ body.lib{overflow:auto}
 [data-theme=light] :is(.bsq:not(.done),.choice,.score,.touchbar button,.mbtn){box-shadow:0 1px 2px var(--shadow)}
 [data-theme=light] .choice.right{box-shadow:0 0 0 3px var(--green)}
 [data-theme=light] .fcard:not(.cover){border:1px solid var(--line)}
+
+/* ---------- big moments on the board ---------- */
+.fcard{width:min(94%,54rem)}
+#game{--gp:2.4rem}
+.meta{font-size:1.4rem}
+#game.gridding .meta .rnd{font-size:1.9rem}
+/* a question keeps the colour of its column at the top of the screen (class inq, --qc) */
+#game.inq > .sadu{background:var(--qc);border-color:var(--qc);margin-bottom:0}
+#game.inq .topbar{background:var(--qc);margin:0 calc(-1 * var(--gp));padding:.4rem var(--gp) 1.1rem}
+#game.inq :is(.meta,.meta b,.meta .lvl){color:#fff!important}
+#game.inq .meta .lvl{font-size:1.75rem;font-weight:700}
+#game.inq .lv i{background:rgba(255,255,255,.34)}
+#game.inq :is(.lv1 i:nth-child(-n+1),.lv2 i:nth-child(-n+2),.lv3 i){background:#fff}
+#game.inq .score.active{box-shadow:0 0 0 3px #fff}
+#game.inq .value{display:none}
+@media (min-width: 1201px){ #game.inq .score{gap:.7rem;padding-inline:.8rem} }
+body:has(#game.inq:not(.hidden)) .fs-ico{color:#fff!important}
+.zoom{position:fixed;inset:0;z-index:14;pointer-events:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;text-align:center}
+.zoom-b{position:fixed;left:0;right:0;bottom:0;z-index:13;background:var(--bg);pointer-events:none}
+.zoom-b .bgrid{position:absolute;top:0}
+.zoom b{font-size:min(7rem,13vw);line-height:1.2}
+.zoom span{font-size:min(5rem,11vw);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+/* the end: the winner's colour fills the screen; with a tie every winner gets a share of it */
+#game.ending{padding:0}
+#game.ending.one{background:var(--tf);color:var(--to)}
+#game.ending.one > .sadu{background:var(--tf);border-color:var(--tf)}
+body:has(#game.ending.one:not(.hidden)) .fs-ico{color:var(--fico,#fff)!important}
+#game.ending > .sadu{margin:0}
+#game.ending :is(.topbar,.bottombar,.keys-hint){display:none}
+#game.ending .stage{align-items:stretch;gap:0}
+.fin{flex:1;display:flex;flex-direction:column;min-height:0}
+.fin-top{flex:1;display:flex;min-height:0}
+.fin-p{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;background:var(--tf);color:var(--to);text-align:center;padding:1rem}
+.fin-p .l{font-size:2.4rem;font-weight:600}
+.fin-p .n{font-size:min(12rem, 88vw / var(--n) / var(--len) * 1.6);font-weight:700;line-height:1.25;max-width:100%;overflow-wrap:anywhere;animation:pop .6s cubic-bezier(.2,.8,.25,1)}
+.fin-p .s{font-size:6rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.fin-rest{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;padding:1.2rem var(--gp)}
+.fin-rest .brow{min-width:20rem;font-size:1.9rem;color:var(--ink);background:var(--panel)}
+.fin-go{display:flex;justify-content:center;gap:1rem;padding:.4rem var(--gp) 2rem}
+.fin-go .mbtn{font-size:1.7rem;padding:.8rem 2.6rem;margin:0}
+.one .fin-go .pri{background:#fff;border-color:#fff;color:#1d1838}
+/* categories take the colour of their column */
+.tile.on.col{background:var(--c);border-color:var(--c)}
+.tile.on.col :is(b,small){color:#fff}
+.tile.on.col::after{background:#fff;color:#1d1838}
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1200px) and (min-height: 501px), (max-height: 500px) and (orientation: landscape){
+  #game{--gp:.7rem}
+  .meta,#game.gridding .meta .rnd{font-size:1rem}
+  #game.inq .topbar{padding:.1rem var(--gp) .55rem}
+  #game.inq .meta .lvl{font-size:1.1rem}
+  #game.inq .score.active{box-shadow:0 0 0 2px #fff}
+  .fin-go{display:none}
+  .touchbar button{color:var(--ink)}
+  .touchbar .pri{color:var(--on)}
+  .touchbar :is(.ok,.no){color:#fff}
+  #game.ending .touchbar{padding:.4rem var(--gp) .7rem}
+  .bsq.won-by{font-size:1.2rem}
+  .fin-p{gap:.3rem;padding:.5rem}
+  .fin-p .l{font-size:1.5rem}
+  .fin-p .n{font-size:min(7rem, 88vw / var(--n) / var(--len) * 1.6)}
+  .fin-p .s{font-size:3.6rem}
+  .fin-rest{gap:.4rem;padding:.7rem var(--gp)}
+  .fin-rest .brow{font-size:1.25rem;min-width:13rem;padding:.4rem .9rem}
+}
+@media (orientation: portrait) and (max-width: 760px){
+  .fin-top{flex-direction:column}
+  .fin-p .n{font-size:min(6rem, 88vw / var(--len) * 1.6, 28vh / var(--n))}
+  .fin-p .s{font-size:min(3.6rem, 13vh / var(--n))}
+  .fin-p .l{font-size:min(1.5rem, 8vh / var(--n))}
+  .fin-rest .brow{width:100%}
+  .ov-box .brow{display:grid;grid-template-columns:2.6rem minmax(0,1fr) minmax(0,1.3fr);gap:.4rem .6rem}   /* name and points on one line, the corrections under them */
+  .ov-box .brow .nm{grid-area:1 / 2 / 2 / 4;padding-inline-end:4.6rem;overflow-wrap:anywhere}
+  .ov-box .brow .sc{grid-area:1 / 3;justify-self:end}
+  .ov-box .brow .adj{grid-row:2}
+  .ov-box .brow .adj:nth-of-type(1){grid-column:1 / 3}
+}
+@media (max-height: 500px) and (orientation: landscape){
+  #game{--gp:.8rem}
+  #game.inq .topbar{padding:0 var(--gp) .3rem}
+  #game.inq .meta .lvl{font-size:1rem}
+  #game.ending{grid-template-rows:auto minmax(0,1fr)}
+  #game.ending .stage{grid-row:2;padding:0}
+  #game.ending .touchbar{grid-row:2}
+  .stage > .fin{flex:1 1 0}
+  .fin-p .l{font-size:1.1rem}
+  .fin-p .n{font-size:min(4.6rem, 70vw / var(--n) / var(--len) * 1.6, 26vh)}
+  .fin-p .s{font-size:min(2.6rem,15vh)}
+  .fin-rest{padding:.3rem var(--gp) .5rem;flex-wrap:nowrap}
+  .fin-rest .brow{min-width:0;font-size:1rem;gap:.5rem;padding:.15rem .7rem}
+}
+/* the device asks for less movement */
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important} .confetti{display:none} }
 </style>
 </head>
 <body>
@@ -916,13 +1002,12 @@ body.lib{overflow:auto}
     <div class="home">
       <button class="phone-host" id="phoneHostBtn"><b>خلّ هذا الجوال شاشة المقدّم</b>
         <span>اللعبة شغالة على التلفزيون (DeX) بنفس المتصفح؟ اضغط هنا وتصير شاشة الجوال للأجوبة والأزرار.</span></button>
-      <h1 class="home-title">لوحة <span>التحدي</span></h1>
+      <h1 class="home-title">لوحة التحدي</h1>
       <div class="game-cards">
         <button class="game-card hero" id="pickBoard">
-          <span class="gc-art bart"><b style="--c:#d2366c"></b><b style="--c:#b8590a"></b><b style="--c:#0d7f74"></b><b style="--c:#3570d2"></b><i class="p"><img src="images/falcon.jpg" alt=""></i><i></i><i class="a"></i><i></i><i class="b"></i><i class="p"><img src="images/coffee.jpg" alt=""></i><i></i><i class="p"><img src="images/moon.jpg" alt=""></i></span>
+          <span class="gc-art bart" id="homeArt" aria-hidden="true"></span>
           <span class="hero-t">
             <span class="gc-desc">اختاروا 6 فئات، وكل فريق يختار مربعه: أسئلة، ألغاز صور، وكلمات ممنوعة.</span>
-            <span class="gc-count" id="cntBoard"></span>
             <span class="hero-go">ابدأ لعبة جديدة</span>
           </span>
         </button>
@@ -1043,7 +1128,10 @@ const LEVELS = {1:"سهل", 2:"متوسط", 3:"صعب"};
 const POINTS = {1:10, 2:20, 3:30}, ADJ = 5;   // hints never change the points
 const COLORS = ["#d8463c","#3f7fe0","#2f9e6a","#e3a63d","#9b5bc9","#e8793a"];
 const TC = c => `color-mix(in srgb, ${c} var(--tmix), var(--ink))`;   // a team's colour as text, readable in light and dark
-const BCOL = ["#d2366c","#b8590a","#0d7f74","#3570d2","#7d49d8","#31803b"];   // the board's columns
+const BCOL = ["#a83291","#b8590a","#0b7d78","#7d49d8","#8a6800","#31803b"];   // the board's columns: no red and no blue, those are the first two teams
+const LIGHTC = c => { const v = [1,3,5].map(i => parseInt(c.slice(i, i + 2), 16) / 255); return .2126 * v[0] ** 2.2 + .7152 * v[1] ** 2.2 + .0722 * v[2] ** 2.2 > .3; };
+function tcol(e, c){ const l = LIGHTC(c), S = e.style; S.setProperty("--tc", c); S.setProperty("--tf", l ? c : `color-mix(in srgb, ${c} 82%, #000)`); S.setProperty("--to", l ? "#1d1838" : "#fff"); }
+const CALM = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const OLD_COLORS = ["#e5484d","#3e9bff","#2ec27e","#f2c14e","#b56cf0","#ff8a3d"];   // colours saved by the first version
 const LS = { used:"rebus.used", settings:"rebus.settings", game:"rebus.game" };
 const MODE = location.search.includes("host") ? "host" : location.search.includes("library") ? "library" : "tv";
@@ -1459,7 +1547,7 @@ function renderScores(){
   const box = $("#scores"); box.innerHTML = "";
   G.teams.forEach((t, i) => {
     const s = el("div","score" + (i === (G.give != null ? G.give : G.turn) && G.phase !== "end" && !BUZZ() ? " active" : ""));
-    s.style.setProperty("--tc", t.color);
+    tcol(s, t.color);
     s.innerHTML = `<span class="nm">${esc(t.name)}</span><span class="pt">${G.scores[i]}</span><span class="key">${i+1}</span>`;
     s.onclick = () => { if (IB()) return bTap(i); if ((NARROW() || SIDEWAYS()) && !FG() && !G.preview) handleKey("Digit" + (i+1)); };   // tap or click the team that answered right
     box.appendChild(s);
@@ -1501,10 +1589,62 @@ function hintRow(){
   });
   return row;
 }
+function gameLook(){   // the column's colour during a question, the winner's colour at the end
+  const g = $("#game"), c = g.classList, inq = IB() && !!G.sel && ["ready","play","steal","reveal"].includes(G.phase), w = G.phase === "end" ? winners() : [];
+  c.toggle("gridding", IB() && G.phase === "grid"); c.toggle("inq", inq); c.toggle("ending", w.length > 0); c.toggle("one", w.length === 1);
+  if (inq) g.style.setProperty("--qc", BCOL[G.sel[0] % 6]);
+  if (w.length === 1){ tcol(g, w[0].color); document.body.style.setProperty("--fico", LIGHTC(w[0].color) ? "#1d1838" : "#fff"); }
+}
+const winners = () => { const m = Math.max(...G.scores); return G.teams.filter((_, i) => G.scores[i] === m); };
+/* large screens have room: question, choices and word card grow until they fill it. The size stays the same after the reveal. */
+let QK = { id:null, k:1 };
+function fitText(){
+  const st = $("#stage"), box = st.querySelector(".quiz,.fcard:not(.cover)"), id = G && (G.puzzle || G.card || {}).id;
+  if (!box || !st.clientHeight) return;
+  const els = [...box.querySelectorAll(".qq,.choice,.choice b,.clue,.clue > span:first-child,.fw,.fno span")]; els.forEach(e => e.style.fontSize = "");
+  const base = els.map(e => parseFloat(getComputedStyle(e).fontSize)), cs = getComputedStyle(st), gap = parseFloat(cs.rowGap) || 0;
+  const room = (st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) * (G.phase === "reveal" ? .98 : .8);
+  const kids = [...st.children].filter(e => !e.matches(".paused,.confetti")), qq = box.querySelector(".qq,.fw"), lines = () => qq ? Math.round(qq.offsetHeight / parseFloat(getComputedStyle(qq).lineHeight)) : 0;
+  const most = SIDEWAYS() || NARROW() ? lines() : 3;   // a phone's question never gets an extra line from growing
+  const fits = k => {
+    els.forEach((e, i) => e.style.fontSize = base[i] * k + "px");
+    return kids.reduce((a, e) => a + e.offsetHeight, gap * (kids.length - 1)) <= room && els.every(e => e.scrollWidth <= e.clientWidth + 1) &&
+      lines() <= most;
+  };
+  let k = QK.id === id ? QK.k : SIDEWAYS() || NARROW() ? 1.35 : 1.55;
+  while (k > 1.01 && !fits(k)) k -= .07;
+  if (k <= 1.01){ k = 1; els.forEach(e => e.style.fontSize = ""); }
+  QK = { id, k };
+}
+window.addEventListener("resize", () => { QK.id = null; if (MODE === "tv" && G && !$("#game").classList.contains("hidden")) fitText(); });
+/* the picked square grows over the screen, then becomes the coloured top of the question */
+function zoomFrom(r, color, name, pts, old, at){   // old = the board as it was: it stays behind the square until that covers everything
+  document.querySelectorAll(".zoom,.zoom-b").forEach(e => e.remove());
+  if (!r || !r.width || CALM()) return;
+  const z = el("div","zoom", `<b>${esc(name)}</b><span>${pts}</span>`), W = innerWidth, H = innerHeight, full = "inset(0px 0px 0px 0px round 0px)", ease = "cubic-bezier(.7,0,.2,1)";
+  z.style.background = color; document.body.appendChild(z);
+  const back = el("div","zoom-b"); back.style.top = at.top + "px"; Object.assign(old.style, { left:at.left + "px", width:at.width + "px", height:at.height + "px", gap:at.gap, padding:at.pad });
+  back.appendChild(old); document.body.appendChild(back); back.animate([{ opacity:1 }, { opacity:1, offset:.5 }, { opacity:0, offset:.51 }, { opacity:0 }], { duration:1150, fill:"forwards" });
+  z.animate([{ clipPath:`inset(${r.top}px ${W - r.right}px ${H - r.bottom}px ${r.left}px round 16px)`, easing:ease }, { clipPath:full, offset:.38 }, { clipPath:full, offset:.66, easing:ease },
+    { clipPath:`inset(0px 0px ${H - $("#game .topbar").getBoundingClientRect().bottom}px 0px round 0px)`, offset:.94, opacity:1 }, { clipPath:`inset(0px 0px ${H - $("#game .topbar").getBoundingClientRect().bottom}px 0px round 0px)`, opacity:0 }], { duration:1150 });
+  [...z.children].forEach(e => e.animate([{ opacity:0, transform:"scale(.6)" }, { opacity:1, transform:"none", offset:.35 }, { opacity:1, offset:.62 }, { opacity:0, offset:.72 }, { opacity:0 }], { duration:1150 }));
+  setTimeout(() => { z.remove(); back.remove(); }, 1130);
+}
+function finalEl(){
+  const w = winners(), e = el("div","fin"), top = el("div","fin-top"), rest = el("div","fin-rest"), go = el("div","fin-go k-key");
+  w.forEach((t, i) => {
+    const p = el("div","fin-p", `<div class="l">${w.length > 1 ? "تعادل" : "الفائز"}</div><div class="n">${esc(t.name)}</div><div class="s">${G.scores[G.teams.indexOf(t)]}</div>`);
+    tcol(p, t.color); p.style.setProperty("--n", w.length); p.style.setProperty("--len", Math.max(4, t.name.length)); top.appendChild(p);
+  });
+  G.teams.map((t, i) => ({ t, s:G.scores[i] })).filter(x => !w.includes(x.t)).sort((a, b) => b.s - a.s).forEach(({ t, s }) => {
+    const r = el("div","brow", `<span class="nm">${esc(t.name)}</span><span class="sc">${s}</span>`); tcol(r, t.color); rest.appendChild(r); });
+  [["لعبة جديدة","KeyN"," pri"],["البداية","Escape",""]].forEach(([t, c, k]) => { const b = el("button","mbtn" + k, t); b.onclick = () => handleKey(c, false); go.appendChild(b); });
+  e.appendChild(top); if (rest.children.length) e.appendChild(rest); e.appendChild(go); return e;
+}
 function render(){
   if (MODE !== "tv" || !G) return;
   renderScores();
-  $("#game").classList.toggle("gridding", IB() && G.phase === "grid");
+  gameLook();
   if (FG()) return renderForbid();
   if (IB() && (["grid","ready"].includes(G.phase) || (G.puzzle && G.puzzle.w))) return renderBoard();
   const team = G.teams[G.turn] || {};
@@ -1536,7 +1676,7 @@ function render(){
       if (IB()) st.appendChild(bResult());
       else if (G.winner != null){
         const w = G.teams[G.winner], won = el("div","won", `جواب صحيح من <b>${esc(w.name)}</b>`);
-        won.style.setProperty("--tc", w.color); st.appendChild(won);
+        tcol(won, w.color); st.appendChild(won);
       }
       if (pz.note) st.appendChild(el("div","note", esc(pz.note)));
     } else if (G.lh){
@@ -1548,14 +1688,14 @@ function render(){
     st.appendChild(el("div","turn-card", `<div class="msg">خلصت ${P}</div>
       <div class="small">ما بقي ${P} بالفئات والصعوبة المختارة. ارجع للإعدادات ${KT("(Esc)", "(زر «القائمة»)")} وغيّر الاختيار أو صفّر ${P} المستخدمة.</div>`));
   } else if (G.phase === "end"){
-    st.appendChild(boardEl(true));
+    st.appendChild(finalEl());
     confetti();
   }
   justShown = -1;
   bHelpRow(); bActs();
   updateTimer();
   renderTouch();
-  fitPics();
+  fitPics(); fitText();
   broadcast();
 }
 function fDoneEl(list){
@@ -1602,29 +1742,28 @@ function renderForbid(){
     st.appendChild(el("div","turn-card", `<div class="msg">خلصت الكلمات</div>
       <div class="small">ما بقي كلمات بالفئات والصعوبة المختارة. ارجع للإعدادات ${KT("(Esc)", "(زر «القائمة»)")} وغيّر الاختيار أو صفّر الكلمات المستخدمة.</div>`));
   } else if (G.phase === "end"){
-    st.appendChild(boardEl(true));
+    st.appendChild(finalEl());
     confetti();
   }
   updateTimer();
   renderTouch();
   broadcast();
 }
-function boardEl(final){
+function boardEl(){
   const wrap = el("div","board");
-  if (final){ wrap.appendChild(el("h2","ttl", "النتيجة النهائية")); wrap.appendChild(el("div","sadu")); }
-  else wrap.appendChild(el("h2","", "النتائج"));
+  wrap.appendChild(el("h2","", "النتائج"));
   const order = G.teams.map((t, i) => ({...t, i, s:G.scores[i]})).sort((a, b) => b.s - a.s);
   order.forEach((t, r) => {
-    const row = el("div","brow" + (final && r === 0 ? " win" : ""));
-    row.style.setProperty("--tc", t.color);
-    row.innerHTML = `<span class="rank">${r+1}</span><span class="nm">${esc(t.name)}</span><span class="sc">${t.s}</span>`;
-    if (IB() && !final) [["−50", -BADJ], ["+50", BADJ]].forEach(([x, p]) => { const b = el("button","adj",x); b.dir = "ltr"; b.onclick = () => { award(t.i, p); toggleOverlay("board"); toggleOverlay("board"); }; row.appendChild(b); });
+    const row = el("div","brow");
+    tcol(row, t.color);
+    row.innerHTML = `<span class="rank">${order.findIndex(o => o.s === t.s) + 1}</span><span class="nm">${esc(t.name)}</span><span class="sc">${t.s}</span>`;
+    if (IB()) [["−50", -BADJ], ["+50", BADJ]].forEach(([x, p]) => { const b = el("button","adj",x); b.dir = "ltr"; b.onclick = () => { award(t.i, p); toggleOverlay("board"); toggleOverlay("board"); }; row.appendChild(b); });
     wrap.appendChild(row);
   });
-  if (final) wrap.appendChild(el("div","note",KT("اضغط <kbd>Esc</kbd> للرجوع للبداية", "اضغطوا «البداية» للرجوع لأول شاشة")));
   return wrap;
 }
 function confetti(){
+  if (CALM()) return;
   const c = el("div","confetti");
   for (let i = 0; i < 90; i++){
     const p = el("i"); p.style.left = Math.random()*100 + "vw"; p.style.background = [...COLORS, "#ffc93c"][i % (COLORS.length + 1)];
@@ -1770,7 +1909,7 @@ function setupBack(){
   if (SSTEP > 0) goStep(SSTEP - 1);
 }
 function renderHome(){
-  $("#cntBoard").textContent = `${Object.keys(BCATS).length} فئة · ${QUIZ.length} سؤال · ${PUZZLES.length} لغز صور · ${FORBID.length} كلمة ممنوعة`;
+  $("#homeArt").innerHTML = (ST.bcats.length === 6 ? ST.bcats : defaults.bcats).map((k, i) => `<b style="--c:${BCOL[i]}">${esc(BCATS[k])}</b>` + [300,600,900].map(p => `<i style="--c:${BCOL[i]}">${p}</i>`).join("")).join("");
   $("#pickBoard").disabled = !QUIZ.length;
   const s = load(LS.game, null), ok = !!(s && s.phase && s.phase !== "end" && s.teams), rb = $("#resumeBtn");
   rb.classList.toggle("hidden", !ok);
@@ -1799,7 +1938,7 @@ function renderSetup(){
   const tl = $("#teamList"); tl.innerHTML = "";
   ST.teams.forEach((t, i) => {
     const r = el("div","team-row");
-    const inp = el("input"); inp.value = t.name; inp.style.setProperty("--tc", t.color);
+    const inp = el("input"); inp.value = t.name; tcol(inp, t.color);
     inp.oninput = () => { t.name = inp.value; saveSettings(); };
     r.appendChild(inp);
     const sw = el("div","swatches");
@@ -2009,9 +2148,11 @@ function bDraw(cat, level){
 function bPick(c, r){
   if (!IB() || G.phase !== "grid") return;
   const s = G.grid[c] && G.grid[c].sq[r]; if (!s || s.done) return;
+  const sq = $("#stage").querySelectorAll(".bsq")[c * G.grid[0].sq.length + r], box = sq && sq.getBoundingClientRect(), old = $("#stage .bgrid");
+  let at = null; if (old){ const q = old.getBoundingClientRect(), k = getComputedStyle(old); at = { top:q.top, left:q.left, width:q.width, height:q.height, gap:k.gap, pad:k.padding }; }
   overlay(null); bClear(); G.sel = [c, r]; G.cur = [c, r];
-  if (G.grid[c].cat === "forbid"){ G.phase = "ready"; SND.pic(); render(); persist(); return; }
-  bAsk(s.l);
+  if (G.grid[c].cat === "forbid"){ G.phase = "ready"; SND.pic(); render(); persist(); } else bAsk(s.l);
+  zoomFrom(box, BCOL[c % 6], BCATS[G.grid[c].cat], BPTS[s.l], old, at);
 }
 function bAsk(level){   // show a new question of this category; the points stay those of the square
   const pz = bDraw(G.grid[G.sel[0]].cat, level);
@@ -2099,7 +2240,7 @@ function helpPick(){   // the box with the helpers (a phone's «مساعدة» b
 function bHelpRow(){   // TV: the same helpers as small buttons beside the timer
   const h = $("#helps"); h.innerHTML = ""; if (!IB() || G.phase !== "play") return;
   G.teams.forEach((t, i) => Object.keys(G.hp[i]).filter(k => i === G.turn ? k !== "lock" : k === "lock").forEach(k => {
-    const x = el("button", G.hp[i][k] ? "" : "gone", HELPS[k][0]); x.style.setProperty("--tc", t.color); x.title = HELPS[k][1];
+    const x = el("button", G.hp[i][k] ? "" : "gone", HELPS[k][0]); tcol(x, t.color); x.title = HELPS[k][1];
     x.disabled = !canHelp(G, i, k); x.tabIndex = -1; x.onclick = () => { x.blur(); useHelp(i, k); }; h.appendChild(x);
   }));
 }
@@ -2110,7 +2251,7 @@ function bMeta(){
   $("#roundInfo").innerHTML = G.give != null ? `السؤال على ${nm(G.give)}` : `الدور على ${nm(G.turn)}` + (G.dbl ? " · ضعف النقاط" : "") + (G.locked ? " · مقفول" : "") + (G.solo ? " · بدون سرقة" : "");
   if (G.phase === "grid"){ $("#lvlInfo").innerHTML = `اختاروا مربع · باقي ${bLeft(G)}`; return; }
   const c = G.grid[G.sel[0]], l = c.sq[G.sel[1]].l;
-  $("#lvlInfo").innerHTML = `${esc(BCATS[c.cat])}<span class="lv lv${l}"><i></i><i></i><i></i></span>${LEVELS[l]}`;
+  $("#lvlInfo").innerHTML = `${esc(BCATS[c.cat])}<span class="lv lv${l}"><i></i><i></i><i></i></span>${value()}`;
 }
 function bGridEl(){
   const w = el("div","bgrid"), n = G.grid[0].sq.length; w.style.setProperty("--r", n);
@@ -2119,7 +2260,7 @@ function bGridEl(){
     c.sq.forEach((s, ri) => {
       const b = el("button","bsq" + (s.done ? " done" : "") + (G.cur[0] === ci && G.cur[1] === ri ? " cur" : ""),
         s.done ? (s.w == null ? "–" : "✓") : `<b>${BPTS[s.l]}</b><span class="lv lv${s.l}"><i></i><i></i><i></i></span>`);
-      if (s.done && s.w != null){ b.classList.add("won-by"); b.style.setProperty("--tc", G.teams[s.w].color); }
+      if (s.done && s.w != null){ b.classList.add("won-by"); tcol(b, G.teams[s.w].color); }
       b.style.setProperty("--c", BCOL[ci % 6]); b.disabled = s.done; b.tabIndex = -1; b.onclick = () => bPick(ci, ri); w.appendChild(b);
     });
   });
@@ -2141,17 +2282,17 @@ function renderBoard(){   // the grid, and the forbidden-word squares; every oth
     if (G.phase === "reveal") st.appendChild(bResult());
     if (G.paused) st.appendChild(el("div","paused","موقف مؤقتاً"));
   }
-  justShown = -1; bHelpRow(); bActs(); updateTimer(); renderTouch(); broadcast();
+  justShown = -1; bHelpRow(); bActs(); updateTimer(); renderTouch(); fitText(); broadcast();
 }
 const bAskWho = () => G.phase === "reveal" && G.winner == null && !G.miss;
 function bResult(){   // under a revealed answer: who got the points, or the question who answered right
   const w = G.winner, i = w != null ? w : G.fine ? G.give : null, ask = bAskWho();
   const fine = G.fine ? `<b>${esc(G.teams[G.give].name)}</b> <bdi dir="ltr">−${G.fine}</bdi>` : "";
   const e = el("div","won" + (ask ? " ask" : ""), w != null ? `<b>${esc(G.teams[w].name)}</b> <bdi dir="ltr">+${value(w)}</bdi>` : fine || (ask ? "" : "ما أحد أخذ النقاط"));
-  if (i != null) e.style.setProperty("--tc", G.teams[i].color);
+  if (i != null) tcol(e, G.teams[i].color);
   if (ask){
     e.appendChild(el("span","aq","مين جاوب صح؟"));
-    G.teams.forEach((t, k) => { const b = el("button","at", esc(t.name)); b.style.setProperty("--tc", t.color); b.onclick = () => bTap(k); e.appendChild(b); });
+    G.teams.forEach((t, k) => { const b = el("button","at", esc(t.name)); tcol(b, t.color); b.onclick = () => bTap(k); e.appendChild(b); });
   }
   const n = el("button","k-key mbtn" + (ask ? "" : " pri"), ask ? "ولا أحد" : "التالي"); n.onclick = bNext; e.appendChild(n);   // a phone has this one in its bar
   return e;
@@ -2165,7 +2306,7 @@ function boardTouch(){
   switch (G.phase){
     case "grid": return [["النتائج","KeyT",""],["إنهاء اللعبة","KeyE",""],["القائمة","Escape",""]];
     case "ready": return [["ابدأ","Space","pri"],["القائمة","Escape",""]];
-    case "end": return [["البداية","Escape","pri"]];
+    case "end": return [["لعبة جديدة","KeyN","pri"],["البداية","Escape",""]];
     case "reveal": return [[bAskWho() ? "ولا أحد" : "التالي","Space", bAskWho() ? "" : "pri"],["النتائج","KeyT",""]];
   }
   if (pz.w) return [["صح ✓","Space","ok"],["ما عرفوها ✕","KeyB","no"], ...help];
@@ -2176,6 +2317,7 @@ function boardKey(code, shift){
   let m;
   if ((m = /^Sq:(\d+):(\d+)$/.exec(code))) return bPick(+m[1], +m[2]);     // from the host screen
   if ((m = /^Hp:(\d+):(\w+)$/.exec(code))) return useHelp(+m[1], m[2]);
+  if (G.phase === "end") return ["KeyN","Space","Enter","NumpadEnter"].includes(code) ? (toSetup(), goStep(1)) : null;
   const box = !$("#overlay").classList.contains("hidden") && $("#overlay .hpick");
   if (box && code in DIGIT){ const h = box._list[DIGIT[code]]; return h && useHelp(h[0], h[1]); }
   if (code in DIGIT) return shift ? award(DIGIT[code], -BADJ) : award(DIGIT[code]);
@@ -2236,6 +2378,7 @@ function renderSetupBoard(){
   Object.entries(BCATS).forEach(([k, name]) => {
     const g = bGames(k), on = cur.includes(k);
     const c = el("button","tile" + (on ? " on" : full ? " off" : ""), `<b>${esc(name)}</b><small>${g > 0 ? "تكفي " + CNT(g, "لعبة وحدة", "لعبتين", "ألعاب", "لعبة") : "بعض الأسئلة بتتكرر"}</small>`);
+    if (on){ c.classList.add("col"); c.style.setProperty("--c", BCOL[cur.indexOf(k)]); }
     c.onclick = () => { if (!on && full) return; ST.bcats = on ? cur.filter(x => x !== k) : [...cur, k]; saveSettings(); renderSetup(); };
     cc.appendChild(c);
   });
@@ -2339,7 +2482,7 @@ function renderHost(){
   const ts = el("div","tscores");
   g.teams.forEach((t, i) => {
     const r = el("div","ts");
-    r.style.setProperty("--tc", t.color);
+    tcol(r, t.color);
     r.innerHTML = `<span class="nm">${esc(t.name)}</span><span class="sc">${g.scores[i]}</span>`;
     const ok = el("button","ok", "صح"); ok.onclick = () => hostCmd("Digit" + (i+1));
     const mi = el("button","mi", bd ? "−50" : "−5"); mi.onclick = () => hostCmd("Digit" + (i+1), true);
@@ -2385,7 +2528,7 @@ function renderHostForbid(h, g){
   const ts = el("div","tscores");
   g.teams.forEach((t, i) => {
     const r = el("div","ts");
-    r.style.setProperty("--tc", t.color);
+    tcol(r, t.color);
     r.innerHTML = `<span class="nm">${esc(t.name)}</span><span class="sc">${g.scores[i]}</span>`;
     const ok = el("button","ok", "+5"); ok.onclick = () => hostCmd("Digit" + (i+1));
     const mi = el("button","mi", "−5"); mi.onclick = () => hostCmd("Digit" + (i+1), true);
